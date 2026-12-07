@@ -1,6 +1,7 @@
 ---
 title: "RadiusHub: RADIUS, TACACS+ and log observability for network operations"
 slug: "radiushub"
+locale: "en"
 category: "Network & Telecom"
 summary: "Multi-tenant RADIUS and TACACS+ access control with centralized log search, built for ISP network operations (NOC) and security teams."
 role: "Full-stack developer"

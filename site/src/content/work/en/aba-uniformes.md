@@ -1,6 +1,7 @@
 ---
 title: "ABA Uniformes website"
 slug: "aba-uniformes"
+locale: "en"
 category: "Websites"
 summary: "A static, multi-page catalog site for a uniform manufacturer that turns visitors into quote requests over WhatsApp."
 role: "Sole developer"
@@ -10,7 +11,7 @@ status: "In development"
 stack: ["Astro", "TypeScript", "Tailwind CSS 4", "React (islands)", "Playwright", "axe-core", "Vitest", "Vercel"]
 featured: false
 order: 12
-cover: "../../assets/work/aba-uniformes/01-hero.webp"
+cover: "../../../assets/work/aba-uniformes/01-hero.webp"
 highlights:
   - "Static Astro site with React used only for interactive islands"
   - "Catalog, model pages and portfolio built from schema-validated JSON content"
@@ -18,13 +19,13 @@ highlights:
   - "Playwright + axe end-to-end tests, contrast tests on design tokens"
   - "Release checks for placeholders and SEO; strict CSP and security headers"
 screens:
-  - file: "../../assets/work/aba-uniformes/01-hero.webp"
+  - file: "../../../assets/work/aba-uniformes/01-hero.webp"
     caption: "Home page, first screen on desktop."
-  - file: "../../assets/work/aba-uniformes/03-scroll.webp"
+  - file: "../../../assets/work/aba-uniformes/03-scroll.webp"
     caption: "Home page, third screen"
-  - file: "../../assets/work/aba-uniformes/04-scroll.webp"
+  - file: "../../../assets/work/aba-uniformes/04-scroll.webp"
     caption: "Home page, fourth screen"
-  - file: "../../assets/work/aba-uniformes/10-mobile.webp"
+  - file: "../../../assets/work/aba-uniformes/10-mobile.webp"
     caption: "The same page on a phone."
     mobile: true
 ---

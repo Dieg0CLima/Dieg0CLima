@@ -1,6 +1,7 @@
 ---
 title: "Life Link website"
 slug: "life-link"
+locale: "en"
 category: "Websites"
 summary: "The institutional landing page of a software and integration consultancy, with a documented design system and a Resend-backed contact form."
 role: "Sole developer, in-house"
@@ -9,24 +10,24 @@ client: "Life Link (employer)"
 stack: ["Nuxt 4", "Vue 3", "TypeScript", "Tailwind CSS 4", "Reka UI", "VueUse", "Resend"]
 featured: false
 order: 13
-cover: "../../assets/work/life-link/01-hero.webp"
+cover: "../../../assets/work/life-link/01-hero.webp"
 highlights:
   - "Single-page landing built from reusable section and UI-kit components"
   - "Design tokens and section patterns documented in the repo"
   - "Contact form sent server-side through Resend, with validation and a honeypot"
   - "Per-page SEO composable and schema.org Organization data"
 screens:
-  - file: "../../assets/work/life-link/01-hero.webp"
+  - file: "../../../assets/work/life-link/01-hero.webp"
     caption: "Home page, first screen on desktop."
-  - file: "../../assets/work/life-link/02-scroll.webp"
+  - file: "../../../assets/work/life-link/02-scroll.webp"
     caption: "Home page, second screen"
-  - file: "../../assets/work/life-link/03-scroll.webp"
+  - file: "../../../assets/work/life-link/03-scroll.webp"
     caption: "Home page, third screen"
-  - file: "../../assets/work/life-link/04-scroll.webp"
+  - file: "../../../assets/work/life-link/04-scroll.webp"
     caption: "Home page, fourth screen"
-  - file: "../../assets/work/life-link/05-scroll.webp"
+  - file: "../../../assets/work/life-link/05-scroll.webp"
     caption: "Home page, further down"
-  - file: "../../assets/work/life-link/10-mobile.webp"
+  - file: "../../../assets/work/life-link/10-mobile.webp"
     caption: "The same page on a phone."
     mobile: true
 ---

@@ -1,6 +1,7 @@
 ---
 title: "NOC Network Map"
 slug: "noc-zabbix-map"
+locale: "en"
 category: "Network & Telecom"
 summary: "Network map and inventory for an ISP's NOC: fiber routes, sites and devices drawn on a map, with live Zabbix status on every link."
 role: "Sole developer"
@@ -10,7 +11,7 @@ status: "In production"
 stack: ["Ruby on Rails", "Vue 3", "TypeScript", "PostgreSQL", "Zabbix API", "Action Cable", "IBM Carbon", "Leaflet", "Playwright", "Docker"]
 featured: true
 order: 2
-cover: "../../assets/work/noc-zabbix-map/03-map-editor.webp"
+cover: "../../../assets/work/noc-zabbix-map/03-map-editor.webp"
 highlights:
   - "Map editor for sites, devices and fiber cables, with live Zabbix metrics on each link"
   - "Link classification from Zabbix items: traffic level, port down, CRC/error alerts"
@@ -18,21 +19,21 @@ highlights:
   - "KMZ/KML import through a provider pipeline with preview before apply"
   - "Multiple Zabbix connections via JSON-RPC API or direct read on its database"
 screens:
-  - file: "../../assets/work/noc-zabbix-map/03-map-editor.webp"
+  - file: "../../../assets/work/noc-zabbix-map/03-map-editor.webp"
     caption: "Map editor: POPs and fiber cables of a fictitious metro backbone."
-  - file: "../../assets/work/noc-zabbix-map/03b-site-inspector.webp"
+  - file: "../../../assets/work/noc-zabbix-map/03b-site-inspector.webp"
     caption: "Selecting a POP opens an inspector with its devices and live ICMP status."
-  - file: "../../assets/work/noc-zabbix-map/02-network-maps.webp"
+  - file: "../../../assets/work/noc-zabbix-map/02-network-maps.webp"
     caption: "Maps are visual workspaces, with KMZ import."
-  - file: "../../assets/work/noc-zabbix-map/04-sites.webp"
+  - file: "../../../assets/work/noc-zabbix-map/04-sites.webp"
     caption: "Sites inventory, the source of truth for the map."
-  - file: "../../assets/work/noc-zabbix-map/06-devices.webp"
+  - file: "../../../assets/work/noc-zabbix-map/06-devices.webp"
     caption: "Devices inventory linked to sites and Zabbix hosts."
-  - file: "../../assets/work/noc-zabbix-map/07-device-detail.webp"
+  - file: "../../../assets/work/noc-zabbix-map/07-device-detail.webp"
     caption: "Device detail with interfaces and Zabbix monitoring tabs."
-  - file: "../../assets/work/noc-zabbix-map/08-zabbix-connections.webp"
+  - file: "../../../assets/work/noc-zabbix-map/08-zabbix-connections.webp"
     caption: "Zabbix connections (API or database)."
-  - file: "../../assets/work/noc-zabbix-map/05-site-detail.webp"
+  - file: "../../../assets/work/noc-zabbix-map/05-site-detail.webp"
     caption: "Site detail."
 ---
 ## Context

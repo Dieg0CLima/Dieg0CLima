@@ -1,6 +1,7 @@
 ---
 title: "Network backup compliance engine"
 slug: "network-backup-compliance"
+locale: "en"
 category: "Network & Telecom"
 summary: "A Rust service that parses network device config backups from nine vendors and returns security compliance and firmware status to local agents."
 role: "Sole developer"

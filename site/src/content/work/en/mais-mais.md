@@ -1,6 +1,7 @@
 ---
 title: "Mais Mais landing page"
 slug: "mais-mais"
+locale: "en"
 category: "Websites"
 summary: "A landing page prototype for a regional internet provider's brand, with a city selector, plan cards and an animated hero carousel."
 role: "Sole developer"
@@ -10,18 +11,18 @@ status: "Prototype"
 stack: ["Nuxt 3", "Vue 3", "TypeScript", "Tailwind CSS", "Pinia", "GSAP (ScrollTrigger)", "Lucide icons"]
 featured: false
 order: 15
-cover: "../../assets/work/mais-mais/01-hero.webp"
+cover: "../../../assets/work/mais-mais/01-hero.webp"
 highlights:
   - "Hero carousel with a circular progress play/pause button"
   - "City selector in the navbar backed by a Pinia store"
   - "Scroll-driven infinite layout animated with GSAP ScrollTrigger"
   - "Plan section for basic, turbo and business plans"
 screens:
-  - file: "../../assets/work/mais-mais/01-hero.webp"
+  - file: "../../../assets/work/mais-mais/01-hero.webp"
     caption: "Home page, first screen on desktop."
-  - file: "../../assets/work/mais-mais/03-scroll.webp"
+  - file: "../../../assets/work/mais-mais/03-scroll.webp"
     caption: "Home page, third screen"
-  - file: "../../assets/work/mais-mais/10-mobile.webp"
+  - file: "../../../assets/work/mais-mais/10-mobile.webp"
     caption: "The same page on a phone."
     mobile: true
 ---

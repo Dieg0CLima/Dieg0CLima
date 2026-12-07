@@ -1,15 +1,18 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { LOCALES } from './i18n/config';
 
 export const CATEGORIES = ['Network & Telecom', 'Business platforms', 'Websites', 'Side projects'] as const;
 
 const work = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/work' }),
+  // one file per locale: src/content/work/<locale>/<slug>.md, id "<locale>/<slug>"
+  loader: glob({ pattern: '*/*.md', base: './src/content/work', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
       slug: z.string(),
+      locale: z.enum(LOCALES),
       category: z.enum(CATEGORIES),
       summary: z.string(),
       role: z.string(),

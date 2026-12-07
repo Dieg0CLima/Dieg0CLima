@@ -1,6 +1,7 @@
 ---
 title: "MyCollection storefront"
 slug: "mycollection"
+locale: "en"
 category: "Websites"
 summary: "A product showcase for a small fashion and accessories collection, with WhatsApp checkout and a lightweight self-hosted click-tracking service."
 role: "Sole developer"
@@ -9,20 +10,20 @@ client: "MyCollection"
 stack: ["Nuxt 3", "Vue 3", "Tailwind CSS", "Nuxt UI", "Node.js", "Express", "SQLite", "Docker"]
 featured: false
 order: 14
-cover: "../../assets/work/mycollection/01-hero.webp"
+cover: "../../../assets/work/mycollection/01-hero.webp"
 highlights:
   - "Product grid and per-product pages at /produto/[id] with image zoom"
-  - "\\\"Buy on WhatsApp\\\" routes each product to its own shop's number"
+  - "\"Buy on WhatsApp\" routes each product to its own shop's number"
   - "Tracks visits, product views and WhatsApp clicks without third-party analytics"
   - "Small Express + SQLite tracking API with an origin allow-list"
 screens:
-  - file: "../../assets/work/mycollection/01-hero.webp"
+  - file: "../../../assets/work/mycollection/01-hero.webp"
     caption: "Home page, first screen on desktop."
-  - file: "../../assets/work/mycollection/02-scroll.webp"
+  - file: "../../../assets/work/mycollection/02-scroll.webp"
     caption: "Home page, second screen"
-  - file: "../../assets/work/mycollection/03-scroll.webp"
+  - file: "../../../assets/work/mycollection/03-scroll.webp"
     caption: "Home page, third screen"
-  - file: "../../assets/work/mycollection/10-mobile.webp"
+  - file: "../../../assets/work/mycollection/10-mobile.webp"
     caption: "The same page on a phone."
     mobile: true
 ---

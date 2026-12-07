@@ -1,6 +1,7 @@
 ---
 title: "NFS-e Invoicing Platform"
 slug: "nfse-invoicing"
+locale: "en"
 category: "Business platforms"
 summary: "A multi-tenant platform that automates Brazilian service-invoice (NFS-e) issuing from ERP and database sources to municipal and national tax systems."
 role: "Sole developer"

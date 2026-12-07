@@ -1,6 +1,7 @@
 ---
 title: "Regional ISP website and plan builder"
 slug: "mcd-telecom-site"
+locale: "en"
 category: "Websites"
 summary: "Public website for a regional fiber ISP: plans by state, a plan builder with add-ons that hands off to WhatsApp, a coverage map and campaign landing pages."
 role: "Sole developer"
@@ -11,7 +12,7 @@ live: "https://mcdtelecom.com.br"
 stack: ["Vue 3", "Vite", "PrimeVue", "Tailwind CSS", "Pinia", "Leaflet", "Docker", "Nginx", "GitHub Actions"]
 featured: true
 order: 9
-cover: "../../assets/work/mcd-telecom-site/01-hero.webp"
+cover: "../../../assets/work/mcd-telecom-site/01-hero.webp"
 highlights:
   - "Plan builder: pick a plan, add value-added services, see the monthly total"
   - "Hands the chosen plan, add-ons and total to WhatsApp as a pre-filled message"
@@ -19,15 +20,15 @@ highlights:
   - "Cookie consent that loads the tag manager only after opt-in"
   - "Docker image published to GHCR on every push to main"
 screens:
-  - file: "../../assets/work/mcd-telecom-site/01-hero.webp"
+  - file: "../../../assets/work/mcd-telecom-site/01-hero.webp"
     caption: "Home page, first screen on desktop."
-  - file: "../../assets/work/mcd-telecom-site/02-scroll.webp"
+  - file: "../../../assets/work/mcd-telecom-site/02-scroll.webp"
     caption: "Home page, second screen"
-  - file: "../../assets/work/mcd-telecom-site/03-scroll.webp"
+  - file: "../../../assets/work/mcd-telecom-site/03-scroll.webp"
     caption: "Home page, third screen"
-  - file: "../../assets/work/mcd-telecom-site/04-scroll.webp"
+  - file: "../../../assets/work/mcd-telecom-site/04-scroll.webp"
     caption: "Home page, fourth screen"
-  - file: "../../assets/work/mcd-telecom-site/10-mobile.webp"
+  - file: "../../../assets/work/mcd-telecom-site/10-mobile.webp"
     caption: "The same page on a phone."
     mobile: true
 ---

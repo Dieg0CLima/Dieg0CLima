@@ -1,6 +1,7 @@
 ---
 title: "ISP Hub"
 slug: "isp-hub"
+locale: "en"
 category: "Network & Telecom"
 summary: "A multi-tenant integration hub that orchestrates ISP onboarding and field-installation workflows as audited, idempotent flows."
 role: "Sole developer"

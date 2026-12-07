@@ -1,6 +1,7 @@
 ---
 title: "FB DNS: managed Knot DNS for ISPs"
 slug: "dns-for-isps"
+locale: "en"
 category: "Network & Telecom"
 summary: "A licensed, centrally managed DNS appliance for ISPs: Knot Resolver or Knot DNS nodes, a local admin UI, and a multi-tenant central."
 role: "Full-stack developer (central and local management layer)"

@@ -1,6 +1,7 @@
 ---
 title: "B2G Sales CRM"
 slug: "crm-b2g"
+locale: "en"
 category: "Business platforms"
 summary: "A sales CRM for a company that sells software to public-sector bodies, covering the deal from lead and pricing to tender, contract and after-sale."
 role: "Back-end developer and planning lead"

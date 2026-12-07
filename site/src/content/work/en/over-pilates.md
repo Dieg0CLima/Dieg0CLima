@@ -1,6 +1,7 @@
 ---
 title: "Over Pilates website"
 slug: "over-pilates"
+locale: "en"
 category: "Websites"
 summary: "A multi-page website for a Pilates and physiotherapy studio, with service pages and WhatsApp booking links."
 role: "Front-end developer"
@@ -11,21 +12,21 @@ live: "https://www.overpilates.com.br"
 stack: ["Nuxt 4", "Vue 3", "Nuxt UI", "Tailwind CSS 4", "TypeScript", "Node.js hosting"]
 featured: true
 order: 11
-cover: "../../assets/work/over-pilates/01-hero.webp"
+cover: "../../../assets/work/over-pilates/01-hero.webp"
 highlights:
   - "Service pages for Pilates, physiotherapy, massage therapy and nutrition"
   - "WhatsApp calls to action with pre-filled messages"
   - "Server-generated sitemap.xml and robots.txt"
 screens:
-  - file: "../../assets/work/over-pilates/01-hero.webp"
+  - file: "../../../assets/work/over-pilates/01-hero.webp"
     caption: "Home page, first screen on desktop."
-  - file: "../../assets/work/over-pilates/02-scroll.webp"
+  - file: "../../../assets/work/over-pilates/02-scroll.webp"
     caption: "Home page, second screen"
-  - file: "../../assets/work/over-pilates/03-scroll.webp"
+  - file: "../../../assets/work/over-pilates/03-scroll.webp"
     caption: "Home page, third screen"
-  - file: "../../assets/work/over-pilates/05-scroll.webp"
+  - file: "../../../assets/work/over-pilates/05-scroll.webp"
     caption: "Home page, further down"
-  - file: "../../assets/work/over-pilates/10-mobile.webp"
+  - file: "../../../assets/work/over-pilates/10-mobile.webp"
     caption: "The same page on a phone."
     mobile: true
 ---
