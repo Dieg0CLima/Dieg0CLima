@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" role="img" aria-labelledby="footer-title footer-desc">
+  <title id="footer-title">Footer</title>
+  <desc id="footer-desc">Dark footer with a steaming coffee mug, the sentence &quot;If the ONT is online and the tests are green, the coffee is well deserved.&quot;, status lights reading ONT online, tests passing, coffee deserved, and the line Diego Costa Lima, Brasília, DF, Brazil, github.com/Dieg0CLima.</desc>
+  <defs>
+    <linearGradient id="footer-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#161616"/>
+    </linearGradient>
+    <pattern id="footer-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#262626" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="footer-glow" cx="0.5" cy="0.4" r="0.5">
+      <stop offset="0" stop-color="#0f62fe" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#0f62fe" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="footer-clip"><rect width="1200" height="200" rx="12"/></clipPath>
+  </defs>
+  <style>
+    .s { font-family: 'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; }
+    .m { font-family: 'IBM Plex Mono','JetBrains Mono',Consolas,monospace; }
+    .flow { stroke-dasharray: 6 10; animation: dash 3s linear infinite; }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; }
+    .d1 { animation-delay: .8s; } .d2 { animation-delay: 1.6s; }
+    @keyframes dash { to { stroke-dashoffset: -32; } }
+    @keyframes pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .flow, .pulse { animation: none; }
+      .packet { display: none; }
+    }
+    .steam { animation: rise 3s ease-in-out infinite; }
+    .steam.d1 { animation-delay: 1s; }
+    @keyframes rise { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: .9; } 100% { opacity: 0; transform: translateY(-8px); } }
+    @media (prefers-reduced-motion: reduce) { .steam { animation: none; opacity: .7; } }
+  </style>
+  <g clip-path="url(#footer-clip)">
+    <rect width="1200" height="200" fill="url(#footer-bg)"/>
+    <rect width="1200" height="200" fill="url(#footer-grid)" opacity="0.7"/>
+    <rect width="1200" height="200" fill="url(#footer-glow)"/>
+    <g transform="translate(70 58)">
+      <path class="steam" d="M22 8 C16 0 28 -6 22 -14" fill="none" stroke="#8d8d8d" stroke-width="2" stroke-linecap="round"/>
+      <path class="steam d1" d="M38 8 C32 0 44 -6 38 -14" fill="none" stroke="#8d8d8d" stroke-width="2" stroke-linecap="round"/>
+      <path d="M4 18 H56 V58 C56 70 46 78 34 78 H26 C14 78 4 70 4 58 Z" fill="#0f62fe"/>
+      <path d="M56 28 H64 C72 28 74 48 64 50 H56" fill="none" stroke="#0f62fe" stroke-width="5"/>
+      <path d="M0 86 H64" stroke="#393939" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <text class="s" x="600" y="92" fill="#ffffff" font-size="19" text-anchor="middle">If the ONT is online and the tests are green, the coffee is well deserved.</text>
+    <circle cx="395" cy="128" r="5" fill="#42be65" class="pulse"/>
+    <text class="m" x="407" y="132" fill="#c6c6c6" font-size="13">ONT <tspan fill="#42be65">online</tspan></text>
+    <circle cx="523" cy="128" r="5" fill="#42be65" class="pulse d1"/>
+    <text class="m" x="535" y="132" fill="#c6c6c6" font-size="13">tests <tspan fill="#42be65">passing</tspan></text>
+    <circle cx="674" cy="128" r="5" fill="#42be65" class="pulse d2"/>
+    <text class="m" x="686" y="132" fill="#c6c6c6" font-size="13">coffee <tspan fill="#42be65">deserved</tspan></text>
+    <text class="m" x="600" y="176" fill="#8d8d8d" font-size="12" text-anchor="middle">Diego Costa Lima · Brasília, DF, Brazil · github.com/Dieg0CLima</text>
+  </g>
+</svg>

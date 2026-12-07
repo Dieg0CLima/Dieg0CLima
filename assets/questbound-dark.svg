@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" role="img" aria-labelledby="questbound-title questbound-desc">
+  <title id="questbound-title">Questbound, a side project</title>
+  <desc id="questbound-desc">Dark strip with a twenty-sided die and a hex map: Questbound, a modular, plugin-first, offline-first virtual tabletop for RPGs. Built with Rust, Tauri, Vue 3 and TypeScript, with system modules for Tormenta20 and Cairn.</desc>
+  <defs>
+    <linearGradient id="questbound-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#161616"/>
+    </linearGradient>
+    <pattern id="questbound-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#262626" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="questbound-glow" cx="0.1" cy="0.5" r="0.35">
+      <stop offset="0" stop-color="#0f62fe" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#0f62fe" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="questbound-clip"><rect width="1200" height="200" rx="12"/></clipPath>
+  </defs>
+  <style>
+    .s { font-family: 'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; }
+    .m { font-family: 'IBM Plex Mono','JetBrains Mono',Consolas,monospace; }
+  </style>
+  <g clip-path="url(#questbound-clip)">
+    <rect width="1200" height="200" fill="url(#questbound-bg)"/>
+    <rect width="1200" height="200" fill="url(#questbound-grid)" opacity="0.7"/>
+    <rect width="1200" height="200" fill="url(#questbound-glow)"/>
+    <g fill="none" stroke="#393939" stroke-width="1" opacity="0.8"><polygon points="839.05,31 820,42 800.95,31 800.95,9 820,-2 839.05,9"/><polygon points="881.05,31 862,42 842.95,31 842.95,9 862,-2 881.05,9"/><polygon points="923.05,31 904,42 884.95,31 884.95,9 904,-2 923.05,9"/><polygon points="965.05,31 946,42 926.95,31 926.95,9 946,-2 965.05,9"/><polygon points="1007.05,31 988,42 968.95,31 968.95,9 988,-2 1007.05,9"/><polygon points="1049.05,31 1030,42 1010.95,31 1010.95,9 1030,-2 1049.05,9"/><polygon points="1091.05,31 1072,42 1052.95,31 1052.95,9 1072,-2 1091.05,9"/><polygon points="1133.05,31 1114,42 1094.95,31 1094.95,9 1114,-2 1133.05,9"/><polygon points="1175.05,31 1156,42 1136.95,31 1136.95,9 1156,-2 1175.05,9"/><polygon points="860.05,69 841,80 821.95,69 821.95,47 841,36 860.05,47"/><polygon points="902.05,69 883,80 863.95,69 863.95,47 883,36 902.05,47"/><polygon points="944.05,69 925,80 905.95,69 905.95,47 925,36 944.05,47"/><polygon points="986.05,69 967,80 947.95,69 947.95,47 967,36 986.05,47"/><polygon points="1028.05,69 1009,80 989.95,69 989.95,47 1009,36 1028.05,47"/><polygon points="1070.05,69 1051,80 1031.95,69 1031.95,47 1051,36 1070.05,47"/><polygon points="1112.05,69 1093,80 1073.95,69 1073.95,47 1093,36 1112.05,47"/><polygon points="1154.05,69 1135,80 1115.95,69 1115.95,47 1135,36 1154.05,47"/><polygon points="1196.05,69 1177,80 1157.95,69 1157.95,47 1177,36 1196.05,47"/><polygon points="839.05,107 820,118 800.95,107 800.95,85 820,74 839.05,85"/><polygon points="881.05,107 862,118 842.95,107 842.95,85 862,74 881.05,85"/><polygon points="923.05,107 904,118 884.95,107 884.95,85 904,74 923.05,85"/><polygon points="965.05,107 946,118 926.95,107 926.95,85 946,74 965.05,85"/><polygon points="1007.05,107 988,118 968.95,107 968.95,85 988,74 1007.05,85"/><polygon points="1049.05,107 1030,118 1010.95,107 1010.95,85 1030,74 1049.05,85"/><polygon points="1091.05,107 1072,118 1052.95,107 1052.95,85 1072,74 1091.05,85"/><polygon points="1133.05,107 1114,118 1094.95,107 1094.95,85 1114,74 1133.05,85"/><polygon points="1175.05,107 1156,118 1136.95,107 1136.95,85 1156,74 1175.05,85"/><polygon points="860.05,145 841,156 821.95,145 821.95,123 841,112 860.05,123"/><polygon points="902.05,145 883,156 863.95,145 863.95,123 883,112 902.05,123"/><polygon points="944.05,145 925,156 905.95,145 905.95,123 925,112 944.05,123"/><polygon points="986.05,145 967,156 947.95,145 947.95,123 967,112 986.05,123"/><polygon points="1028.05,145 1009,156 989.95,145 989.95,123 1009,112 1028.05,123"/><polygon points="1070.05,145 1051,156 1031.95,145 1031.95,123 1051,112 1070.05,123"/><polygon points="1112.05,145 1093,156 1073.95,145 1073.95,123 1093,112 1112.05,123"/><polygon points="1154.05,145 1135,156 1115.95,145 1115.95,123 1135,112 1154.05,123"/><polygon points="1196.05,145 1177,156 1157.95,145 1157.95,123 1177,112 1196.05,123"/><polygon points="839.05,183 820,194 800.95,183 800.95,161 820,150 839.05,161"/><polygon points="881.05,183 862,194 842.95,183 842.95,161 862,150 881.05,161"/><polygon points="923.05,183 904,194 884.95,183 884.95,161 904,150 923.05,161"/><polygon points="965.05,183 946,194 926.95,183 926.95,161 946,150 965.05,161"/><polygon points="1007.05,183 988,194 968.95,183 968.95,161 988,150 1007.05,161"/><polygon points="1049.05,183 1030,194 1010.95,183 1010.95,161 1030,150 1049.05,161"/><polygon points="1091.05,183 1072,194 1052.95,183 1052.95,161 1072,150 1091.05,161"/><polygon points="1133.05,183 1114,194 1094.95,183 1094.95,161 1114,150 1133.05,161"/><polygon points="1175.05,183 1156,194 1136.95,183 1136.95,161 1156,150 1175.05,161"/></g>
+    <polygon points="163.69 131 110 162 56.31 131 56.31 69 110 38 163.69 69" fill="#262626" stroke="#0f62fe" stroke-width="3"/>
+    <polygon points="110 66 80 120 140 120" fill="none" stroke="#4589ff" stroke-width="2"/>
+    <path d="M163.69 131 L140 120 M110 162 L80 120 M110 162 L140 120 M56.31 131 L80 120 M56.31 69 L80 120 M56.31 69 L110 66 M110 38 L110 66 M163.69 69 L110 66 M163.69 69 L140 120" stroke="#4589ff" stroke-width="1.5" opacity="0.7"/>
+    <text class="s" x="110" y="112" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">20</text>
+    <text class="m" x="220" y="48" fill="#78a9ff" font-size="12" letter-spacing="1">SIDE PROJECT</text>
+    <text class="s" x="218" y="88" fill="#ffffff" font-size="34" font-weight="700">Questbound</text>
+    <text class="s" x="220" y="118" fill="#c6c6c6" font-size="15">A modular, plugin-first, offline-first virtual tabletop for RPGs.</text>
+    <g data-fit="1">
+      <rect x="220" y="140" width="53" height="26" rx="13" fill="#262626" stroke="#393939"/>
+      <text class="s" x="246.5" y="157.32" fill="#ffffff" font-size="12" text-anchor="middle">Rust</text>
+    </g>
+    <g data-fit="1">
+      <rect x="281" y="140" width="60" height="26" rx="13" fill="#262626" stroke="#393939"/>
+      <text class="s" x="311" y="157.32" fill="#ffffff" font-size="12" text-anchor="middle">Tauri</text>
+    </g>
+    <g data-fit="1">
+      <rect x="349" y="140" width="60" height="26" rx="13" fill="#262626" stroke="#393939"/>
+      <text class="s" x="379" y="157.32" fill="#ffffff" font-size="12" text-anchor="middle">Vue 3</text>
+    </g>
+    <g data-fit="1">
+      <rect x="417" y="140" width="96" height="26" rx="13" fill="#262626" stroke="#393939"/>
+      <text class="s" x="465" y="157.32" fill="#ffffff" font-size="12" text-anchor="middle">TypeScript</text>
+    </g>
+    <rect x="852" y="112" width="316" height="72" rx="8" fill="#161616" stroke="#393939"/>
+    <text class="m" x="866" y="134" fill="#8d8d8d" font-size="11" letter-spacing="1">SYSTEM MODULES</text>
+    <g data-fit="1">
+      <rect x="866" y="146" width="96" height="26" rx="13" fill="#0f62fe" stroke="#0f62fe"/>
+      <text class="s" x="914" y="163.32" fill="#ffffff" font-size="12" text-anchor="middle">Tormenta20</text>
+    </g>
+    <g data-fit="1">
+      <rect x="970" y="146" width="60" height="26" rx="13" fill="#0f62fe" stroke="#0f62fe"/>
+      <text class="s" x="1000" y="163.32" fill="#ffffff" font-size="12" text-anchor="middle">Cairn</text>
+    </g>
+  </g>
+</svg>
