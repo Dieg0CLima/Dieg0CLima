@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { allWork, CATEGORIES, categoryId } from '../../lib/work';
+
+const work = await allWork();
+const groups = CATEGORIES.map((c) => ({ name: c, id: categoryId(c), items: work.filter((w) => w.data.category === c) })).filter((g) => g.items.length);
+const plural = (n: number) => `${n} case ${n === 1 ? 'study' : 'studies'}`;
+---
+<Base
+  title="Work · Diego Costa Lima"
+  description={`${work.length} case studies across ISP software, business platforms, websites and side projects, with architecture, decisions and screens.`}
+  current="work"
+>
+  <section class="intro grid-bg" aria-labelledby="work-h1">
+    <div class="wrap col">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol><li><a href="/">Home</a></li><li aria-current="page">Work</li></ol>
+      </nav>
+      <h1 id="work-h1">Work</h1>
+      <p class="intro__lead">{work.length} case studies across ISP software, business platforms, websites and side projects. Screens are captured locally with fictitious data.</p>
+      <nav aria-label="Categories">
+        <ul class="jumps">
+          {groups.map((g) => <li><a href={`#${g.id}`}>{g.name} · {g.items.length}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <div class="band band--0 band--72">
+    <div class="wrap col g40">
+      {groups.map((g) => (
+        <section class="col g40" id={g.id} aria-labelledby={`${g.id}-title`}>
+          <SectionHead id={`${g.id}-title`} title={g.name} lead={plural(g.items.length)} />
+          <div class="cards">{g.items.map((w) => <WorkCard work={w} />)}</div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .intro{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+  .intro .col{gap:20px}
+  h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:700;letter-spacing:-1px}
+  .intro__lead{font-size:18px;line-height:1.55;color:var(--text2);max-width:640px}
+  .jumps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .jumps a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:13px;color:var(--link);text-decoration:none;border:1px solid var(--border);background:var(--layer);padding:10px 14px}
+  .jumps a:hover{background:var(--layerH)}
+  section[id]{scroll-margin-top:80px}
+</style>

@@ -1,0 +1,27 @@
+---
+interface Props { title: string; command: string; lines: string[] }
+const { title, command, lines } = Astro.props;
+---
+<div class="term">
+  <div class="term__bar" aria-hidden="true"><span></span><span></span><span class="term__live"></span><span class="term__title">{title}</span></div>
+  <div class="term__body">
+    <p><span class="term__p" aria-hidden="true">$</span> {command}</p>
+    <ol>
+      {lines.map((l, i) => <li><span class="term__p" aria-hidden="true">{i + 1}.</span><span class="term__t">{l}</span></li>)}
+    </ol>
+    <p aria-hidden="true"><span class="term__p">$</span> <span class="term__cur cur"></span></p>
+  </div>
+</div>
+<style>
+  .term{background:var(--bg1);border:1px solid var(--border);font-family:var(--font-mono);font-size:15px;line-height:1.7}
+  .term__bar{height:40px;background:var(--layer);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;padding:0 16px}
+  .term__bar>span:not(.term__title){width:10px;height:10px;border-radius:50%;background:var(--border)}
+  .term__bar>.term__live{background:var(--primary)}
+  .term__title{margin-left:12px;font-size:13px;color:var(--text2)}
+  .term__body{padding:20px 24px;display:flex;flex-direction:column;gap:4px}
+  ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  li{display:flex;gap:12px}
+  .term__p{color:var(--ok)}
+  .term__t{color:var(--text)}
+  .term__cur{display:inline-block;width:9px;height:17px;background:var(--accent);vertical-align:-3px}
+</style>

@@ -1,0 +1,14 @@
+---
+interface Props { title: string; lead?: string; id?: string; level?: 2 | 3 }
+const { title, lead, id } = Astro.props;
+---
+<div class="shead">
+  <div class="shead__title">
+    <span class="shead__bar" aria-hidden="true"></span>
+    <div class="shead__text">
+      <h2 id={id}>{title}</h2>
+      {lead && <p class="shead__lead">{lead}</p>}
+    </div>
+  </div>
+  <slot />
+</div>

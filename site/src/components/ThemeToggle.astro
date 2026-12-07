@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+// Shows a sun in dark mode, a moon in light mode. Label is kept in sync by the header script.
+---
+<button type="button" class="icon-btn theme-toggle" aria-label="Switch theme" data-theme-toggle>
+  <Icon name="sun" class="i-sun" />
+  <Icon name="moon" class="i-moon" />
+</button>
+<style is:global>
+  .theme-toggle .i-moon{display:none}
+  :root[data-theme=light] .theme-toggle .i-sun{display:none}
+  :root[data-theme=light] .theme-toggle .i-moon{display:block}
+  html:not(.js) .theme-toggle{display:none}
+</style>

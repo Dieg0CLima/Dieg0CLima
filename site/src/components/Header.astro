@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props { current?: 'work' }
+const { current } = Astro.props;
+const links = [
+  { href: '/work/', label: 'Work', key: 'work' },
+  { href: '/#about', label: 'About' },
+  { href: '/#stack', label: 'Stack' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+<header class="hdr">
+  <div class="wrap">
+    <div class="hdr__row">
+      <a href="/" class="hdr__brand">
+        <Image src={avatar} alt="" width={32} height={32} densities={[1, 2]} loading="eager" class="hdr__avatar" />
+        Diego Costa Lima
+      </a>
+      <nav class="dnav" aria-label="Main">
+        {links.map((l) => (
+          <a href={l.href} aria-current={l.key && l.key === current ? 'page' : undefined}>{l.label}</a>
+        ))}
+        <ThemeToggle />
+      </nav>
+      <div class="mbtn">
+        <ThemeToggle />
+        <button type="button" class="icon-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
+          <Icon name="menu" class="i-open" />
+          <Icon name="close" class="i-close" />
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mmenu" aria-label="Main (mobile)">
+      {links.map((l) => (
+        <a href={l.href} aria-current={l.key && l.key === current ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr{position:sticky;top:0;z-index:5;background:var(--bg0);border-bottom:1px solid var(--border)}
+  .hdr__row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .hdr__brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:600;font-size:16px;min-height:44px}
+  .hdr__avatar{width:32px;height:32px;object-fit:cover;border:1px solid var(--primary)}
+  .dnav{display:flex;align-items:center;gap:28px}
+  .dnav a{color:var(--text2);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+  .dnav a:hover{color:var(--text)}
+  .dnav a[aria-current=page]{color:var(--text);border-bottom-color:var(--primary)}
+  .mbtn{display:none;align-items:center;gap:8px}
+  .mmenu{display:none;border-top:1px solid var(--border);padding:8px 0 16px;flex-direction:column}
+  .mmenu a{color:var(--text2);text-decoration:none;font-size:18px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .mmenu a[aria-current=page]{color:var(--text)}
+  .i-close{display:none}
+  [aria-expanded=true] .i-open{display:none}
+  [aria-expanded=true] .i-close{display:block}
+  @media (max-width:760px){
+    .dnav{display:none}
+    .mbtn{display:flex}
+    .hdr.is-open .mmenu{display:flex}
+    /* no JS: the menu button can't work, so the links stay visible */
+    :global(html:not(.js)) .mmenu{display:flex}
+    :global(html:not(.js)) [data-menu-toggle]{display:none}
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const mq = matchMedia('(prefers-color-scheme: light)');
+  const sync = () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', `Switch to ${next} theme`));
+  };
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const t = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = t;
+      try { localStorage.setItem('theme', t); } catch {}
+      sync();
+    }),
+  );
+  mq.addEventListener('change', (e) => {
+    let stored = null;
+    try { stored = localStorage.getItem('theme'); } catch {}
+    if (!stored) { root.dataset.theme = e.matches ? 'light' : 'dark'; sync(); }
+  });
+  sync();
+
+  const hdr = document.querySelector<HTMLElement>('.hdr')!;
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const setOpen = (open: boolean) => {
+    hdr.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  document.querySelectorAll('#mobile-menu a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && hdr.classList.contains('is-open')) { setOpen(false); btn.focus(); }
+  });
+  matchMedia('(min-width: 761px)').addEventListener('change', (e) => e.matches && setOpen(false));
+</script>

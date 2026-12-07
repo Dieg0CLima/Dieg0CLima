@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Topology from '../components/Topology.astro';
+import Pipeline from '../components/Pipeline.astro';
+import Terminal from '../components/Terminal.astro';
+import StackRows from '../components/StackRows.astro';
+import Icon from '../components/Icon.astro';
+import avatar from '../assets/avatar.jpg';
+import { allWork } from '../lib/work';
+
+const work = await allWork();
+const featured = work.filter((w) => w.data.featured);
+
+const about = [
+  'I build software for ISPs: GPON provisioning, OLT/ONT telemetry, fiber topology maps, DNS and RADIUS, all integrated with Zabbix.',
+  'I work across the stack: Ruby on Rails APIs, Elixir/OTP services, Python microservices and Vue 3 / React frontends in TypeScript.',
+  'I ship things people can install: Docker images on GHCR, one-command production installers and CI on GitHub Actions.',
+  "I care about honest data: if a value doesn't exist, the screen says so instead of making up a number.",
+  'In my spare time I build Questbound, an offline-first virtual tabletop for RPGs in Rust + Tauri + Vue.',
+];
+const focus = [
+  ['Network & Telecom', 'GPON/OLT provisioning over SNMP, Zabbix integration, DNS (Knot, BIND, RPZ) and FreeRADIUS'],
+  ['Backend', 'Ruby on Rails APIs, Elixir/OTP services with Oban, FastAPI/Flask microservices, PostgreSQL'],
+  ['Frontend', 'Vue 3 + TypeScript, Nuxt, React, Astro and design systems (IBM Carbon)'],
+  ['Delivery', 'Docker, one-command production installers, GHCR images and GitHub Actions'],
+];
+const steps = [
+  { n: '01', stage: 'SOURCE', title: 'OLT / ONT', detail: 'GPON · SNMP' },
+  { n: '02', stage: 'COLLECT', title: 'Elixir/OTP + Oban', detail: 'provisioning · telemetry' },
+  { n: '03', stage: 'MONITOR', title: 'Zabbix', detail: 'live status · traffic' },
+  { n: '04', stage: 'SERVE', title: 'Rails', detail: 'APIs · multi-tenant' },
+  { n: '05', stage: 'OPERATE', title: 'NOC map', detail: 'Vue 3 + TypeScript' },
+];
+const principles = [
+  'Never fabricate data: an honest empty state beats a fake number.',
+  'Scalable by default: pagination, queues and indexes from day one.',
+  'Architecture decisions become ADRs, not hallway memory.',
+  'Validate against real equipment, not just a green test.',
+];
+const stack = [
+  { label: 'Languages', tone: 'primary', items: ['Ruby', 'Elixir', 'TypeScript', 'JavaScript', 'Python', 'Rust', 'Shell'] },
+  { label: 'Frameworks', tone: 'link', items: ['Ruby on Rails', 'Phoenix', 'FastAPI', 'Flask', 'Fastify', 'Vue.js', 'Nuxt', 'React', 'Astro', 'Vite', 'Tailwind CSS', 'IBM Carbon', 'Leaflet', 'Tauri', 'Godot', 'OpenCV'] },
+  { label: 'Data & infra', tone: 'accent', items: ['PostgreSQL', 'Redis', 'Sidekiq', 'Oban', 'Docker', 'Nginx', 'Caddy', 'GitHub Actions'] },
+  { label: 'Network', tone: 'ok', items: ['GPON', 'OLT/ONT', 'SNMP', 'Zabbix', 'Knot DNS', 'Knot Resolver', 'BIND', 'RPZ', 'FreeRADIUS'] },
+] as const;
+const repos = ['olt_installer', 'zabbix-map-api'];
+---
+<Base
+  title="Diego Costa Lima · Full Stack Developer, Network & Telecom Software"
+  description="I build software that runs internet service providers: from SNMP on the OLT to the screen in the NOC. Case studies in Elixir, Ruby, TypeScript and Vue."
+>
+  <section class="hero grid-bg" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero__row">
+        <div class="hero__text">
+          <p class="hero__prompt mono" aria-hidden="true">$ whoami</p>
+          <h1 id="hero-title">Diego Costa Lima</h1>
+          <p class="hero__tag">Full Stack Developer · Network &amp; Telecom Software</p>
+          <p class="hero__lead">I build software that runs internet service providers: from SNMP on the OLT to the screen in the NOC.</p>
+          <p class="hero__meta mono">Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brazil</p>
+          <div class="btns">
+            <a class="btn btn--primary" href="/work/">See my work <Icon name="arrow" /></a>
+            <a class="btn btn--secondary" href="https://github.com/Dieg0CLima">GitHub</a>
+          </div>
+        </div>
+        <div class="hero__art">
+          <Image src={avatar} alt="Painted purple penguin typing at a retro computer" widths={[240, 480]} sizes="240px" loading="eager" fetchpriority="high" class="hero__avatar" />
+          <Topology class="hero__topo" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="band band--1" aria-labelledby="work-title">
+    <div class="wrap col g40">
+      <SectionHead id="work-title" title="Selected work" lead="Six case studies, from the fiber to the browser.">
+        <a class="more" href="/work/">All case studies ({work.length}) <Icon name="arrow" /></a>
+      </SectionHead>
+      <div class="cards">
+        {featured.map((w) => <WorkCard work={w} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="band band--0" aria-labelledby="about-title">
+    <div class="wrap col g40">
+      <SectionHead id="about-title" title="About" />
+      <div class="about">
+        <div class="about__text">
+          <ul class="about__list">{about.map((a) => <li>{a}</li>)}</ul>
+          <p class="about__edu mono">Technologist degree in Systems Analysis and Development (ADS)</p>
+        </div>
+        <ul class="focus" aria-label="Focus areas">
+          {focus.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--1" aria-labelledby="pipe-title">
+    <div class="wrap col g40">
+      <SectionHead id="pipe-title" title="From the OLT to the NOC" lead="The path most of my work lives on: from the fiber to the operator's screen." />
+      <Pipeline steps={steps} />
+    </div>
+  </section>
+
+  <section class="band band--0" aria-labelledby="principles-title">
+    <div class="wrap col g40">
+      <SectionHead id="principles-title" title="Principles" lead="How I work." />
+      <Terminal title="principles" command="cat principles.txt" lines={principles} />
+    </div>
+  </section>
+
+  <section id="stack" class="band band--1" aria-labelledby="stack-title">
+    <div class="wrap col g40">
+      <SectionHead id="stack-title" title="Tech stack" />
+      <StackRows rows={stack} />
+    </div>
+  </section>
+
+  <section id="contact" class="band band--0" aria-labelledby="contact-title">
+    <div class="wrap col g40">
+      <SectionHead id="contact-title" title="Contact" lead="GitHub is the one channel. Most of my work is in private repositories, described in the case studies." />
+      <div class="contact">
+        <a class="contact__main card" href="https://github.com/Dieg0CLima">
+          <span>GitHub</span>
+          <b>github.com/Dieg0CLima</b>
+        </a>
+        {repos.map((r) => (
+          <a class="contact__repo card" href={`https://github.com/Dieg0CLima/${r}`}>
+            <span>PUBLIC REPOSITORY</span>
+            <b>{r}</b>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero{padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(48px,8vw,96px)}
+  .hero__row{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+  .hero__text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px}
+  .hero__prompt{font-size:14px;color:var(--ok)}
+  h1{font-size:clamp(40px,7vw,72px);line-height:1.04;font-weight:700;letter-spacing:-1.5px}
+  .hero__tag{font-size:clamp(18px,2.4vw,24px);font-weight:600;color:var(--link)}
+  .hero__lead{font-size:clamp(16px,2vw,19px);line-height:1.55;color:var(--text2);max-width:560px}
+  .hero__meta{font-size:14px;color:var(--text2)}
+  .hero__art{flex:1 1 300px;display:flex;flex-direction:column;align-items:center;gap:24px}
+  .hero__avatar{width:min(240px,60%);height:auto;aspect-ratio:1;object-fit:cover;border:3px solid var(--primary)}
+  .hero__topo{width:100%;max-width:400px;height:auto}
+
+  .about{display:flex;flex-wrap:wrap;gap:40px}
+  .about__text{flex:1 1 380px;display:flex;flex-direction:column;gap:24px}
+  .about__list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px}
+  .about__list li{font-size:17px;line-height:1.6;color:var(--text2)}
+  .about__edu{font-size:13px;color:var(--text2);border-top:1px solid var(--border);padding-top:16px}
+  .focus{list-style:none;margin:0;padding:0;flex:1 1 360px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;align-content:start}
+  .focus li{background:var(--layer);border:1px solid var(--border);border-top:3px solid var(--primary);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+  .focus b{font-size:16px;color:var(--link)}
+  .focus span{font-size:14px;line-height:1.5;color:var(--text2)}
+
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+  .contact a{display:flex;flex-direction:column;text-decoration:none;background:var(--layer);border:1px solid var(--border)}
+  .contact__main{gap:6px;border-left:4px solid var(--primary);padding:24px}
+  .contact__main span{font-family:var(--font-mono);font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
+  .contact__main b{font-size:22px;color:var(--link);overflow-wrap:anywhere}
+  .contact__repo{gap:4px;padding:16px 20px}
+  .contact__repo span{font-family:var(--font-mono);font-size:12px;color:var(--text2)}
+  .contact__repo b{font-family:var(--font-mono);font-size:16px;color:var(--link)}
+</style>

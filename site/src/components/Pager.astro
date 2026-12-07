@@ -1,0 +1,21 @@
+---
+interface Item { slug: string; title: string }
+interface Props { prev?: Item; next?: Item }
+const { prev, next } = Astro.props;
+---
+<nav class="pager" aria-label="More case studies">
+  {prev ? (
+    <a class="pager__a card" href={`/work/${prev.slug}/`} rel="prev"><span>← Previous</span><b>{prev.title}</b></a>
+  ) : <div class="pager__gap"></div>}
+  {next ? (
+    <a class="pager__a pager__a--next card" href={`/work/${next.slug}/`} rel="next"><span>Next →</span><b>{next.title}</b></a>
+  ) : <div class="pager__gap"></div>}
+</nav>
+<style>
+  .pager{display:flex;flex-wrap:wrap;gap:16px}
+  .pager__gap{flex:1 1 280px}
+  .pager__a{flex:1 1 280px;display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--layer);border:1px solid var(--border);padding:20px 24px;text-align:left}
+  .pager__a--next{text-align:right}
+  span{font-family:var(--font-mono);font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+  b{font-size:19px;color:var(--link)}
+</style>

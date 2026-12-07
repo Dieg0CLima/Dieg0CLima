@@ -1,0 +1,10 @@
+---
+interface Props { items: readonly string[]; tone?: 'primary' | 'link' | 'accent' | 'ok'; label?: string }
+const { items, tone = 'primary', label = 'Stack' } = Astro.props;
+---
+<ul class="chips" aria-label={label} role="list">
+  {items.map((s) => <li class:list={['chip', tone !== 'primary' && `chip--${tone}`]}>{s}</li>)}
+</ul>
+<style>
+  ul{list-style:none;margin:0;padding:0}
+</style>

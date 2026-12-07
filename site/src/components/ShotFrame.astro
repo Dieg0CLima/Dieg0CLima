@@ -1,0 +1,35 @@
+---
+// Consistent frame for screenshots of very different products: a window bar (desktop) or a phone bezel (mobile).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  mobile?: boolean;
+  eager?: boolean;
+  widths?: number[];
+  sizes?: string;
+  shadow?: boolean;
+}
+const { src, alt, mobile = false, eager = false, shadow = true } = Astro.props;
+const widths = Astro.props.widths ?? (mobile ? [220, 440] : [480, 720, 1080, 1440]);
+const sizes = Astro.props.sizes ?? (mobile ? '220px' : '(max-width: 820px) calc(100vw - 40px), 560px');
+---
+{mobile ? (
+  <div class:list={['phone', { 'no-shadow': !shadow }]}>
+    <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+  </div>
+) : (
+  <div class:list={['frame', { 'no-shadow': !shadow }]}>
+    <div class="frame__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+    <Image src={src} alt={alt} widths={widths.filter((w) => w <= src.width)} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+  </div>
+)}
+<style is:global>
+  .frame{border:1px solid var(--border);background:var(--bg1);box-shadow:var(--shadow)}
+  .frame__bar{height:28px;background:var(--layer);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;padding:0 12px}
+  .frame__bar span{width:8px;height:8px;border-radius:50%;background:var(--border)}
+  .frame img,.phone img{display:block;width:100%;height:auto}
+  .phone{width:220px;max-width:100%;border:6px solid var(--layer);outline:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:var(--bg1)}
+  .no-shadow{box-shadow:none}
+</style>
