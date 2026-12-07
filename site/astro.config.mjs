@@ -5,5 +5,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory', inlineStylesheets: 'always' },
+  // keep the copy byte-for-byte as written (no curly quotes or dashes substitution)
+  markdown: { smartypants: false },
   devToolbar: { enabled: false },
 });
