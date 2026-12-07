@@ -2,35 +2,27 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// One folder per case study: src/content/work/<slug>/index.md plus its screenshots.
+export const CATEGORIES = ['Network & Telecom', 'Business platforms', 'Websites', 'Side projects'] as const;
+
 const work = defineCollection({
-  loader: glob({
-    pattern: '*/index.md',
-    base: './src/content/work',
-    generateId: ({ entry }) => entry.split('/')[0],
-  }),
+  loader: glob({ pattern: '*.md', base: './src/content/work' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      summary: z.string().max(170),
-      category: z.enum(['Network & Telecom', 'Business platforms', 'Websites', 'Side projects']),
+      slug: z.string(),
+      category: z.enum(CATEGORIES),
+      summary: z.string(),
       role: z.string(),
       period: z.string(),
-      // client is only rendered when showClient is true, so a name can be hidden without deleting it
-      client: z.string().nullable().default(null),
-      showClient: z.boolean().default(false),
-      status: z.string().nullable().default(null),
-      url: z.url().nullable().default(null),
+      client: z.string().optional(),
+      status: z.string().optional(),
+      live: z.url().optional(),
       stack: z.array(z.string()).min(1),
-      highlights: z.array(z.string()).default([]),
-      order: z.number().default(100),
       featured: z.boolean().default(false),
-      draft: z.boolean().default(false),
+      order: z.number().int(),
       cover: image().optional(),
-      coverAlt: z.string().optional(),
-      gallery: z
-        .array(z.object({ src: image(), alt: z.string(), caption: z.string().optional(), mobile: z.boolean().default(false) }))
-        .default([]),
+      highlights: z.array(z.string()),
+      screens: z.array(z.object({ file: image(), caption: z.string(), mobile: z.boolean().default(false) })).default([]),
     }),
 });
 

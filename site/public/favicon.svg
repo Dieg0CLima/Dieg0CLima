@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t d">
-  <title id="t">Diego Costa Lima</title>
-  <desc id="d">Blue square with an OLT glyph: three white horizontal bars.</desc>
-  <rect width="64" height="64" rx="12" fill="#0f62fe"/>
-  <rect x="16" y="18" width="32" height="5" rx="1" fill="#ffffff"/>
-  <rect x="16" y="29.5" width="32" height="5" rx="1" fill="#ffffff"/>
-  <rect x="16" y="41" width="32" height="5" rx="1" fill="#ffffff"/>
-</svg>
