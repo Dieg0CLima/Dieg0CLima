@@ -1,0 +1,84 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Facts from '../components/Facts.astro';
+import Chips from '../components/Chips.astro';
+import Highlights from '../components/Highlights.astro';
+import ShotFrame from '../components/ShotFrame.astro';
+import Gallery from '../components/Gallery.astro';
+import Pager from '../components/Pager.astro';
+import { allWork, type Work } from '../lib/work';
+import { localePath, type Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+
+interface Props { locale: Locale; slug: string }
+const { locale, slug } = Astro.props;
+const ui = t(locale);
+const work = await allWork(locale);
+const i = work.findIndex((w) => w.data.slug === slug);
+const entry = work[i];
+const prev = work[i - 1];
+const next = work[i + 1];
+const d = entry.data;
+const { Content } = await render(entry);
+const coverCaption = d.cover && (d.screens.find((s) => s.file.src === d.cover!.src)?.caption ?? d.title);
+const ref = (w?: Work) => w && { slug: w.data.slug, title: w.data.title };
+---
+<Base locale={locale} path={`/work/${d.slug}/`} title={ui.meta.caseTitle(d.title)} description={d.summary} ogImage={d.cover ? `/og/${d.slug}.png` : undefined} ogType="article" current="work">
+  <section class="head grid-bg" aria-labelledby="case-title">
+    <div class="wrap col">
+      <nav class="crumbs" aria-label={ui.a11y.breadcrumb}>
+        <ol><li><a href={localePath(locale, '/')}>{ui.work.home}</a></li><li><a href={localePath(locale, '/work/')}>{ui.work.title}</a></li><li aria-current="page">{d.title}</li></ol>
+      </nav>
+      <p class="head__cat">{ui.categories[d.category]}</p>
+      <h1 id="case-title">{d.title}</h1>
+      <p class="head__lead">{d.summary}</p>
+      <Facts locale={locale} role={d.role} period={d.period} client={d.client} status={d.status} live={d.live} />
+      <Chips items={d.stack} label={ui.a11y.stack} />
+    </div>
+  </section>
+
+  {d.cover && (
+    <div class="band band--1 band--48">
+      <div class="wrap">
+        <ShotFrame src={d.cover} alt={coverCaption!} eager widths={[640, 960, 1280, 1440]} sizes="(max-width: 1200px) calc(100vw - 40px), 1104px" />
+      </div>
+    </div>
+  )}
+
+  <div class="band band--0 band--72">
+    <div class="wrap">
+      <div class="body">
+        <article class="prose"><Content /></article>
+        <div class="body__aside"><Highlights items={d.highlights} title={ui.case.highlights} /></div>
+      </div>
+    </div>
+  </div>
+
+  {d.screens.length > 0 && <Gallery screens={d.screens} title={d.title} locale={locale} />}
+
+  <div class="band band--0 band--56">
+    <div class="wrap"><Pager prev={ref(prev)} next={ref(next)} base={localePath(locale, '/work/')} labels={{ prev: ui.case.prev, next: ui.case.next, nav: ui.a11y.moreCases }} /></div>
+  </div>
+</Base>
+<style>
+  .head{padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(32px,5vw,64px)}
+  .head .col{gap:24px}
+  .head__cat{font-family:var(--font-mono);font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--ok)}
+  h1{font-size:clamp(32px,5.5vw,56px);line-height:1.08;font-weight:700;letter-spacing:-1px;max-width:900px}
+  .head__lead{font-size:clamp(17px,2vw,20px);line-height:1.55;color:var(--text2);max-width:760px}
+  .body{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+  .prose{flex:999 1 520px;min-width:0;max-width:760px;font-size:17px}
+  .body__aside{flex:1 1 300px;min-width:0;position:sticky;top:88px}
+  .prose :global(h2){font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:600;padding-top:8px;border-top:1px solid var(--border);margin:48px 0 14px}
+  .prose :global(h2:first-child){margin-top:0}
+  .prose :global(p){margin:0 0 14px;line-height:1.7;color:var(--text2)}
+  .prose :global(ul),.prose :global(ol){margin:0 0 14px;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+  .prose :global(li){line-height:1.65;color:var(--text2)}
+  .prose :global(strong){color:var(--text)}
+  .prose :global(a){color:var(--link)}
+  .prose :global(code){font-family:var(--font-mono);font-size:.9em;background:var(--layer);border:1px solid var(--border);padding:1px 5px;overflow-wrap:anywhere}
+  .prose > :global(:last-child){margin-bottom:0}
+  @media (max-width:899px){.body__aside{position:static}}
+</style>
+

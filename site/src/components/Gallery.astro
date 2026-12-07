@@ -5,19 +5,22 @@ import SectionHead from './SectionHead.astro';
 import Icon from './Icon.astro';
 
 interface Screen { file: ImageMetadata; caption: string; mobile: boolean }
-interface Props { screens: Screen[]; title: string }
-const { screens, title } = Astro.props;
+import type { Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { screens: Screen[]; title: string; locale: Locale }
+const { screens, title, locale } = Astro.props;
+const ui = t(locale);
 const n = screens.length;
 ---
 <section class="band band--1 band--72" aria-labelledby="screens-title">
   <div class="wrap col g40">
-    <SectionHead id="screens-title" title="Screens" lead="Captured locally with fictitious data." />
+    <SectionHead id="screens-title" title={ui.case.screens} lead={ui.case.fictitious} />
     <ul class="gallery" role="list">
       {screens.map((s, i) => (
         <li>
           <figure class:list={['shot', { 'shot--mobile': s.mobile }]}>
             {/* a link to the full image without JS; upgraded to a button that opens the lightbox */}
-            <a class="shot__open" href={s.file.src} data-lb-index={i} data-lb-src={s.file.src} data-lb-w={s.file.width} data-lb-h={s.file.height} data-lb-mobile={s.mobile ? '' : undefined} data-lb-caption={s.caption} aria-label={`Open screenshot ${i + 1} of ${n}: ${s.caption}`}>
+            <a class="shot__open" href={s.file.src} data-lb-index={i} data-lb-src={s.file.src} data-lb-w={s.file.width} data-lb-h={s.file.height} data-lb-mobile={s.mobile ? '' : undefined} data-lb-caption={s.caption} aria-label={ui.a11y.openShot(i + 1, n, s.caption)}>
               <ShotFrame src={s.file} alt={s.caption} mobile={s.mobile} />
             </a>
             <figcaption>{s.caption}</figcaption>
@@ -28,24 +31,24 @@ const n = screens.length;
   </div>
 </section>
 
-<dialog class="lb" aria-label={`${title} screenshots`} data-title={title}>
+<dialog class="lb" aria-label={ui.a11y.screenshots(title)} data-title={title}>
   <div class="lb__top">
     <span class="lb__count" aria-live="polite"></span>
-    <button type="button" class="lb__btn" data-lb-close aria-label="Close"><Icon name="close" /></button>
+    <button type="button" class="lb__btn" data-lb-close aria-label={ui.a11y.close}><Icon name="close" /></button>
   </div>
   <div class="lb__stage">
-    <button type="button" class="lb__btn" data-lb-prev aria-label="Previous screenshot"><Icon name="prev" /></button>
+    <button type="button" class="lb__btn" data-lb-prev aria-label={ui.a11y.prevShot}><Icon name="prev" /></button>
     <div class="lb__view">
       <div class="frame no-shadow lb__frame">
         <div class="frame__bar" aria-hidden="true"><span></span><span></span><span></span></div>
         <img class="lb__img" alt="" decoding="async" />
       </div>
     </div>
-    <button type="button" class="lb__btn" data-lb-next aria-label="Next screenshot"><Icon name="next" /></button>
+    <button type="button" class="lb__btn" data-lb-next aria-label={ui.a11y.nextShot}><Icon name="next" /></button>
   </div>
   <div class="lb__cap">
     <p class="lb__caption"></p>
-    <p class="lb__hint">Esc closes · ← → navigate · Captured locally with fictitious data</p>
+    <p class="lb__hint">{ui.case.lightboxHint}</p>
   </div>
 </dialog>
 

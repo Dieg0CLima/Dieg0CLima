@@ -1,8 +1,12 @@
 ---
 import Icon from './Icon.astro';
-// Shows a sun in dark mode, a moon in light mode. Label is kept in sync by the header script.
+import type { Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+// Shows a sun in dark mode, a moon in light mode. The header script keeps the label in sync.
+interface Props { locale: Locale }
+const a = t(Astro.props.locale).a11y;
 ---
-<button type="button" class="icon-btn theme-toggle" aria-label="Switch theme" data-theme-toggle>
+<button type="button" class="icon-btn theme-toggle" aria-label={a.toLight} data-theme-toggle data-to-light={a.toLight} data-to-dark={a.toDark}>
   <Icon name="sun" class="i-sun" />
   <Icon name="moon" class="i-moon" />
 </button>

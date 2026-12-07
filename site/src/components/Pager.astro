@@ -1,14 +1,14 @@
 ---
 interface Item { slug: string; title: string }
-interface Props { prev?: Item; next?: Item }
-const { prev, next } = Astro.props;
+interface Props { prev?: Item; next?: Item; base: string; labels: { prev: string; next: string; nav: string } }
+const { prev, next, base, labels } = Astro.props;
 ---
-<nav class="pager" aria-label="More case studies">
+<nav class="pager" aria-label={labels.nav}>
   {prev ? (
-    <a class="pager__a card" href={`/work/${prev.slug}/`} rel="prev"><span>← Previous</span><b>{prev.title}</b></a>
+    <a class="pager__a card" href={`${base}${prev.slug}/`} rel="prev"><span>{labels.prev}</span><b>{prev.title}</b></a>
   ) : <div class="pager__gap"></div>}
   {next ? (
-    <a class="pager__a pager__a--next card" href={`/work/${next.slug}/`} rel="next"><span>Next →</span><b>{next.title}</b></a>
+    <a class="pager__a pager__a--next card" href={`${base}${next.slug}/`} rel="next"><span>{labels.next}</span><b>{next.title}</b></a>
   ) : <div class="pager__gap"></div>}
 </nav>
 <style>

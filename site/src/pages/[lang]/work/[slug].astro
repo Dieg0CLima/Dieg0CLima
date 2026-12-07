@@ -1,0 +1,12 @@
+---
+import CaseStudy from '../../../views/CaseStudy.astro';
+import { allWork } from '../../../lib/work';
+import type { Locale } from '../../../i18n/config';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of ['en', 'es'] as const) for (const w of await allWork(lang)) out.push({ params: { lang, slug: w.data.slug } });
+  return out;
+}
+---
+<CaseStudy locale={Astro.params.lang as Locale} slug={Astro.params.slug} />

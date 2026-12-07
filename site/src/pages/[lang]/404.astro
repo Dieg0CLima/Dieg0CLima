@@ -1,0 +1,8 @@
+---
+// /en/404/ and /es/404/: loaded in place by /404.html when the missing URL is under /en/ or /es/
+import NotFound from '../../views/NotFound.astro';
+import type { Locale } from '../../i18n/config';
+
+export const getStaticPaths = () => [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
+---
+<NotFound locale={Astro.params.lang as Locale} />

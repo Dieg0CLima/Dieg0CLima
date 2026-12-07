@@ -1,22 +1,26 @@
 ---
 import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.jpg';
-const lights = ['ONT online', 'tests passing', 'coffee deserved'];
+import type { Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale }
+const ui = t(Astro.props.locale);
+const lights = ui.footer.lights;
 ---
 <footer class="ftr grid-bg">
   <div class="wrap">
     <div class="ftr__col">
       <div class="ftr__quote">
         <Image src={avatar} alt="" width={56} height={56} densities={[1, 2]} class="ftr__avatar" />
-        <p>If the ONT is online and the tests are green, the coffee is well deserved.</p>
+        <p>{ui.footer.quote}</p>
       </div>
-      <ul class="ftr__lights" aria-label="Status">
+      <ul class="ftr__lights" aria-label={ui.a11y.status}>
         {lights.map((l, i) => (
           <li><span class="pulse" style={`animation-delay:${(i * 0.6).toFixed(1)}s`} aria-hidden="true"></span>{l}</li>
         ))}
       </ul>
       <div class="ftr__bottom">
-        <span>Diego Costa Lima · Brasília, DF, Brazil</span>
+        <span>{ui.footer.place}</span>
         <a href="https://github.com/Dieg0CLima">github.com/Dieg0CLima</a>
       </div>
     </div>

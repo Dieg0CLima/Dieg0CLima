@@ -3,41 +3,48 @@ import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.jpg';
 import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import LangSwitch from './LangSwitch.astro';
+import { localePath, type Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
 
-interface Props { current?: 'work' }
-const { current } = Astro.props;
+interface Props { locale: Locale; path: string; current?: 'work' }
+const { locale, path, current } = Astro.props;
+const ui = t(locale);
+const home = localePath(locale, '/');
 const links = [
-  { href: '/work/', label: 'Work', key: 'work' },
-  { href: '/#about', label: 'About' },
-  { href: '/#stack', label: 'Stack' },
-  { href: '/#contact', label: 'Contact' },
+  { href: localePath(locale, '/work/'), label: ui.nav.work, key: 'work' },
+  { href: `${home}#about`, label: ui.nav.about },
+  { href: `${home}#stack`, label: ui.nav.stack },
+  { href: `${home}#contact`, label: ui.nav.contact },
 ];
 ---
 <header class="hdr">
   <div class="wrap">
     <div class="hdr__row">
-      <a href="/" class="hdr__brand">
+      <a href={home} class="hdr__brand">
         <Image src={avatar} alt="" width={32} height={32} densities={[1, 2]} loading="eager" class="hdr__avatar" />
         Diego Costa Lima
       </a>
-      <nav class="dnav" aria-label="Main">
+      <nav class="dnav" aria-label={ui.a11y.mainNav}>
         {links.map((l) => (
           <a href={l.href} aria-current={l.key && l.key === current ? 'page' : undefined}>{l.label}</a>
         ))}
-        <ThemeToggle />
+        <LangSwitch locale={locale} path={path} />
+        <ThemeToggle locale={locale} />
       </nav>
       <div class="mbtn">
-        <ThemeToggle />
-        <button type="button" class="icon-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
+        <ThemeToggle locale={locale} />
+        <button type="button" class="icon-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label={ui.a11y.openMenu} data-label-open={ui.a11y.openMenu} data-label-close={ui.a11y.closeMenu} data-menu-toggle>
           <Icon name="menu" class="i-open" />
           <Icon name="close" class="i-close" />
         </button>
       </div>
     </div>
-    <nav id="mobile-menu" class="mmenu" aria-label="Main (mobile)">
+    <nav id="mobile-menu" class="mmenu" aria-label={ui.a11y.mainNavMobile}>
       {links.map((l) => (
         <a href={l.href} aria-current={l.key && l.key === current ? 'page' : undefined}>{l.label}</a>
       ))}
+      <div class="mmenu__lang"><LangSwitch locale={locale} path={path} /></div>
     </nav>
   </div>
 </header>
@@ -48,6 +55,7 @@ const links = [
   .hdr__brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:600;font-size:16px;min-height:44px}
   .hdr__avatar{width:32px;height:32px;object-fit:cover;border:1px solid var(--primary)}
   .dnav{display:flex;align-items:center;gap:28px}
+  .mmenu__lang{padding-top:8px}
   .dnav a{color:var(--text2);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
   .dnav a:hover{color:var(--text)}
   .dnav a[aria-current=page]{color:var(--text);border-bottom-color:var(--primary)}
@@ -73,7 +81,9 @@ const links = [
   const mq = matchMedia('(prefers-color-scheme: light)');
   const sync = () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', `Switch to ${next} theme`));
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) =>
+      b.setAttribute('aria-label', (next === 'light' ? b.dataset.toLight : b.dataset.toDark) ?? ''),
+    );
   };
   document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -95,7 +105,7 @@ const links = [
   const setOpen = (open: boolean) => {
     hdr.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.setAttribute('aria-label', (open ? btn.dataset.labelClose : btn.dataset.labelOpen) ?? '');
   };
   btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
   document.querySelectorAll('#mobile-menu a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
