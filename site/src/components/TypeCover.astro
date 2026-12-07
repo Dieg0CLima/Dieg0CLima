@@ -1,0 +1,16 @@
+---
+// Typographic cover for case studies without screenshots: path, fiber line with n nodes, first technology.
+interface Props { slug: string; nodes: number; tech: string }
+const { slug, nodes, tech } = Astro.props;
+const step = 240 / nodes;
+const xs = Array.from({ length: nodes }, (_, i) => (30 + i * step - 7).toFixed(1));
+---
+<div class="wcard__type grid-bg" aria-hidden="true">
+  <span class="wcard__path">~/work/{slug}</span>
+  <svg viewBox="0 0 300 80" focusable="false">
+    <path class="flow" d="M30.0 40H270.0" stroke="var(--accent)" stroke-width="2" fill="none" />
+    {xs.map((x) => <rect class="node" x={x} y="33" width="14" height="14" />)}
+    <circle class="dot pulse" cx="270.0" cy="40" r="7" />
+  </svg>
+  <span class="wcard__tech">{tech}</span>
+</div>

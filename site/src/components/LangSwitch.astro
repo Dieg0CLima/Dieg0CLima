@@ -1,0 +1,27 @@
+---
+import { LOCALES, HTML_LANG, LOCALE_LABEL, localePath, type Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale; path: string; class?: string }
+const { locale, path } = Astro.props;
+---
+<ul class="lang" aria-label={t(locale).a11y.language}>
+  {LOCALES.map((l) => (
+    <li>
+      <a href={localePath(l, path)} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === locale ? 'true' : undefined} title={LOCALE_LABEL[l].name} data-lang={l}>
+        <span aria-hidden="true">{LOCALE_LABEL[l].short}</span><span class="sr-only">{LOCALE_LABEL[l].name}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .lang{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px}
+  a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:44px;padding:0 4px;font-family:var(--font-mono);font-size:13px;color:var(--text2);text-decoration:none;border-bottom:2px solid transparent}
+  a:hover{color:var(--text)}
+  a[aria-current]{color:var(--text);border-bottom-color:var(--primary)}
+</style>
+<script>
+  // remember an explicit language choice (used by the 404 page to pick its language)
+  document.querySelectorAll<HTMLAnchorElement>('.lang a[data-lang]').forEach((a) =>
+    a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang!); } catch {} }),
+  );
+</script>

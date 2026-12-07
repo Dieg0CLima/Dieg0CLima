@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { allWork, CATEGORIES, categoryId } from '../lib/work';
+import { localePath, type Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = t(locale);
+const work = await allWork(locale);
+const groups = CATEGORIES.map((c) => ({ name: ui.categories[c], id: categoryId(c), items: work.filter((w) => w.data.category === c) })).filter((g) => g.items.length);
+---
+<Base locale={locale} path="/work/" title={ui.meta.workTitle} description={ui.meta.workDescription(work.length)} current="work">
+  <section class="intro grid-bg" aria-labelledby="work-h1">
+    <div class="wrap col">
+      <nav class="crumbs" aria-label={ui.a11y.breadcrumb}>
+        <ol><li><a href={localePath(locale, '/')}>{ui.work.home}</a></li><li aria-current="page">{ui.work.title}</li></ol>
+      </nav>
+      <h1 id="work-h1">{ui.work.title}</h1>
+      <p class="intro__lead">{ui.work.lead(work.length)}</p>
+      {/* jump links without JS; with JS they become filter toggles */}
+      <nav aria-label={ui.a11y.categories} data-filter data-filter-label={ui.a11y.filter} data-all={`${ui.work.all} · ${work.length}`}>
+        <ul class="jumps">
+          {groups.map((g) => <li><a href={`#${g.id}`}>{g.name} · {g.items.length}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <div class="band band--0 band--72">
+    <div class="wrap col g40">
+      {groups.map((g) => (
+        <section class="col g40" id={g.id} aria-labelledby={`${g.id}-title`}>
+          <SectionHead id={`${g.id}-title`} title={g.name} lead={ui.work.count(g.items.length)} />
+          <div class="cards">{g.items.map((w) => <WorkCard work={w} />)}</div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+<style>
+  .intro{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+  .intro .col{gap:20px}
+  h1{font-size:clamp(36px,6vw,56px);line-height:1.08;font-weight:700;letter-spacing:-1px}
+  .intro__lead{font-size:18px;line-height:1.55;color:var(--text2);max-width:640px}
+  .jumps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .jumps a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:13px;color:var(--link);text-decoration:none;border:1px solid var(--border);background:var(--layer);padding:10px 14px}
+  .jumps a:hover{background:var(--layerH)}
+  section[id]{scroll-margin-top:80px}
+  .jumps :global(button){display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:13px;color:var(--link);border:1px solid var(--border);background:var(--layer);padding:10px 14px;cursor:pointer}
+  .jumps :global(button):hover{background:var(--layerH)}
+  .jumps :global(button)[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--onprimary)}
+  .jumps :global(button):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+</style>
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-filter]');
+  if (nav) {
+    nav.setAttribute('aria-label', nav.dataset.filterLabel!);
+    const list = nav.querySelector('ul')!;
+    const mk = (text: string, id: string) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text;
+      b.dataset.target = id;
+      return b;
+    };
+    const all = document.createElement('li');
+    all.append(mk(nav.dataset.all!, ''));
+    list.prepend(all);
+    for (const a of list.querySelectorAll('a')) a.replaceWith(mk(a.textContent!, a.hash.slice(1)));
+    const buttons = [...list.querySelectorAll<HTMLButtonElement>('button')];
+    const sections = buttons.slice(1).map((b) => document.getElementById(b.dataset.target!)!);
+    const apply = (id: string, push: boolean) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.target === id)));
+      sections.forEach((s) => (s.hidden = id !== '' && s.id !== id));
+      if (push) history.replaceState(null, '', id ? `#${id}` : location.pathname);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.target!, true)));
+    const start = location.hash.slice(1);
+    apply(sections.some((s) => s.id === start) ? start : '', false);
+  }
+</script>

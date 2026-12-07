@@ -1,0 +1,9 @@
+---
+import CaseStudy from '../../views/CaseStudy.astro';
+import { allWork } from '../../lib/work';
+
+export async function getStaticPaths() {
+  return (await allWork('pt-br')).map((w) => ({ params: { slug: w.data.slug } }));
+}
+---
+<CaseStudy locale="pt-br" slug={Astro.params.slug} />

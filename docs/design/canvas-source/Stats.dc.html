@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stats cards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#161616}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+.flow{stroke-dasharray:6 6;animation:flow 1.6s linear infinite}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.ln{opacity:0;animation:show .01s forwards}
+.cur{animation:blink 1s step-end infinite}
+@media (prefers-reduced-motion:reduce){.flow,.pulse,.cur{animation:none}.ln{animation:none;opacity:1}}
+</style>
+</helmet>
+<div style="width:980px;height:200px;display:flex;gap:20px;font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;color:#fff">
+<div style="width:480px;height:200px;box-sizing:border-box;background:#262626;border:1px solid #393939;border-left:6px solid #0f62fe;padding:20px 24px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:18px;font-weight:600">GitHub activity</h2><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#a8a8a8">snapshot 2026-12-07</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:34px;font-weight:600;color:#78a9ff">282</span><span style="font-size:13px;color:#c6c6c6">Commits, last year</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:34px;font-weight:600;color:#78a9ff">92</span><span style="font-size:13px;color:#c6c6c6">Pull requests</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:34px;font-weight:600;color:#78a9ff">1</span><span style="font-size:13px;color:#c6c6c6">Issues</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:34px;font-weight:600;color:#78a9ff">0</span><span style="font-size:13px;color:#c6c6c6">Stars received</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #393939;padding-top:12px;font-size:13px;color:#c6c6c6"><span>Public repositories only. Updated by GitHub Actions.</span><span style="font-family:'IBM Plex Mono',monospace;font-size:15px;color:#42be65">Rank B-</span></div>
+</div>
+<div style="width:480px;height:200px;box-sizing:border-box;background:#262626;border:1px solid #393939;border-left:6px solid #0f62fe;padding:20px 24px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:18px;font-weight:600">Languages</h2><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#a8a8a8">public repos, by code volume</span></div>
+<div style="display:flex;height:12px;gap:2px"><span style="flex:70;background:#0f62fe"></span><span style="flex:17;background:#78a9ff"></span><span style="flex:12;background:#42be65"></span><span style="flex:1;background:#c6c6c6"></span><span style="flex:.4;background:#8d8d8d"></span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;font-size:14px;color:#f4f4f4">
+<div style="display:flex;justify-content:space-between"><span><b style="display:inline-block;width:10px;height:10px;background:#0f62fe;margin-right:8px"></b>Ruby</span><span style="font-family:'IBM Plex Mono',monospace">70%</span></div>
+<div style="display:flex;justify-content:space-between"><span><b style="display:inline-block;width:10px;height:10px;background:#78a9ff;margin-right:8px"></b>C++</span><span style="font-family:'IBM Plex Mono',monospace">17%</span></div>
+<div style="display:flex;justify-content:space-between"><span><b style="display:inline-block;width:10px;height:10px;background:#42be65;margin-right:8px"></b>Shell</span><span style="font-family:'IBM Plex Mono',monospace">12%</span></div>
+<div style="display:flex;justify-content:space-between"><span><b style="display:inline-block;width:10px;height:10px;background:#c6c6c6;margin-right:8px"></b>Python</span><span style="font-family:'IBM Plex Mono',monospace">1%</span></div>
+<div style="display:flex;justify-content:space-between"><span><b style="display:inline-block;width:10px;height:10px;background:#8d8d8d;margin-right:8px"></b>Vue</span><span style="font-family:'IBM Plex Mono',monospace">&lt;1%</span></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":980,"height":200}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

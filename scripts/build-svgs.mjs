@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { rank } from './rank.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets');
@@ -47,59 +48,24 @@ const W_SANS = 0.6;
 const W_SANS_BOLD = 0.66;
 const W_MONO = 0.61;
 
-// ─── Content (from the profile brief only) ─────────────────────────────────────
+// ─── Content (data/profile.json, built from the profile brief only) ────────────
 
-const PROFILE = {
-  name: 'Diego Costa Lima',
-  login: 'Dieg0CLima',
-  location: 'Brasília, DF, Brazil',
-  tagline: 'Full Stack Developer · Network & Telecom Software',
-  support: ['I build software that runs internet service providers:', 'from SNMP on the OLT to the screen in the NOC.'],
-  techLine: 'Elixir · Ruby · TypeScript · Vue',
-  closing: 'If the ONT is online and the tests are green, the coffee is well deserved.',
-};
-
-const PIPELINE = [
-  { step: 'SOURCE', title: 'OLT / ONT', sub: 'GPON · SNMP' },
-  { step: 'COLLECT', title: 'Elixir/OTP + Oban', sub: 'provisioning · telemetry' },
-  { step: 'MONITOR', title: 'Zabbix', sub: 'live status · traffic' },
-  { step: 'SERVE', title: 'Rails', sub: 'APIs · multi-tenant' },
-  { step: 'OPERATE', title: 'NOC map', sub: 'Vue 3 + TypeScript' },
-];
-
-const DOMAINS = [
-  { title: 'GPON / OLT management', desc: 'Multi-vendor ONT provisioning, OLT/ONT telemetry over SNMP, fiber plant maps and audited changes with RBAC and LDAP login.', stack: 'Elixir/OTP · Phoenix · Oban · PostgreSQL · Vue 3 + Carbon · Leaflet' },
-  { title: 'NOC & monitoring', desc: 'Topology map editor on Zabbix with live status, traffic and KMZ/KML import; per-contract interface graphs; a Zabbix browser extension.', stack: 'Rails · Vue 3 + TypeScript · Zabbix API · Sidekiq · Redis' },
-  { title: 'DNS for ISPs', desc: 'Recursive and authoritative DNS with RPZ filtering: a central control plane plus a local appliance per site, shipped as Docker images.', stack: 'Rails · FastAPI · Knot · BIND · Vue 3 · React · Docker' },
-  { title: 'RADIUS & network ops', desc: 'ISP management on FreeRADIUS (auth, accounting, billing) and a config backup engine with compliance checks and firmware inventory.', stack: 'Rails API · Vue.js · FreeRADIUS · Rust' },
-  { title: 'Business platforms', desc: 'NF-e issuing API with a layered design, a B2G sales CRM (110 requirements, 12 modules), a multi-tenant municipal portal and an ISP integration hub.', stack: 'Rails 8 · Pundit · AASM · GoodJob · Hotwire · React · TanStack' },
-  { title: 'Computer vision at the edge', desc: 'License plate recognition for Brazilian plates running on edge devices, with a worker pipeline and a local UI.', stack: 'Python · YOLO (Ultralytics) · OpenCV · fast-alpr' },
-  { title: 'Websites & landing pages', desc: 'Institutional sites and landing pages with a focus on performance and accessibility.', stack: 'Astro · Nuxt · Tailwind CSS' },
-  { title: 'Side projects', desc: 'A GitHub → Discord notification bot and an RPG prototype in Godot 4. Questbound has its own strip below.', stack: 'TypeScript · Fastify · BullMQ · Godot' },
-];
-
-const STACK = [
-  { label: 'Languages', items: ['Ruby', 'Elixir', 'TypeScript', 'JavaScript', 'Python', 'Rust', 'Shell'] },
-  { label: 'Frameworks', items: ['Ruby on Rails', 'Phoenix', 'FastAPI', 'Flask', 'Fastify', 'Vue.js', 'Nuxt', 'React', 'Astro', 'Vite', 'Tailwind CSS', 'IBM Carbon', 'Leaflet', 'Tauri', 'Godot', 'OpenCV'] },
-  { label: 'Data & infra', items: ['PostgreSQL', 'Redis', 'Sidekiq', 'Oban', 'Docker', 'Nginx', 'Caddy', 'GitHub Actions'] },
-  { label: 'Network', items: ['GPON', 'OLT/ONT', 'SNMP', 'Zabbix', 'Knot DNS', 'Knot Resolver', 'BIND', 'RPZ', 'FreeRADIUS'] },
-];
-
+const DATA = JSON.parse(readFileSync(join(ROOT, 'data', 'profile.json'), 'utf8'));
+const PROFILE = DATA;
+const PIPELINE = DATA.pipeline;
+const DOMAINS = DATA.domains;
+const STACK = DATA.stack;
+const QUESTBOUND = DATA.questbound;
+const pad = (s, w) => s + ' '.repeat(Math.max(0, w - [...s].length));
 const TERMINAL = [
   ['cmd', 'whoami'],
-  ['out', [['Diego Costa Lima', 'text'], [' · Brasília, Brazil · Full Stack · Network & Telecom', 'text2']]],
+  ['out', [[DATA.name, 'text'], [' · Brasília, Brazil · Full Stack · Network & Telecom', 'text2']]],
   ['gap'],
   ['cmd', 'cat focus.txt'],
-  ['out', [['▸ Network & Telecom  ', 'link'], ['GPON/OLT provisioning over SNMP, Zabbix, DNS and RADIUS', 'text2']]],
-  ['out', [['▸ Backend            ', 'link'], ['Ruby on Rails APIs and Elixir/OTP services on PostgreSQL', 'text2']]],
-  ['out', [['▸ Frontend           ', 'link'], ['Vue 3 + TypeScript, Nuxt, React and design systems', 'text2']]],
-  ['out', [['▸ Delivery           ', 'link'], ['Docker, one-command production installers, GitHub Actions', 'text2']]],
+  ...DATA.areas.map((a) => ['out', [[pad(`▸ ${a.area}`, 21), 'link'], [a.terminal, 'text2']]]),
   ['gap'],
   ['cmd', 'cat principles.txt'],
-  ['out', [['01 ', 'accent'], ['Never fabricate data: an honest empty state beats a fake number.', 'text2']]],
-  ['out', [['02 ', 'accent'], ['Scalable by default: pagination, queues and indexes from day one.', 'text2']]],
-  ['out', [['03 ', 'accent'], ['Architecture decisions become ADRs, not hallway memory.', 'text2']]],
-  ['out', [['04 ', 'accent'], ['Validate against real equipment, not just a green test.', 'text2']]],
+  ...DATA.principles.map((p, i) => ['out', [[`${String(i + 1).padStart(2, '0')} `, 'accent'], [p, 'text2']]]),
   ['gap'],
   ['prompt'],
 ];
@@ -474,9 +440,9 @@ function questbound(t, theme) {
       hexGrid.push(`<polygon points="${pts}"/>`);
     }
   }
-  const { svg: chips } = chipRow(t, ['Rust', 'Tauri', 'Vue 3', 'TypeScript'], 220, 640, 140, { size: 12, h: 26 });
-  const { svg: mods } = chipRow(t, ['Tormenta20', 'Cairn'], 866, 1160, 146, { size: 12, h: 26, strong: true });
-  const descLine = 'A modular, plugin-first, offline-first virtual tabletop for RPGs.';
+  const { svg: chips } = chipRow(t, QUESTBOUND.stack, 220, 640, 140, { size: 12, h: 26 });
+  const { svg: mods } = chipRow(t, QUESTBOUND.modules, 866, 1160, 146, { size: 12, h: 26, strong: true });
+  const descLine = QUESTBOUND.description;
   assertFits('questbound', descLine, textWidth(descLine, 15), 832 - 220);
   const body = `    <g fill="none" stroke="${t.border}" stroke-width="1" opacity="0.8">${hexGrid.join('')}</g>
     <polygon points="${hex.join(' ')}" fill="${t.layer}" stroke="${t.primary}" stroke-width="3"/>
@@ -493,7 +459,7 @@ ${mods}`;
   return frame({
     id: 'questbound', w: 1200, h: 200, t, glow: [0.1, 0.5, 0.35],
     title: 'Questbound, a side project',
-    desc: `${theme === 'dark' ? 'Dark' : 'Light'} strip with a twenty-sided die and a hex map: Questbound, ${descLine.replace(/^A /, 'a ')} Built with Rust, Tauri, Vue 3 and TypeScript, with system modules for Tormenta20 and Cairn.`,
+    desc: `${theme === 'dark' ? 'Dark' : 'Light'} strip with a twenty-sided die and a hex map: Questbound, ${descLine.replace(/^A /, 'a ')} Built with ${QUESTBOUND.stack.slice(0, -1).join(', ')} and ${QUESTBOUND.stack.at(-1)}, with system modules for ${QUESTBOUND.modules.join(' and ')}.`,
     body,
   });
 }
@@ -551,20 +517,6 @@ ${(() => {
 // ─── Stats ─────────────────────────────────────────────────────────────────────
 
 const fmt = (v) => v.toLocaleString('en-US');
-
-function rank(s) {
-  // github-readme-stats formula (MIT, anuraghazra)
-  const exp = (x) => 1 - 2 ** -x;
-  const log = (x) => x / (1 + x);
-  const w = [
-    [2, exp(s.commits / 250)], [3, exp(s.pullRequests / 50)], [1, exp(s.issues / 25)],
-    [1, exp(s.reviews / 2)], [4, log(s.stars / 50)], [1, log(s.followers / 10)],
-  ];
-  const total = w.reduce((a, [k]) => a + k, 0);
-  const pct = (1 - w.reduce((a, [k, v]) => a + k * v, 0) / total) * 100;
-  const levels = [[1, 'S'], [12.5, 'A+'], [25, 'A'], [37.5, 'A-'], [50, 'B+'], [62.5, 'B'], [75, 'B-'], [87.5, 'C+'], [100, 'C']];
-  return { level: levels.find(([th]) => pct <= th)[1], pct };
-}
 
 function statsCard(t, theme, s) {
   const { level, pct } = rank(s);

@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import type { Work } from '../lib/work';
+import { cardLabel, coverNodes } from '../lib/work';
+import TypeCover from './TypeCover.astro';
+import Chips from './Chips.astro';
+import { localePath } from '../i18n/config';
+import { t } from '../i18n/ui';
+
+interface Props { work: Work; heading?: 'h3' | 'h2' }
+const { work } = Astro.props;
+const d = work.data;
+---
+<a class="wcard card" href={localePath(d.locale, `/work/${d.slug}/`)}>
+  {d.cover ? (
+    <div class="wcard__media">
+      <Image src={d.cover} alt="" widths={[400, 600, 800]} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1100px) 50vw, 370px" loading="lazy" />
+    </div>
+  ) : (
+    <TypeCover slug={d.slug} nodes={coverNodes(work)} tech={d.stack[0]} />
+  )}
+  <div class="wcard__body">
+    <div class="label">{cardLabel(work)}</div>
+    <h3>{d.title}</h3>
+    <p>{d.summary}</p>
+    <div class="wcard__chips"><Chips items={d.stack.slice(0, 4)} label={t(d.locale).a11y.stack} /></div>
+  </div>
+</a>

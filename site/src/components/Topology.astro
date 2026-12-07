@@ -1,0 +1,33 @@
+---
+// OLT → splitters → ONTs, the hero drawing. variant "offline" is the 404 version.
+interface Props { variant?: 'online' | 'offline'; class?: string; [attr: string]: unknown }
+const { variant = 'online', class: cls, ...rest } = Astro.props;
+---
+<svg class={cls} {...rest} viewBox="0 0 400 240" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="var(--accent)" stroke-width="2">
+    <path class="flow" d="M64 120H130" />
+    <path class="flow" d="M130 120V70H230M130 120V170H230" />
+    {variant === 'online' ? (
+      <path class="flow" d="M230 70V40H340M230 70V100H340M230 170V140H340M230 170V200H340" />
+    ) : (
+      <><path d="M230 70V40H300" stroke-dasharray="3 7" /><path d="M230 70V100H300" stroke-dasharray="3 7" /></>
+    )}
+  </g>
+  <rect x="8" y="98" width="56" height="44" style="fill:var(--primary);stroke:var(--link);stroke-width:2" />
+  <text x="36" y="125" fill="#ffffff" font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="middle">OLT</text>
+  <g class="node"><rect x="122" y="112" width="16" height="16" /><rect x="222" y="62" width="16" height="16" /><rect x="222" y="162" width="16" height="16" /></g>
+  {variant === 'online' ? (
+    <g class="dot">
+      <circle class="pulse" cx="348" cy="40" r="7" />
+      <circle class="pulse" style="animation-delay:.6s" cx="348" cy="100" r="7" />
+      <circle class="pulse" style="animation-delay:1.2s" cx="348" cy="140" r="7" />
+      <circle class="pulse" style="animation-delay:1.8s" cx="348" cy="200" r="7" />
+    </g>
+  ) : (
+    <>
+      <g style="fill:var(--bg0);stroke:var(--text3);stroke-width:2"><circle cx="308" cy="40" r="7" /><circle cx="308" cy="100" r="7" /></g>
+      <g class="dot"><circle class="pulse" cx="348" cy="170" r="7" /></g>
+      <text x="308" y="130" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" style="fill:var(--text2)">offline</text>
+    </>
+  )}
+</svg>

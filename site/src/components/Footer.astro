@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import type { Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale }
+const ui = t(Astro.props.locale);
+const lights = ui.footer.lights;
+---
+<footer class="ftr grid-bg">
+  <div class="wrap">
+    <div class="ftr__col">
+      <div class="ftr__quote">
+        <Image src={avatar} alt="" width={56} height={56} densities={[1, 2]} class="ftr__avatar" />
+        <p>{ui.footer.quote}</p>
+      </div>
+      <ul class="ftr__lights" aria-label={ui.a11y.status}>
+        {lights.map((l, i) => (
+          <li><span class="pulse" style={`animation-delay:${(i * 0.6).toFixed(1)}s`} aria-hidden="true"></span>{l}</li>
+        ))}
+      </ul>
+      <div class="ftr__bottom">
+        <span>{ui.footer.place}</span>
+        <a href="https://github.com/Dieg0CLima">github.com/Dieg0CLima</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<style>
+  .ftr{border-top:1px solid var(--border);padding-top:56px;padding-bottom:40px}
+  .ftr__col{display:flex;flex-direction:column;gap:20px}
+  .ftr__quote{display:flex;align-items:center;gap:16px}
+  .ftr__avatar{width:56px;height:56px;object-fit:cover;border:2px solid var(--primary);flex:none}
+  .ftr__quote p{font-size:18px;font-weight:600;line-height:1.35}
+  .ftr__lights{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+  .ftr__lights li{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);color:var(--text2)}
+  .ftr__lights span{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  .ftr__bottom{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--border);padding-top:20px;font-size:14px;color:var(--text2)}
+  .ftr__bottom a{color:var(--link);min-height:24px}
+</style>

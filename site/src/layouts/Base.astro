@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { LOCALES, DEFAULT_LOCALE, HTML_LANG, OG_LOCALE, localePath, type Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  /** path without the locale prefix, e.g. /work/olt-system/ — used for hreflang and the language switcher */
+  path: string;
+  title: string;
+  description: string;
+  /** path of the OG image, e.g. /og/olt-system.png */
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  current?: 'work';
+  /** 404 and similar: no canonical, not indexed */
+  noindex?: boolean;
+  /** the 404 page: noindex, and the language switcher points to each home */
+  notFound?: boolean;
+}
+const { locale, path, title, description, ogType = 'website', current, notFound = false } = Astro.props;
+const noindex = notFound || Astro.props.noindex === true;
+const ogImage = Astro.props.ogImage ?? `/og/default-${locale}.png`;
+const canonical = new URL(localePath(locale, path), Astro.site);
+const alternates = LOCALES.map((l) => ({ l, href: new URL(localePath(l, path), Astro.site).href }));
+const ui = t(locale);
+const og = new URL(ogImage, Astro.site);
+---
+<!doctype html>
+<html lang={HTML_LANG[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // theme before first paint: stored choice, else the OS
+      (function () {
+        var r = document.documentElement, t = null;
+        r.classList.add('js');
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        r.dataset.theme = t;
+      })();
+    </script>
+    {locale === DEFAULT_LOCALE && notFound && (
+      <script is:inline>
+        // missing URL under /en/ or /es/: show that language's 404 in place (same URL)
+        (function () {
+          var m = location.pathname.match(/^\/(en|es)\//);
+          if (!m) return;
+          var r = document.documentElement;
+          r.style.visibility = 'hidden';
+          fetch('/' + m[1] + '/404/')
+            .then(function (res) { if (!res.ok) throw 0; return res.text(); })
+            .then(function (h) { document.open(); document.write(h); document.close(); })
+            .catch(function () { r.style.visibility = ''; });
+        })();
+      </script>
+    )}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={HTML_LANG[a.l]} href={a.href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.l === DEFAULT_LOCALE)!.href} />}
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Diego Costa Lima" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    {LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.a11y.skip}</a>
+    <Header locale={locale} path={path} current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

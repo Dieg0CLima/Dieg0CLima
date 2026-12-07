@@ -1,0 +1,22 @@
+---
+import { hostOf } from '../lib/work';
+import type { Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale; role: string; period: string; client?: string; status?: string; live?: string }
+const { locale, role, period, client, status, live } = Astro.props;
+const f = t(locale).case.facts;
+---
+<dl class="facts">
+  <div><dt>{f.role}</dt><dd>{role}</dd></div>
+  <div><dt>{f.period}</dt><dd>{period}</dd></div>
+  {client && <div><dt>{f.client}</dt><dd>{client}</dd></div>}
+  {status && <div><dt>{f.status}</dt><dd>{status}</dd></div>}
+  {live && <div><dt>{f.live}</dt><dd><a href={live}>{hostOf(live)}</a></dd></div>}
+</dl>
+<style>
+  .facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:20px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0}
+  .facts div{display:flex;flex-direction:column;gap:2px;min-width:0}
+  dt{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text2)}
+  dd{margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+  a{color:var(--link)}
+</style>

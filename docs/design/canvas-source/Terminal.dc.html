@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terminal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#161616}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+.flow{stroke-dasharray:6 6;animation:flow 1.6s linear infinite}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.ln{opacity:0;animation:show .01s forwards}
+.cur{animation:blink 1s step-end infinite}
+@media (prefers-reduced-motion:reduce){.flow,.pulse,.cur{animation:none}.ln{animation:none;opacity:1}}
+</style>
+</helmet>
+<div style="width:920px;height:436px;box-sizing:border-box;background:#161616;border:1px solid #393939;display:flex;flex-direction:column;font-family:'IBM Plex Mono','JetBrains Mono',Consolas,monospace;font-size:15px;line-height:22px;color:#f4f4f4">
+<div style="height:40px;flex:none;background:#262626;border-bottom:1px solid #393939;display:flex;align-items:center;gap:8px;padding:0 16px">
+<span style="width:12px;height:12px;border-radius:50%;background:#393939"></span><span style="width:12px;height:12px;border-radius:50%;background:#393939"></span><span style="width:12px;height:12px;border-radius:50%;background:#0f62fe"></span>
+<img src="/_blob/380f218fa1fd97bea847cca705c8ab26" alt="" style="width:20px;height:20px;object-fit:cover;margin-left:12px"><span style="color:#a8a8a8;font-size:13px">dieg0clima — bash</span>
+</div>
+<div style="padding:20px 28px;display:flex;flex-direction:column;gap:0">
+<div class="ln" style="animation-delay:.2s"><span style="color:#42be65">$</span> whoami</div>
+<div class="ln" style="animation-delay:.9s;color:#78a9ff;margin-bottom:10px">Diego Costa Lima — Full Stack Developer · Network &amp; Telecom Software</div>
+<div class="ln" style="animation-delay:1.6s"><span style="color:#42be65">$</span> cat focus.txt</div>
+<div class="ln" style="animation-delay:2.2s;color:#c6c6c6">› Network &amp; Telecom: GPON/OLT over SNMP, Zabbix, DNS, FreeRADIUS</div>
+<div class="ln" style="animation-delay:2.4s;color:#c6c6c6">› Backend: Rails APIs, Elixir/OTP + Oban, FastAPI/Flask, PostgreSQL</div>
+<div class="ln" style="animation-delay:2.6s;color:#c6c6c6">› Frontend: Vue 3 + TypeScript, Nuxt, React, Astro, IBM Carbon</div>
+<div class="ln" style="animation-delay:2.8s;color:#c6c6c6;margin-bottom:10px">› Delivery: Docker, one-command installers, GHCR, GitHub Actions</div>
+<div class="ln" style="animation-delay:3.5s"><span style="color:#42be65">$</span> cat principles.txt</div>
+<div class="ln" style="animation-delay:4.1s;color:#c6c6c6">1. Never fabricate data: an honest empty state beats a fake number.</div>
+<div class="ln" style="animation-delay:4.3s;color:#c6c6c6">2. Scalable by default: pagination, queues and indexes from day one.</div>
+<div class="ln" style="animation-delay:4.5s;color:#c6c6c6">3. Architecture decisions become ADRs, not hallway memory.</div>
+<div class="ln" style="animation-delay:4.7s;color:#c6c6c6;margin-bottom:10px">4. Validate against real equipment, not just a green test.</div>
+<div class="ln" style="animation-delay:5.2s"><span style="color:#42be65">$</span> <span class="cur" style="display:inline-block;width:9px;height:17px;background:#4589ff;vertical-align:-3px"></span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":920,"height":436}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

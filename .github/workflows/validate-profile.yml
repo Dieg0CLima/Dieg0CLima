@@ -16,7 +16,7 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22"
+          node-version-file: site/.nvmrc
 
       - name: Committed SVGs match the generator
         run: |
@@ -25,3 +25,12 @@ jobs:
 
       - name: Validate SVGs, README and local links
         run: python3 scripts/validate_profile.py
+
+      - name: Site type-checks and builds
+        working-directory: site
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci
+          npm run check
+          npm run build
