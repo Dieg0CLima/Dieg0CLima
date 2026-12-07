@@ -15,6 +15,34 @@ highlights:
   - "Multiple Zabbix connections via JSON-RPC API or direct read on its database"
 order: 2
 showClient: true
+featured: true
+cover: ./03-map-editor.webp
+coverAlt: "Network map editor showing a metro fiber backbone with POP markers and cables"
+gallery:
+  - src: ./03-map-editor.webp
+    alt: "Network map editor showing a metro fiber backbone with POP markers and cables"
+    caption: "Map editor: POPs and fiber cables of a fictitious metro backbone."
+  - src: ./03b-site-inspector.webp
+    alt: "Map with a selected POP and an inspector panel listing its devices and ICMP status"
+    caption: "Selecting a POP opens an inspector with its devices and live ICMP status."
+  - src: ./02-network-maps.webp
+    alt: "List of network maps with KMZ import"
+    caption: "Maps are visual workspaces, with KMZ import."
+  - src: ./04-sites.webp
+    alt: "Sites inventory table"
+    caption: "Sites inventory, the source of truth for the map."
+  - src: ./06-devices.webp
+    alt: "Devices inventory with role, status, vendor, management IP and site"
+    caption: "Devices inventory linked to sites and Zabbix hosts."
+  - src: ./07-device-detail.webp
+    alt: "Device detail form with tabs for interfaces and monitoring"
+    caption: "Device detail with interfaces and Zabbix monitoring tabs."
+  - src: ./08-zabbix-connections.webp
+    alt: "Zabbix connections management"
+    caption: "Zabbix connections (API or database)."
+  - src: ./05-site-detail.webp
+    alt: "Site detail form with coordinates"
+    caption: "Site detail."
 ---
 
 ## Context

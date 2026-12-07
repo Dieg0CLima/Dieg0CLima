@@ -14,7 +14,6 @@ highlights:
   - "Per-page SEO composable and schema.org Organization data"
 order: 4
 showClient: true
-featured: true
 cover: ./01-hero.webp
 coverAlt: "Home page hero on desktop"
 gallery:
