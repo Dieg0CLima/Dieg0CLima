@@ -1,0 +1,16 @@
+{
+  "login": "Dieg0CLima",
+  "commits": 282,
+  "pullRequests": 92,
+  "issues": 1,
+  "stars": 0,
+  "followers": 0,
+  "reviews": 0,
+  "languages": [
+    { "name": "Ruby", "size": 700 },
+    { "name": "C++", "size": 170 },
+    { "name": "Shell", "size": 120 },
+    { "name": "Python", "size": 11 },
+    { "name": "Vue", "size": 4 }
+  ]
+}
