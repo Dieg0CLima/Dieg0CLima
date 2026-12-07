@@ -1,50 +1,20 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { sortWork } from '../lib/work';
 import profile from '../../../data/profile.json';
-import stats from '../../../data/stats.json';
-import { rank } from '../../../scripts/rank.mjs';
 import avatar from '../../../assets-src/avatar-256.jpg';
 
-const nav = [
-  ['about', 'About'],
-  ['experience', 'Experience'],
-  ['stack', 'Stack'],
-  ['projects', 'Projects'],
-  ['contact', 'Contact'],
-];
-
-const { level } = rank(stats);
-const total = stats.languages.reduce((a, l) => a + l.size, 0);
-const sorted = [...stats.languages].sort((a, b) => b.size - a.size || a.name.localeCompare(b.name));
-let langs = sorted.length > 6 ? sorted.slice(0, 5) : sorted;
-const rest = total - langs.reduce((a, l) => a + l.size, 0);
-if (rest > 0) langs = [...langs, { name: 'Other', size: rest }];
-const langParts = langs.map((l) => ({ name: l.name, pct: total ? (l.size / total) * 100 : 0 }));
-const pctLabel = (p: number) => (p < 1 ? '<1%' : `${Math.round(p)}%`);
-const ramp = ['var(--primary)', 'var(--accent)', '#78a9ff', '#a6c8ff', '#d0e2ff', '#8d8d8d'];
-const fmt = (v: number) => v.toLocaleString('en-US');
-const activity = [
-  ['Commits (last year)', stats.commits],
-  ['Public pull requests', stats.pullRequests],
-  ['Public issues', stats.issues],
-  ['Stars earned', stats.stars],
-] as const;
+const all = sortWork(await getCollection('work', ({ data }) => !data.draft));
+const featured = all.filter((e) => e.data.featured);
+const selected = (featured.length ? featured : all).slice(0, 6);
 const description = `${profile.name}, ${profile.tagline}. ${profile.support.join(' ')}`;
 ---
 <Base title={`${profile.name} · ${profile.tagline}`} description={description}>
-  <header class="top">
-    <div class="wrap top-inner">
-      <a class="brand mono" href="#main">~/{profile.login.toLowerCase()}</a>
-      <nav aria-label="Sections">
-        <ul>
-          {nav.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
-        </ul>
-      </nav>
-      <button class="theme" type="button" aria-label="Toggle color theme" title="Toggle color theme">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="currentColor" /></svg>
-      </button>
-    </div>
-  </header>
+  <SiteHeader />
 
   <main id="main">
     <section class="hero">
@@ -60,7 +30,7 @@ const description = `${profile.name}, ${profile.tagline}. ${profile.support.join
           <p class="support">{profile.support.join(' ')}</p>
           <p class="meta mono">{profile.techLine} · {profile.location}</p>
           <div class="cta">
-            <a class="btn primary" href="#experience">See my work</a>
+            <a class="btn primary" href="/work/">See my work</a>
             <a class="btn" href={`https://github.com/${profile.login}`}>GitHub</a>
           </div>
         </div>
@@ -76,6 +46,15 @@ const description = `${profile.name}, ${profile.tagline}. ${profile.support.join
           <g fill="var(--bg1)" stroke="var(--accent)" stroke-width="2"><circle cx="120" cy="100" r="8" /><circle cx="200" cy="40" r="7" /><circle cx="200" cy="100" r="7" /><circle cx="200" cy="160" r="7" /></g>
           <g fill="var(--link)"><circle class="pulse" cx="290" cy="15" r="6" /><circle class="pulse d1" cx="290" cy="60" r="6" /><circle class="pulse d2" cx="290" cy="100" r="6" /><circle class="pulse" cx="290" cy="140" r="6" /><circle class="pulse d1" cx="290" cy="185" r="6" /></g>
         </svg>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 class="section-title" id="work-title">Selected work</h2>
+        <p class="section-lead">Case studies with screens, architecture and the decisions behind them. Most of this work lives in private repositories built for clients and products.</p>
+        <div class="work-grid">{selected.map((e) => <WorkCard entry={e} />)}</div>
+        <p class="more"><a class="btn" href="/work/">All {all.length} case studies →</a></p>
       </div>
     </section>
 
@@ -116,24 +95,6 @@ const description = `${profile.name}, ${profile.tagline}. ${profile.support.join
       </div>
     </section>
 
-    <section id="experience">
-      <div class="wrap">
-        <h2 class="section-title">Experience by domain</h2>
-        <p class="section-lead">Most of this work lives in private repositories built for clients and products, so it is described here instead of linked.</p>
-        <div class="domains">
-          {profile.domains.map((d, i) => (
-            <article class="card domain">
-              <span class="mono idx">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{d.title}</h3>
-              <p>{d.details}</p>
-              <ul class="chips" aria-label={`${d.title} stack`}>
-                {d.stackFull.map((s) => <li class="chip">{s}</li>)}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
 
     <section id="principles" aria-labelledby="principles-title">
       <div class="wrap">
@@ -165,112 +126,21 @@ const description = `${profile.name}, ${profile.tagline}. ${profile.support.join
       </div>
     </section>
 
-    <section id="questbound" aria-labelledby="qb-title">
-      <div class="wrap">
-        <div class="card qb">
-          <svg class="d20" viewBox="0 0 140 140" aria-hidden="true">
-            <polygon points="123.7,101 70,132 16.3,101 16.3,39 70,8 123.7,39" fill="var(--bg1)" stroke="var(--primary)" stroke-width="3" />
-            <polygon points="70,36 40,90 100,90" fill="none" stroke="var(--accent)" stroke-width="2" />
-            <text x="70" y="78" text-anchor="middle" font-size="20" font-weight="700" fill="var(--text)">20</text>
-          </svg>
-          <div>
-            <p class="mono kicker">Side project</p>
-            <h2 id="qb-title">Questbound</h2>
-            <p>{profile.questbound.description}</p>
-            <ul class="chips">{profile.questbound.stack.map((s) => <li class="chip">{s}</li>)}</ul>
-            <p class="mono kicker modules">System modules</p>
-            <ul class="chips">{profile.questbound.modules.map((s) => <li class="chip strong">{s}</li>)}</ul>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="projects">
-      <div class="wrap">
-        <h2 class="section-title">Featured public projects</h2>
-        <div class="projects">
-          {profile.featured.map((p) => (
-            <article class="card project">
-              <h3><a href={p.url}>{p.name}</a></h3>
-              <p class="mono tech">{p.tech}</p>
-              <p>{p.description}</p>
-            </article>
-          ))}
-        </div>
-
-        <h2 class="section-title stats-title">GitHub stats</h2>
-        <p class="section-lead">Rebuilt once a day from the GitHub API: a periodic snapshot, not live data.</p>
-        <div class="stats">
-          <div class="card stat-card">
-            <h3>GitHub activity</h3>
-            <dl>
-              {activity.map(([label, v]) => <div><dt>{label}</dt><dd class="mono">{fmt(v)}</dd></div>)}
-            </dl>
-            <p class="rank"><span class="mono">rank</span> <strong>{level}</strong></p>
-          </div>
-          <div class="card stat-card">
-            <h3>Languages</h3>
-            {total ? (
-              <>
-                <div class="bar" role="img" aria-label={langParts.map((p) => `${p.name} ${pctLabel(p.pct)}`).join(', ')}>
-                  {langParts.map((p, i) => <span style={`width:${p.pct.toFixed(2)}%;background:${ramp[i % ramp.length]}`}></span>)}
-                </div>
-                <ul class="legend">
-                  {langParts.map((p, i) => <li><i style={`background:${ramp[i % ramp.length]}`}></i>{p.name}<span class="mono">{pctLabel(p.pct)}</span></li>)}
-                </ul>
-              </>
-            ) : <p>No language data in public repositories.</p>}
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section id="contact">
       <div class="wrap">
         <h2 class="section-title">Contact</h2>
         <p class="contact">GitHub: <a href={`https://github.com/${profile.login}`}>github.com/{profile.login}</a></p>
+        <p class="contact-note">Public repositories: {profile.featured.map((p, i) => <>{i > 0 && ', '}<a href={p.url}>{p.name}</a></>)}.</p>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap">
-      <p class="closing">{profile.closing} <span aria-hidden="true">☕</span></p>
-      <ul class="lights mono" aria-label="Status">
-        <li>ONT <span>online</span></li>
-        <li>tests <span>passing</span></li>
-        <li>coffee <span>deserved</span></li>
-      </ul>
-      <p class="mono small">{profile.name} · {profile.location}</p>
-    </div>
-  </footer>
+  <SiteFooter />
 </Base>
 
-<script>
-  const root = document.documentElement;
-  const button = document.querySelector<HTMLButtonElement>('.theme');
-  const current = () =>
-    root.dataset.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  const sync = () => button?.setAttribute('aria-pressed', String(current() === 'light'));
-  sync();
-  button?.addEventListener('click', () => {
-    const next = current() === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch {}
-    sync();
-  });
-</script>
-
 <style>
-  .top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg1) 82%, transparent); border-bottom: 1px solid var(--border); }
-  .top-inner { display: flex; align-items: center; gap: 1.5rem; min-height: 3.5rem; }
-  .brand { color: var(--text); text-decoration: none; font-weight: 600; }
-  .top nav { margin-left: auto; }
-  .top ul { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
-  .top nav a { color: var(--text2); text-decoration: none; font-size: .925rem; }
-  .top nav a:hover { color: var(--text); }
-  .theme { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 6px; border: 1px solid var(--border); background: var(--layer); color: var(--text); cursor: pointer; }
-  @media (max-width: 720px) { .top nav { display: none; } .theme { margin-left: auto; } }
 
   .hero { padding-block: clamp(3rem, 9vw, 6.5rem); }
   .hero-grid { display: grid; grid-template-columns: auto 1fr auto; gap: 2.5rem; align-items: center; }
@@ -318,12 +188,6 @@ const description = `${profile.name}, ${profile.tagline}. ${profile.support.join
     .step:not(:last-child)::after { content: '↓'; right: auto; left: 1.2rem; top: auto; bottom: -1.45rem; translate: 0 0; }
   }
 
-  .domains { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; }
-  .domain { display: flex; flex-direction: column; gap: .6rem; padding: 1.2rem 1.25rem 1.3rem; border-top: 4px solid var(--primary); }
-  .domain .idx { color: var(--link); font-size: .8rem; }
-  .domain h3 { margin: 0; font-size: 1.1rem; line-height: 1.3; }
-  .domain p { margin: 0 0 .4rem; color: var(--text2); font-size: .925rem; flex: 1; }
-  .domain .chip { font-size: .78rem; padding: .15rem .6rem; background: var(--bg1); }
 
   .terminal { border-radius: 10px; overflow: hidden; background: #161616; border: 1px solid #393939; color-scheme: dark; }
   .term-bar { display: flex; align-items: center; gap: .45rem; padding: .6rem 1rem; background: #262626; border-bottom: 1px solid #393939; }
@@ -341,40 +205,11 @@ const description = `${profile.name}, ${profile.tagline}. ${profile.support.join
   .stack-row h3 { margin: .3rem 0 0; font-size: .78rem; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); }
   @media (max-width: 640px) { .stack-row { grid-template-columns: 1fr; gap: .5rem; } }
 
-  .qb { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; padding: 1.8rem 2rem; }
-  .d20 { width: 120px; }
-  .qb h2 { margin: .1rem 0 .3rem; font-size: 2rem; }
-  .qb p { margin: 0 0 .9rem; color: var(--text2); }
-  .kicker { margin: 0; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--link); }
-  .qb .modules { margin-top: 1rem; margin-bottom: .5rem; color: var(--text3); }
-  @media (max-width: 560px) { .qb { grid-template-columns: 1fr; } .d20 { width: 84px; } }
 
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
-  .project { padding: 1.2rem 1.3rem; }
-  .project h3 { margin: 0; font-size: 1.15rem; }
-  .project .tech { margin: .2rem 0 .5rem; font-size: .8rem; color: var(--text3); }
-  .project p { margin: 0; color: var(--text2); }
-  .stats-title { margin-top: 3.5rem; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
-  .stat-card { padding: 1.2rem 1.4rem; }
-  .stat-card h3 { margin: 0 0 1rem; font-size: 1.05rem; }
-  .stat-card dl { margin: 0; display: grid; gap: .4rem; }
-  .stat-card dl div { display: flex; justify-content: space-between; color: var(--text2); }
-  .stat-card dd { margin: 0; color: var(--text); font-weight: 600; }
-  .rank { margin: 1rem 0 0; color: var(--text3); display: flex; align-items: baseline; gap: .6rem; }
-  .rank strong { font-size: 1.8rem; color: var(--text); }
-  .bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--bg1); margin-bottom: 1rem; }
-  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1.5rem; margin: 0; padding: 0; list-style: none; color: var(--text2); }
-  .legend li { display: flex; align-items: center; gap: .5rem; }
-  .legend i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-  .legend span { margin-left: auto; color: var(--text); }
 
   .contact { margin: 0 0 0 1.4rem; font-size: 1.1rem; }
+  .contact-note { margin: .5rem 0 0 1.4rem; color: var(--text2); }
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.4rem; }
+  .more { margin: 2rem 0 0; }
 
-  .foot { padding-block: 3rem 3.5rem; border-top: 1px solid var(--border); text-align: center; background: color-mix(in srgb, var(--bg1) 70%, transparent); }
-  .closing { margin: 0; font-size: 1.15rem; }
-  .lights { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin: 1rem 0; padding: 0; list-style: none; font-size: .85rem; color: var(--text2); }
-  .lights li::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: .5rem; border-radius: 50%; background: var(--success); }
-  .lights span { color: var(--success); }
-  .small { margin: 0; font-size: .8rem; color: var(--text3); }
 </style>
