@@ -2,11 +2,11 @@
 title: "FB DNS: managed Knot DNS for ISPs"
 summary: "A licensed, centrally managed DNS appliance for ISPs: Knot Resolver or Knot DNS nodes, a local admin UI, and a multi-tenant central."
 category: "Network & Telecom"
-role: "Full-stack developer, main author of the central and local management layer; another developer built the resolver core and RPZ feeds"
+role: "Full-stack developer (central and local management layer)"
 period: "2025-11 – 2026-10"
 client: "FB Consultoria"
 status: null
-stack: ["Ruby on Rails", "FastAPI", "Vue 3", "PrimeVue", "Go", "Rust", "Knot Resolver", "Knot DNS", "PostgreSQL", "ClickHouse"]
+stack: ["Ruby on Rails", "FastAPI", "Vue 3", "PrimeVue", "Go", "Knot Resolver", "Knot DNS", "PostgreSQL", "Sidekiq", "Docker"]
 highlights:
   - "Multi-tenant central that licenses installations through a signed handshake"
   - "Per-node appliance API that runs Knot Resolver or Knot DNS (authoritative)"
@@ -21,7 +21,7 @@ showClient: true
 A network consultancy sells DNS to regional internet providers as a packaged product. Each provider runs one or more DNS nodes on its own network, either as a recursive resolver for subscribers or as an authoritative server for its zones. The consultancy manages licences, resolver policy and RPZ blocklists for all of those providers from one central system.
 
 ## The problem
-The earlier generation was built on BIND and managed each server on its own. The new version had to move to Knot (Resolver and authoritative DNS), license each installation, and give each provider a local admin UI that keeps working when the central can't be reached. It also had to be installable by an analyst over SSH on a VM the provider owns, and reinstalls and upgrades had to be routine.
+The new version had to move to Knot (Resolver and authoritative DNS), license each installation, and give each provider a local admin UI that keeps working when the central can't be reached. It also had to be installable by an analyst over SSH on a VM the provider owns, and reinstalls and upgrades had to be routine.
 
 ## What I built
 - **Central API (Rails 8):** tenants, users, licences, installations, bootstrap tokens, resolver configs, upstream resolvers and RPZ profiles/zones.
@@ -33,7 +33,7 @@ The earlier generation was built on BIND and managed each server on its own. The
 - **Installer (bash):** `fb-dns-install.sh` with `install`, `doctor`, `upgrade`, `backup`, `restore` and `uninstall`, and the Compose files embedded in the script.
 
 ## Architecture
-Two tiers. The central tier is a Rails API with PostgreSQL and Sidekiq (scheduled RPZ sync from GitHub and compliance jobs), with its own Vue admin UI. Every provider node runs a Docker stack in host network mode: the Knot engine, the Go local agent, the FastAPI local API and the Vue local front end. The local API talks to the central over HTTPS with an installation token. It reaches the Knot engine only through the agent. On resolver nodes, a Rust collector reads dnstap into ClickHouse.
+Two tiers. The central tier is a Rails API with PostgreSQL and Sidekiq (scheduled RPZ sync and compliance jobs), with its own Vue admin UI. Every provider node runs a Docker stack in host network mode: the Knot engine, the Go local agent, the FastAPI local API and the Vue local front end. The local API talks to the central over HTTPS with an installation token. It reaches the Knot engine only through the agent.
 
 ## Key decisions
 **Local node as an appliance, not a cluster.** The local API is designed as one installation administering one Knot instance. State survives restarts on local disk or SQLite, and there is no distributed locking or replication. The central stays the authority for licences and config, but it is not a shared datastore.
@@ -47,5 +47,3 @@ Two tiers. The central tier is a Rails API with PostgreSQL and Sidekiq (schedule
 **Least-privilege agent.** Container control and Knot commands go through a small Go service with allow-lists, path checks and timeouts, so the Python API never gets Docker access.
 
 **Static Compose, idempotent installer.** The installer never generates YAML from conditional logic. It keeps existing secrets on reinstall, refuses Compose v1, frees port 53 from systemd-resolved and offers a rollback when upgrade validation fails (docs/INSTALLER_KB.md).
-
-History: earlier versions ran on BIND, with an API and front ends mostly written by another developer.

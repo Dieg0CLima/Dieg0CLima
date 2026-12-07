@@ -1,16 +1,16 @@
 ---
 title: "Over Pilates website"
-summary: "A multi-page website for a Pilates and physiotherapy studio, with WhatsApp booking links and an AI pre-service chat assistant."
+summary: "A multi-page website for a Pilates and physiotherapy studio, with service pages and WhatsApp booking links."
 category: "Websites"
-role: "Front-end developer, with one other developer"
+role: "Front-end developer"
 period: "2026-04 – 2026-06"
 client: "Over Pilates"
 status: "In production"
-stack: ["Nuxt 4", "Vue 3", "Nuxt UI", "Tailwind CSS 4", "TypeScript", "OpenAI API", "Node.js hosting"]
+url: "https://www.overpilates.com.br"
+stack: ["Nuxt 4", "Vue 3", "Nuxt UI", "Tailwind CSS 4", "TypeScript", "Node.js hosting"]
 highlights:
   - "Service pages for Pilates, physiotherapy, massage therapy and nutrition"
   - "WhatsApp calls to action with pre-filled messages"
-  - "Chat assistant backed by a Nuxt server route that calls OpenAI"
   - "Server-generated sitemap.xml and robots.txt"
 order: 2
 showClient: true
@@ -41,13 +41,7 @@ A studio offering Pilates, physiotherapy, massage therapy and nutrition needed a
 - The service pages (Pilates, physiotherapy, massage therapy, nutrition), plus about and contact pages, built on a shared internal-page hero component.
 - Server routes that generate `sitemap.xml` and `robots.txt` for the production domain.
 - Image work (hero images in WebP) and favicons for several platforms and devices.
-- The Node.js deploy setup on the hosting provider, and visual polish on the chat widget and navigation.
-
-The site also has a chat assistant called "Fisio", built mainly by the other developer. A Vue widget sends the conversation to a Nuxt server route. The route picks relevant entries from a local knowledge base, adds them to a system prompt and calls the OpenAI chat completions API with a timeout. If no API key is configured or the call fails, it falls back to local answers. The widget also offers a WhatsApp handoff with a pre-filled message.
+- The Node.js deploy setup on the hosting provider, and polish on the navigation.
 
 ## Key decisions
 **Nuxt UI on Nuxt 4.** Starting from the Nuxt UI template gave ready, accessible components and Tailwind 4 theming, so the work could focus on content and layout.
-
-**The API key stays on the server.** The chat calls OpenAI only from a server route that reads the key from runtime config, so the key never reaches the browser.
-
-**Graceful fallback.** When the model is unavailable, the assistant still answers from local content and points the visitor to WhatsApp instead of failing.

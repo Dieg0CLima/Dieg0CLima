@@ -4,7 +4,7 @@ summary: "Public website, member area and admin back office for an association o
 category: "Websites"
 role: "Sole developer"
 period: "2026-03 – 2026-12"
-client: "CONFRATIC (CIOCIRCLE)"
+client: "CIOCIRCLE"
 status: "In development"
 stack: ["Nuxt 4", "Vue 3", "TypeScript", "Nuxt UI", "IBM Carbon (web components)", "Ruby on Rails 8.1", "PostgreSQL", "Devise + JWT", "Active Storage / S3", "Kamal"]
 highlights:

@@ -6,6 +6,7 @@ role: "Sole developer"
 period: "2024-09 – 2026-11"
 client: "MCD Telecom"
 status: "In production"
+url: "https://mcdtelecom.com.br"
 stack: ["Vue 3", "Vite", "PrimeVue", "Tailwind CSS", "Pinia", "Leaflet", "Docker", "Nginx", "GitHub Actions"]
 highlights:
   - "Plan builder: pick a plan, add value-added services, see the monthly total"

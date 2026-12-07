@@ -2,9 +2,9 @@
 title: "Life Link website"
 summary: "The institutional landing page of a software and integration consultancy, with a documented design system and a Resend-backed contact form."
 category: "Websites"
-role: "Sole developer"
+role: "Sole developer, in-house"
 period: "2026-03 – 2026-03"
-client: "Life Link"
+client: "Life Link (employer)"
 status: null
 stack: ["Nuxt 4", "Vue 3", "TypeScript", "Tailwind CSS 4", "Reka UI", "VueUse", "Resend"]
 highlights:
@@ -14,6 +14,7 @@ highlights:
   - "Per-page SEO composable and schema.org Organization data"
 order: 4
 showClient: true
+featured: true
 cover: ./01-hero.webp
 coverAlt: "Home page hero on desktop"
 gallery:
@@ -35,7 +36,7 @@ gallery:
 ---
 
 ## Context
-Life Link is a company that builds digital platforms, process automation, system integrations, cloud infrastructure and applied AI for other businesses. It needed a landing page that presents these services, shows partner and client logos, and turns visitors into diagnosis requests.
+Life Link, the company I work for, builds digital platforms, process automation, system integrations, cloud infrastructure and applied AI for other businesses. It needed a landing page that presents these services, shows partner and client logos, and turns visitors into diagnosis requests.
 
 ## What I built
 - A Nuxt 4 landing with hero, about, services, partners, clients, call-to-action and contact sections, plus a shared header and footer.
