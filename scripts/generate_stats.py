@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Gera profile/stats.svg e profile/top-langs.svg a partir da API GraphQL do GitHub.
+"""Generate profile/stats.svg and profile/top-langs.svg from the GitHub GraphQL API.
 
-Uso:
+Usage:
     GITHUB_TOKEN=... python scripts/generate_stats.py [--user LOGIN] [--out-dir profile]
 
-Só usa a biblioteca padrão. O login padrão vem de GITHUB_REPOSITORY_OWNER
-(definido automaticamente no GitHub Actions).
+Standard library only. The default login comes from GITHUB_REPOSITORY_OWNER
+(set automatically in GitHub Actions).
 
-Escolhas deliberadas:
-- Estrelas e linguagens contam apenas repositórios PÚBLICOS, não-fork, do próprio
-  usuário, para o card nunca expor nada privado, seja qual for o token usado.
-- Commits são os do último ano (contributionsCollection), como no gráfico do perfil.
-- A saída não tem data/hora: o SVG só muda quando os números mudam, então o
-  workflow só faz commit quando há mudança real.
-- O rank segue a fórmula do github-readme-stats (MIT, anuraghazra): média
-  ponderada de CDFs exponencial/log-normal convertida em percentil.
+Deliberate choices:
+- Stars and languages count only the user's own PUBLIC, non-fork repositories,
+  so the cards never expose anything private, whatever token is used.
+- Commits are last-year contributions (contributionsCollection), like the
+  profile contribution graph.
+- Output has no timestamp: the SVG only changes when the numbers change, so the
+  workflow only commits on a real change.
+- The rank follows the github-readme-stats formula (MIT, anuraghazra): a
+  weighted mean of exponential/log-normal CDFs turned into a percentile.
 """
 from __future__ import annotations
 
@@ -55,7 +56,7 @@ query($login: String!, $cursor: String) {
 }
 """
 
-# Paleta (a mesma do banner: preto, azul Carbon, branco)
+# Palette (same as the banner: black, Carbon blue, white)
 BG0, BG1, GRID = "#000000", "#161616", "#262626"
 BLUE, BLUE_DARK = "#0f62fe", "#0043ce"
 TEXT, TEXT_2, TEXT_3 = "#ffffff", "#c6c6c6", "#8d8d8d"
@@ -79,7 +80,7 @@ def graphql(token: str, variables: dict) -> dict:
     with urllib.request.urlopen(req, timeout=30) as resp:
         payload = json.load(resp)
     if payload.get("errors"):
-        raise RuntimeError(f"Erro da API GraphQL: {payload['errors']}")
+        raise RuntimeError(f"GraphQL API error: {payload['errors']}")
     return payload["data"]
 
 
@@ -92,7 +93,7 @@ def fetch(token: str, login: str) -> dict:
         data = graphql(token, {"login": login, "cursor": cursor})
         user = data["user"]
         if user is None:
-            raise RuntimeError(f"Usuário '{login}' não encontrado")
+            raise RuntimeError(f"User '{login}' not found")
         repos = user["repositories"]
         for repo in repos["nodes"]:
             stars += repo["stargazerCount"]
@@ -124,7 +125,7 @@ def _log_cdf(x: float) -> float:
 
 
 def rank(s: dict) -> tuple[str, float]:
-    """Retorna (nível, percentil). Menor percentil = melhor."""
+    """Return (level, percentile). Lower percentile = better."""
     weights = [
         (2, _exp_cdf(s["commits"] / 250)),
         (3, _exp_cdf(s["prs"] / 50)),
@@ -172,10 +173,10 @@ def fmt(n: int) -> str:
 def stats_svg(s: dict) -> str:
     level, pct = rank(s)
     rows = [
-        ("Commits (último ano)", s["commits"]),
+        ("Commits (last year)", s["commits"]),
         ("Pull requests", s["prs"]),
         ("Issues", s["issues"]),
-        ("Estrelas recebidas", s["stars"]),
+        ("Stars earned", s["stars"]),
     ]
     body = []
     for i, (label, value) in enumerate(rows):
@@ -184,7 +185,7 @@ def stats_svg(s: dict) -> str:
             f'    <text x="38" y="{y}" fill="{TEXT_2}" font-family="{SANS}" font-size="14">{escape(label)}</text>\n'
             f'    <text x="290" y="{y}" fill="{TEXT}" font-family="{MONO}" font-size="14" font-weight="600" text-anchor="end">{fmt(value)}</text>'
         )
-    # anel do rank: quanto menor o percentil, mais cheio
+    # rank ring: the lower the percentile, the fuller the ring
     r, cx, cy = 46, 392, 112
     circ = 2 * math.pi * r
     fill = circ * (1 - pct / 100)
@@ -196,25 +197,25 @@ def stats_svg(s: dict) -> str:
         f'    <text x="{cx}" y="{cy + 70}" fill="{TEXT_3}" font-family="{SANS}" font-size="12" text-anchor="middle">rank</text>'
     )
     desc = (
-        f"Estatísticas de {s['login']} no GitHub: "
+        f"GitHub stats for {s['login']}: "
         + ", ".join(f"{label}: {fmt(v)}" for label, v in rows)
         + f". Rank {level}."
     )
-    return frame("stats", f"Estatísticas do GitHub de {s['login']}", desc, "Estatísticas do GitHub", "\n".join(body))
+    return frame("stats", f"GitHub stats for {s['login']}", desc, "GitHub Stats", "\n".join(body))
 
 
 def langs_svg(s: dict, top: int = 6) -> str:
     total = sum(s["langs"].values())
     items = sorted(s["langs"].items(), key=lambda kv: kv[1], reverse=True)
     if total == 0:
-        body = f'    <text x="38" y="110" fill="{TEXT_2}" font-family="{SANS}" font-size="14">Sem dados de linguagem em repositórios públicos.</text>'
-        desc = "Nenhuma linguagem encontrada nos repositórios públicos."
-        return frame("langs", "Linguagens mais usadas", desc, "Linguagens mais usadas", body)
+        body = f'    <text x="38" y="110" fill="{TEXT_2}" font-family="{SANS}" font-size="14">No language data in public repositories.</text>'
+        desc = "No languages found in public repositories."
+        return frame("langs", "Most used languages", desc, "Most Used Languages", body)
 
     shown = items[: top - 1] if len(items) > top else items
     rest = total - sum(v for _, v in shown)
     if rest > 0:
-        shown = shown + [("Outras", rest)]
+        shown = shown + [("Other", rest)]
     parts = [(name, size / total * 100) for name, size in shown]
 
     body = [f'    <clipPath id="langs-bar"><rect x="38" y="62" width="404" height="10" rx="5"/></clipPath>', '    <g clip-path="url(#langs-bar)">']
@@ -232,10 +233,10 @@ def langs_svg(s: dict, top: int = 6) -> str:
             f'    <text x="{lx + 18}" y="{ly}" fill="{TEXT_2}" font-family="{SANS}" font-size="14">{escape(name)}</text>\n'
             f'    <text x="{lx + 190}" y="{ly}" fill="{TEXT}" font-family="{MONO}" font-size="13" text-anchor="end">{p:.1f}%</text>'
         )
-    desc = "Linguagens mais usadas nos repositórios públicos, por volume de código: " + ", ".join(
+    desc = "Most used languages across public repositories, by code size: " + ", ".join(
         f"{n} {p:.1f}%" for n, p in parts
     ) + "."
-    return frame("langs", "Linguagens mais usadas", desc, "Linguagens mais usadas", "\n".join(body))
+    return frame("langs", "Most used languages", desc, "Most Used Languages", "\n".join(body))
 
 
 def write_if_changed(path: Path, content: str) -> bool:
@@ -252,10 +253,10 @@ def main() -> int:
     args = ap.parse_args()
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
-        print("GITHUB_TOKEN não definido", file=sys.stderr)
+        print("GITHUB_TOKEN is not set", file=sys.stderr)
         return 2
     if not args.user:
-        print("Informe --user ou defina GITHUB_REPOSITORY_OWNER", file=sys.stderr)
+        print("Pass --user or set GITHUB_REPOSITORY_OWNER", file=sys.stderr)
         return 2
 
     s = fetch(token, args.user)
@@ -266,7 +267,7 @@ def main() -> int:
         for name, content in (("stats.svg", stats_svg(s)), ("top-langs.svg", langs_svg(s)))
         if write_if_changed(out / name, content)
     ]
-    print("alterados:", ", ".join(changed) if changed else "nenhum")
+    print("changed:", ", ".join(changed) if changed else "none")
     return 0
 
 

@@ -18,5 +18,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validar SVGs, README e links locais
+      - name: Validate SVGs, README and local links
         run: python scripts/validate_profile.py

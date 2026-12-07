@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">Diego Costa Lima: Desenvolvedor Full Stack, Redes e Telecom</title>
-  <desc id="hero-desc">Banner em fundo preto com grade sutil e uma topologia de rede em azul. À esquerda, o nome Diego Costa Lima em branco e a tagline Desenvolvedor Full Stack, Redes e Telecom, Elixir, Ruby, Vue.</desc>
+  <title id="hero-title">Diego Costa Lima: Full Stack Developer, Network and Telecom Software</title>
+  <desc id="hero-desc">Black banner with a subtle grid and a blue fiber network topology from an OLT to customer ONTs. On the left, the name Diego Costa Lima in white and the tagline Full Stack Developer, Network and Telecom Software, Elixir, Ruby, TypeScript, Vue.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#000000"/>
@@ -29,7 +29,7 @@
     <rect width="1200" height="300" fill="url(#grid)" opacity="0.7"/>
     <rect width="1200" height="300" fill="url(#glow)"/>
 
-    <!-- topologia: OLT -> splitters -> ONTs -->
+    <!-- topology: OLT -> splitters -> ONTs -->
     <g fill="none" stroke="#0043ce" stroke-width="2">
       <path d="M760 150 H860"/>
       <path d="M860 150 L960 80"/><path d="M860 150 L960 150"/><path d="M860 150 L960 220"/>
@@ -58,11 +58,11 @@
       <circle class="pulse p2" cx="1080" cy="250" r="6"/>
     </g>
 
-    <!-- texto -->
+    <!-- text -->
     <rect x="64" y="86" width="6" height="128" fill="#0f62fe"/>
     <text x="96" y="104" fill="#78a9ff" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="18">~/brasilia-df $ whoami</text>
     <text x="94" y="160" fill="#ffffff" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="54" font-weight="600">Diego Costa Lima</text>
-    <text x="96" y="200" fill="#c6c6c6" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="22">Desenvolvedor Full Stack · Redes &amp; Telecom</text>
+    <text x="96" y="200" fill="#c6c6c6" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="22">Full Stack Developer · Network &amp; Telecom Software</text>
     <text x="96" y="232" fill="#8d8d8d" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="16">Elixir · Ruby · TypeScript · Vue</text>
   </g>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" role="img" aria-labelledby="langs-t langs-d">
-  <title id="langs-t">Linguagens mais usadas</title>
-  <desc id="langs-d">Linguagens mais usadas nos repositórios públicos, por volume de código: Ruby 69.5%, C++ 16.6%, Shell 11.6%, Python 1.1%, Vue 0.4%, Outras 0.7%.</desc>
+  <title id="langs-t">Most used languages</title>
+  <desc id="langs-d">Most used languages across public repositories, by code size: Ruby 70.1%, C++ 16.7%, Shell 11.7%, Python 1.1%, Vue 0.4%.</desc>
   <defs>
     <linearGradient id="langs-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#161616"/>
@@ -14,33 +14,29 @@
     <rect width="480" height="200" fill="url(#langs-bg)"/>
     <rect width="480" height="200" fill="url(#langs-grid)" opacity="0.6"/>
     <rect x="24" y="22" width="4" height="22" fill="#0f62fe"/>
-    <text x="38" y="39" fill="#ffffff" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600">Linguagens mais usadas</text>
+    <text x="38" y="39" fill="#ffffff" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600">Most Used Languages</text>
     <clipPath id="langs-bar"><rect x="38" y="62" width="404" height="10" rx="5"/></clipPath>
     <g clip-path="url(#langs-bar)">
-      <rect x="38.00" y="62" width="281.48" height="10" fill="#0f62fe"/>
-      <rect x="318.98" y="62" width="67.50" height="10" fill="#4589ff"/>
-      <rect x="385.98" y="62" width="47.54" height="10" fill="#78a9ff"/>
-      <rect x="433.02" y="62" width="4.92" height="10" fill="#a6c8ff"/>
-      <rect x="437.44" y="62" width="2.19" height="10" fill="#d0e2ff"/>
-      <rect x="439.13" y="62" width="3.37" height="10" fill="#6f6f6f"/>
+      <rect x="38.00" y="62" width="283.54" height="10" fill="#0f62fe"/>
+      <rect x="321.04" y="62" width="68.10" height="10" fill="#4589ff"/>
+      <rect x="388.65" y="62" width="47.74" height="10" fill="#78a9ff"/>
+      <rect x="435.89" y="62" width="4.98" height="10" fill="#a6c8ff"/>
+      <rect x="440.37" y="62" width="2.13" height="10" fill="#d0e2ff"/>
     </g>
     <circle cx="43" cy="99" r="5" fill="#0f62fe"/>
     <text x="56" y="104" fill="#c6c6c6" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14">Ruby</text>
-    <text x="228" y="104" fill="#ffffff" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end">69.5%</text>
+    <text x="228" y="104" fill="#ffffff" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end">70.1%</text>
     <circle cx="253" cy="99" r="5" fill="#4589ff"/>
     <text x="266" y="104" fill="#c6c6c6" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14">C++</text>
-    <text x="438" y="104" fill="#ffffff" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end">16.6%</text>
+    <text x="438" y="104" fill="#ffffff" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end">16.7%</text>
     <circle cx="43" cy="129" r="5" fill="#78a9ff"/>
     <text x="56" y="134" fill="#c6c6c6" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14">Shell</text>
-    <text x="228" y="134" fill="#ffffff" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end">11.6%</text>
+    <text x="228" y="134" fill="#ffffff" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end">11.7%</text>
     <circle cx="253" cy="129" r="5" fill="#a6c8ff"/>
     <text x="266" y="134" fill="#c6c6c6" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14">Python</text>
     <text x="438" y="134" fill="#ffffff" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end">1.1%</text>
     <circle cx="43" cy="159" r="5" fill="#d0e2ff"/>
     <text x="56" y="164" fill="#c6c6c6" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14">Vue</text>
     <text x="228" y="164" fill="#ffffff" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end">0.4%</text>
-    <circle cx="253" cy="159" r="5" fill="#6f6f6f"/>
-    <text x="266" y="164" fill="#c6c6c6" font-family="'IBM Plex Sans', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14">Outras</text>
-    <text x="438" y="164" fill="#ffffff" font-family="'IBM Plex Mono', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end">0.7%</text>
   </g>
 </svg>

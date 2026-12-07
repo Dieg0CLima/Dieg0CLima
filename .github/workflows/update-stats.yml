@@ -2,7 +2,7 @@ name: Update stats
 
 on:
   schedule:
-    - cron: "43 4 * * *" # diário, 04:43 UTC
+    - cron: "43 4 * * *" # daily, 04:43 UTC
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # commit dos cards em profile/
+      contents: write # commits the cards in profile/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -25,22 +25,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Gerar cards
+      - name: Generate cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_stats.py --user "${{ github.repository_owner }}" --out-dir profile
 
-      - name: Validar SVGs gerados
+      - name: Validate generated SVGs
         run: python scripts/validate_profile.py
 
-      - name: Commit se houver mudança
+      - name: Commit if changed
         run: |
           if git diff --quiet -- profile/stats.svg profile/top-langs.svg; then
-            echo "Sem mudanças nos cards."
+            echo "No changes in the cards."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profile/stats.svg profile/top-langs.svg
-          git commit -m "chore: atualiza cards de estatísticas"
+          git commit -m "chore: update stats cards"
           git push

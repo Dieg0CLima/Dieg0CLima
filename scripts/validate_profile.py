@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Valida o repositório de perfil.
+"""Validate the profile repository.
 
-- Todo .svg do repositório é XML válido, com raiz <svg>, <title> e <desc>.
-- Toda imagem/link local referenciado no README.md existe.
-- Nenhum link local aponta para âncora ou arquivo inexistente.
+- Every .svg in the repo is valid XML with an <svg> root, <title> and <desc>.
+- Every local image/link referenced in README.md exists.
+- No local link points to a missing anchor or file.
+- No template placeholder is left and every image has alt text.
 
-Sai com código 1 se encontrar qualquer problema. Só usa a biblioteca padrão.
+Exits with code 1 on any problem. Standard library only.
 """
 from __future__ import annotations
 
@@ -29,14 +30,14 @@ def check_svgs() -> list[str]:
         try:
             root = ET.parse(svg).getroot()
         except ET.ParseError as exc:
-            errors.append(f"{rel}: XML inválido ({exc})")
+            errors.append(f"{rel}: invalid XML ({exc})")
             continue
         if root.tag != f"{SVG_NS}svg":
-            errors.append(f"{rel}: raiz não é <svg> (encontrado {root.tag})")
+            errors.append(f"{rel}: root is not <svg> (found {root.tag})")
         for tag in ("title", "desc"):
             el = root.find(f"{SVG_NS}{tag}")
             if el is None or not (el.text or "").strip():
-                errors.append(f"{rel}: falta <{tag}> com texto")
+                errors.append(f"{rel}: missing non-empty <{tag}>")
     return errors
 
 
@@ -56,7 +57,7 @@ def readme_refs(text: str) -> list[str]:
 def check_readme() -> list[str]:
     readme = ROOT / "README.md"
     if not readme.exists():
-        return ["README.md não encontrado"]
+        return ["README.md not found"]
     text = readme.read_text(encoding="utf-8")
     errors = []
 
@@ -67,26 +68,26 @@ def check_readme() -> list[str]:
             continue
         if ref.startswith("#"):
             if unquote(ref[1:]) not in anchors:
-                errors.append(f"README.md: âncora inexistente {ref}")
+                errors.append(f"README.md: missing anchor {ref}")
             continue
         path = unquote(url.path)
         if not path:
             continue
         target = (ROOT / path.lstrip("/")).resolve()
         if not target.is_relative_to(ROOT):
-            errors.append(f"README.md: caminho fora do repositório {ref}")
+            errors.append(f"README.md: path outside the repository {ref}")
         elif not target.exists():
-            errors.append(f"README.md: arquivo referenciado não existe: {ref}")
+            errors.append(f"README.md: referenced file does not exist: {ref}")
 
-    leftovers = re.findall(r"\[(?:SEU|SUA|ex\.:)[^\]]*\]|\[\.\.\.\]", text)
-    errors += [f"README.md: placeholder esquecido {p}" for p in leftovers]
+    leftovers = re.findall(r"\[(?:YOUR|SEU|SUA|ex\.:|e\.g\.)[^\]]*\]|\[\.\.\.\]", text)
+    errors += [f"README.md: leftover placeholder {p}" for p in leftovers]
 
     for m in re.finditer(r"<img\b[^>]*>", text):
         if not re.search(r"""\balt\s*=\s*["'][^"']+["']""", m.group(0)):
-            errors.append(f"README.md: <img> sem alt: {m.group(0)[:80]}")
+            errors.append(f"README.md: <img> without alt: {m.group(0)[:80]}")
     for alt, ref in re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", text):
         if not alt.strip():
-            errors.append(f"README.md: imagem markdown sem alt: {ref}")
+            errors.append(f"README.md: markdown image without alt: {ref}")
     return errors
 
 
@@ -94,7 +95,7 @@ def main() -> int:
     errors = check_svgs() + check_readme()
     for e in errors:
         print(f"::error::{e}")
-    print(f"{len(errors)} problema(s) encontrado(s)")
+    print(f"{len(errors)} problem(s) found")
     return 1 if errors else 0
 
 
