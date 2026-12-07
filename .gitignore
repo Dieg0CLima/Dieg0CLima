@@ -4,3 +4,6 @@ preview/
 site/node_modules/
 site/dist/
 site/.astro/
+
+# design handoff: full-page reference PNGs (27 MB) stay local, see docs/design/README.md
+docs/design/reference/screens/

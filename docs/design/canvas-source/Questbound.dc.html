@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Questbound</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#161616}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+.flow{stroke-dasharray:6 6;animation:flow 1.6s linear infinite}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.ln{opacity:0;animation:show .01s forwards}
+.cur{animation:blink 1s step-end infinite}
+@media (prefers-reduced-motion:reduce){.flow,.pulse,.cur{animation:none}.ln{animation:none;opacity:1}}
+</style>
+</helmet>
+<div style="width:1200px;height:200px;box-sizing:border-box;padding:0 56px;display:flex;align-items:center;gap:40px;font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;background:linear-gradient(#262626 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#262626 1px,transparent 1px) 0 0/40px 40px,linear-gradient(180deg,#000,#161616)">
+<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#4589ff" stroke-width="1" aria-hidden="true" style="flex:none"><path d="M12 2l9 5.5v9L12 22l-9-5.5v-9zM3 7.5l9 5 9-5M12 12.5V22"/><circle class="pulse" cx="12" cy="12.5" r="1.4" fill="#42be65" stroke="none"/></svg>
+<div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:0"><span style="font-family:'IBM Plex Mono',Consolas,monospace;font-size:12px;color:#42be65">SIDE PROJECT · SPARE TIME</span><h2 style="margin:0;font-size:32px;font-weight:600;color:#fff">Questbound</h2><div style="font-size:16px;color:#c6c6c6;line-height:1.45">An offline-first virtual tabletop for RPGs. Modular and plugin-first, with system modules for Tormenta20 and Cairn.</div></div>
+<div style="display:flex;flex-direction:column;gap:8px;flex:none"><span style="font-family:'IBM Plex Mono',Consolas,monospace;font-size:13px;color:#f4f4f4;background:#262626;border:1px solid #393939;border-left:3px solid #0f62fe;padding:4px 12px">Rust</span><span style="font-family:'IBM Plex Mono',Consolas,monospace;font-size:13px;color:#f4f4f4;background:#262626;border:1px solid #393939;border-left:3px solid #0f62fe;padding:4px 12px">Tauri</span><span style="font-family:'IBM Plex Mono',Consolas,monospace;font-size:13px;color:#f4f4f4;background:#262626;border:1px solid #393939;border-left:3px solid #0f62fe;padding:4px 12px">Vue 3 + TypeScript</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":200}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
