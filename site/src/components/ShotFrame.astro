@@ -12,8 +12,8 @@ interface Props {
   shadow?: boolean;
 }
 const { src, alt, mobile = false, eager = false, shadow = true } = Astro.props;
-const widths = Astro.props.widths ?? (mobile ? [220, 440] : [480, 720, 1080, 1440]);
-const sizes = Astro.props.sizes ?? (mobile ? '220px' : '(max-width: 820px) calc(100vw - 40px), 560px');
+const widths = Astro.props.widths ?? (mobile ? [190, 380] : [480, 720, 1080, 1440]);
+const sizes = Astro.props.sizes ?? (mobile ? '190px' : '(max-width: 820px) calc(100vw - 40px), 560px');
 ---
 {mobile ? (
   <div class:list={['phone', { 'no-shadow': !shadow }]}>
@@ -30,6 +30,6 @@ const sizes = Astro.props.sizes ?? (mobile ? '220px' : '(max-width: 820px) calc(
   .frame__bar{height:28px;background:var(--layer);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;padding:0 12px}
   .frame__bar span{width:8px;height:8px;border-radius:50%;background:var(--border)}
   .frame img,.phone img{display:block;width:100%;height:auto}
-  .phone{width:220px;max-width:100%;border:6px solid var(--layer);outline:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:var(--bg1)}
+  .phone{width:190px;max-width:100%;border:6px solid var(--layer);outline:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:var(--bg1)}
   .no-shadow{box-shadow:none}
 </style>
