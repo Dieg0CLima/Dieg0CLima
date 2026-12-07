@@ -68,6 +68,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .wcard{display:flex;flex-direction:column;text-decoration:none;color:var(--text);background:var(--layer);border:1px solid var(--border)}
 .wcard__media{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--border);background:var(--bg1)}
 .wcard__media img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.wcard__media img{transition:transform .4s cubic-bezier(.2,0,.38,.9);transform-origin:50% 0}.wcard:hover .wcard__media img,.wcard:focus-visible .wcard__media img{transform:scale(1.04)}}
 .wcard__type{aspect-ratio:16/10;border-bottom:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;padding:16px 20px}
 .wcard__path{font-family:var(--font-mono);font-size:12px;color:var(--text3)}
 .wcard__type svg{width:100%;max-width:300px;height:auto;align-self:center}
@@ -97,3 +98,4 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .cur{animation:blink 1s step-end infinite}
 @media (prefers-reduced-motion:reduce){.flow,.pulse,.cur{animation:none}.card,.btn,.icon-btn{transition:none}}
 main:focus{outline:none}
+[hidden]{display:none!important}
