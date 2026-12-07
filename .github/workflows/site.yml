@@ -1,11 +1,8 @@
-name: Site
+name: Site (GitHub Pages, manual)
 
+# Production deploys run on Vercel (vercel.json at the repo root).
+# This GitHub Pages deploy is kept only as a manual fallback.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "site/**"
-      - ".github/workflows/site.yml"
   workflow_dispatch:
 
 permissions:
