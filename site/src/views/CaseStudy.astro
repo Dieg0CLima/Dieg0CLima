@@ -7,6 +7,7 @@ import Highlights from '../components/Highlights.astro';
 import ShotFrame from '../components/ShotFrame.astro';
 import Gallery from '../components/Gallery.astro';
 import Pager from '../components/Pager.astro';
+import Toc from '../components/Toc.astro';
 import { allWork, type Work } from '../lib/work';
 import { localePath, type Locale } from '../i18n/config';
 import { t } from '../i18n/ui';
@@ -20,7 +21,11 @@ const entry = work[i];
 const prev = work[i - 1];
 const next = work[i + 1];
 const d = entry.data;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const toc = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  ...(d.screens.length ? [{ id: 'screens-title', text: ui.case.screens }] : []),
+];
 const coverCaption = d.cover && (d.screens.find((s) => s.file.src === d.cover!.src)?.caption ?? d.title);
 const ref = (w?: Work) => w && { slug: w.data.slug, title: w.data.title };
 ---
@@ -50,7 +55,10 @@ const ref = (w?: Work) => w && { slug: w.data.slug, title: w.data.title };
     <div class="wrap">
       <div class="body">
         <article class="prose"><Content /></article>
-        <div class="body__aside"><Highlights items={d.highlights} title={ui.case.highlights} /></div>
+        <div class="body__aside">
+          <Highlights items={d.highlights} title={ui.case.highlights} />
+          {toc.length > 1 && <div class="body__toc"><Toc items={toc} title={ui.case.onThisPage} /></div>}
+        </div>
       </div>
     </div>
   </div>
@@ -69,7 +77,8 @@ const ref = (w?: Work) => w && { slug: w.data.slug, title: w.data.title };
   .head__lead{font-size:clamp(17px,2vw,20px);line-height:1.55;color:var(--text2);max-width:760px}
   .body{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
   .prose{flex:999 1 520px;min-width:0;max-width:760px;font-size:17px}
-  .body__aside{flex:1 1 300px;min-width:0;position:sticky;top:88px}
+  .body__aside{flex:1 1 300px;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:40px}
+  .body__toc{position:sticky;top:88px}
   .prose :global(h2){font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:600;padding-top:8px;border-top:1px solid var(--border);margin:48px 0 14px}
   .prose :global(h2:first-child){margin-top:0}
   .prose :global(p){margin:0 0 14px;line-height:1.7;color:var(--text2)}
@@ -79,6 +88,6 @@ const ref = (w?: Work) => w && { slug: w.data.slug, title: w.data.title };
   .prose :global(a){color:var(--link)}
   .prose :global(code){font-family:var(--font-mono);font-size:.9em;background:var(--layer);border:1px solid var(--border);padding:1px 5px;overflow-wrap:anywhere}
   .prose > :global(:last-child){margin-bottom:0}
-  @media (max-width:899px){.body__aside{position:static}}
+  @media (max-width:899px){.body__toc{display:none}}
 </style>
 

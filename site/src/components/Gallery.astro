@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import ShotFrame from './ShotFrame.astro';
 import SectionHead from './SectionHead.astro';
 import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
 
 interface Screen { file: ImageMetadata; caption: string; mobile: boolean }
 import type { Locale } from '../i18n/config';
@@ -50,6 +51,15 @@ const n = screens.length;
     <p class="lb__caption"></p>
     <p class="lb__hint">{ui.case.lightboxHint}</p>
   </div>
+  <ul class="lb__thumbs" role="list" aria-label={ui.a11y.thumbs}>
+    {screens.map((s, i) => (
+      <li>
+        <button type="button" class="lb__thumb" data-lb-go={i} aria-label={ui.a11y.goToShot(i + 1, s.caption)}>
+          <Image src={s.file} alt="" width={192} loading="lazy" />
+        </button>
+      </li>
+    ))}
+  </ul>
 </dialog>
 
 <style>
@@ -67,18 +77,26 @@ const n = screens.length;
   .lb__count{font-family:var(--font-mono);font-size:14px;color:#c6c6c6}
   .lb__stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);padding:0 clamp(16px,3vw,32px)}
   .lb__view{flex:0 1 1100px;min-width:0;display:flex;justify-content:center;align-items:center;height:100%}
-  .lb__frame{max-width:100%;width:min(1100px,100%,calc((100dvh - 210px) * 1.6))}
+  .lb__frame{max-width:100%;width:min(1100px,100%,calc((100dvh - 300px) * 1.6))}
   .lb__frame img{display:block;width:100%;height:auto}
   .lb.is-mobile .lb__frame{width:auto;border:6px solid var(--layer);outline:1px solid var(--border);border-radius:24px;overflow:hidden}
   .lb.is-mobile .frame__bar{display:none}
-  .lb.is-mobile .lb__frame img{width:auto;max-width:100%;max-height:calc(100dvh - 210px)}
+  .lb.is-mobile .lb__frame img{width:auto;max-width:100%;max-height:calc(100dvh - 300px)}
   .lb__btn{flex:none;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.3);cursor:pointer;padding:0}
   .lb__btn:hover{background:rgba(255,255,255,.16)}
   .lb__btn:disabled{opacity:.35;cursor:default}
   .lb__btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .lb__cap{padding:20px clamp(16px,3vw,32px) 32px;text-align:center;font-size:15px;color:#e0e0e0}
+  .lb__cap{padding:16px clamp(16px,3vw,32px) 12px;text-align:center;font-size:15px;color:#e0e0e0}
   .lb__hint{font-family:var(--font-mono);font-size:12px;color:#a8a8a8;margin-top:6px}
+  .lb__thumbs{position:relative;justify-content:safe center;list-style:none;margin:0 auto;padding:4px clamp(16px,3vw,32px) 20px;display:flex;gap:8px;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+  .lb__thumb{display:block;width:96px;height:60px;padding:0;border:2px solid transparent;outline:1px solid rgba(255,255,255,.25);background:#161616;cursor:pointer;opacity:.6;flex:none}
+  .lb__thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+  .lb__thumb:hover{opacity:1}
+  .lb__thumb[aria-current]{opacity:1;border-color:#4589ff;outline-color:#4589ff}
+  .lb__thumb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media (max-height:560px){.lb__thumbs{display:none}.lb__frame{width:min(1100px,100%,calc((100dvh - 210px) * 1.6))}}
   @media (max-width:640px){
+    .lb__thumb{width:64px;height:40px}
     .lb__stage{flex-wrap:wrap;align-content:center}
     .lb__view{order:-1;flex-basis:100%;height:auto}
     .lb__frame{width:100%}
@@ -105,6 +123,9 @@ const n = screens.length;
     const cap = dlg.querySelector<HTMLElement>('.lb__caption')!;
     const prev = dlg.querySelector<HTMLButtonElement>('[data-lb-prev]')!;
     const next = dlg.querySelector<HTMLButtonElement>('[data-lb-next]')!;
+    const strip = dlg.querySelector<HTMLElement>('.lb__thumbs')!;
+    const thumbs = [...strip.querySelectorAll<HTMLButtonElement>('[data-lb-go]')];
+    thumbs.forEach((b, j) => b.addEventListener('click', () => show(j)));
     let cur = 0;
     let opener: HTMLElement | null = null;
 
@@ -118,6 +139,9 @@ const n = screens.length;
       dlg.classList.toggle('is-mobile', it.lbMobile !== undefined);
       count.textContent = `${cur + 1} / ${items.length} · ${dlg.dataset.title}`;
       cap.textContent = it.lbCaption!;
+      thumbs.forEach((b, j) => (j === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+      const tb = thumbs[cur];
+      if (tb) strip.scrollLeft = tb.offsetLeft - (strip.clientWidth - tb.offsetWidth) / 2;
       prev.disabled = cur === 0;
       next.disabled = cur === items.length - 1;
       if (document.activeElement instanceof HTMLButtonElement && document.activeElement.disabled) {

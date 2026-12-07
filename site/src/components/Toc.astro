@@ -1,0 +1,35 @@
+---
+// "On this page": a plain list of links; with JS, the section being read is marked.
+interface Props { items: { id: string; text: string }[]; title: string }
+const { items, title } = Astro.props;
+---
+<nav class="toc" aria-labelledby="toc-title" data-toc>
+  <h2 id="toc-title" class="toc__title">{title}</h2>
+  <ol>{items.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+</nav>
+<style>
+  .toc{display:flex;flex-direction:column;gap:10px}
+  .toc__title{font-family:var(--font-mono);font-size:12px;font-weight:400;line-height:1.5;text-transform:uppercase;letter-spacing:.5px;color:var(--text2)}
+  ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--border)}
+  a{display:flex;align-items:center;min-height:36px;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:15px;line-height:1.4;color:var(--text2);text-decoration:none}
+  a:hover{color:var(--text);border-left-color:var(--text3)}
+  a[aria-current]{color:var(--text);font-weight:600;border-left-color:var(--primary)}
+</style>
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-toc]');
+  if (nav) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a')];
+    const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      // the last heading that has passed the line just under the sticky header
+      let cur = -1;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= 140) cur = i; });
+      links.forEach((a, i) => (i === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>

@@ -33,6 +33,9 @@ const en = {
     moreCases: 'More case studies',
     screenshots: (t: string) => `${t} screenshots`,
     openShot: (i: number, n: number, c: string) => `Open screenshot ${i} of ${n}: ${c}`,
+    goToShot: (i: number, c: string) => `Screenshot ${i}: ${c}`,
+    thumbs: 'All screenshots',
+    filter: 'Filter by category',
     close: 'Close',
     prevShot: 'Previous screenshot',
     nextShot: 'Next screenshot',
@@ -116,6 +119,7 @@ const en = {
     lead: (n: number) =>
       `${n} case studies across ISP software, business platforms, websites and side projects. Screens are captured locally with fictitious data.`,
     count: (n: number) => `${n} case ${n === 1 ? 'study' : 'studies'}`,
+    all: 'All',
   },
   case: {
     facts: { role: 'Role', period: 'Period', client: 'Client', status: 'Status', live: 'Live' },
@@ -123,6 +127,7 @@ const en = {
     screens: 'Screens',
     fictitious: 'Captured locally with fictitious data.',
     lightboxHint: 'Esc closes · ← → navigate · Captured locally with fictitious data',
+    onThisPage: 'On this page',
     prev: '← Previous',
     next: 'Next →',
   },
@@ -166,6 +171,9 @@ const ptBr: Dict = {
     moreCases: 'Mais estudos de caso',
     screenshots: (t) => `Telas de ${t}`,
     openShot: (i, n, c) => `Abrir captura ${i} de ${n}: ${c}`,
+    goToShot: (i, c) => `Captura ${i}: ${c}`,
+    thumbs: 'Todas as capturas',
+    filter: 'Filtrar por categoria',
     close: 'Fechar',
     prevShot: 'Captura anterior',
     nextShot: 'Próxima captura',
@@ -249,6 +257,7 @@ const ptBr: Dict = {
     lead: (n) =>
       `${n} estudos de caso entre software para provedores, plataformas de negócio, sites e projetos pessoais. As telas foram capturadas localmente com dados fictícios.`,
     count: (n) => `${n} ${n === 1 ? 'estudo de caso' : 'estudos de caso'}`,
+    all: 'Todos',
   },
   case: {
     facts: { role: 'Papel', period: 'Período', client: 'Cliente', status: 'Status', live: 'No ar' },
@@ -256,6 +265,7 @@ const ptBr: Dict = {
     screens: 'Telas',
     fictitious: 'Capturadas localmente com dados fictícios.',
     lightboxHint: 'Esc fecha · ← → navegam · Capturadas localmente com dados fictícios',
+    onThisPage: 'Nesta página',
     prev: '← Anterior',
     next: 'Próximo →',
   },
@@ -297,6 +307,9 @@ const es: Dict = {
     moreCases: 'Más casos de estudio',
     screenshots: (t) => `Pantallas de ${t}`,
     openShot: (i, n, c) => `Abrir captura ${i} de ${n}: ${c}`,
+    goToShot: (i, c) => `Captura ${i}: ${c}`,
+    thumbs: 'Todas las capturas',
+    filter: 'Filtrar por categoría',
     close: 'Cerrar',
     prevShot: 'Captura anterior',
     nextShot: 'Captura siguiente',
@@ -380,6 +393,7 @@ const es: Dict = {
     lead: (n) =>
       `${n} casos de estudio de software para proveedores, plataformas de negocio, sitios web y proyectos personales. Las pantallas se capturaron localmente con datos ficticios.`,
     count: (n) => `${n} ${n === 1 ? 'caso de estudio' : 'casos de estudio'}`,
+    all: 'Todos',
   },
   case: {
     facts: { role: 'Rol', period: 'Período', client: 'Cliente', status: 'Estado', live: 'En línea' },
@@ -387,6 +401,7 @@ const es: Dict = {
     screens: 'Pantallas',
     fictitious: 'Capturadas localmente con datos ficticios.',
     lightboxHint: 'Esc cierra · ← → navegan · Capturadas localmente con datos ficticios',
+    onThisPage: 'En esta página',
     prev: '← Anterior',
     next: 'Siguiente →',
   },
