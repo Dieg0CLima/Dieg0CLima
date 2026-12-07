@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="domains-title domains-desc">
+  <title id="domains-title">Experience by domain</title>
+  <desc id="domains-desc">Dark grid of eight cards. 1. GPON / OLT management: Multi-vendor ONT provisioning, OLT/ONT telemetry over SNMP, fiber plant maps and audited changes with RBAC and LDAP login. Stack: Elixir/OTP · Phoenix · Oban · PostgreSQL · Vue 3 + Carbon · Leaflet. 2. NOC &amp; monitoring: Topology map editor on Zabbix with live status, traffic and KMZ/KML import; per-contract interface graphs; a Zabbix browser extension. Stack: Rails · Vue 3 + TypeScript · Zabbix API · Sidekiq · Redis. 3. DNS for ISPs: Recursive and authoritative DNS with RPZ filtering: a central control plane plus a local appliance per site, shipped as Docker images. Stack: Rails · FastAPI · Knot · BIND · Vue 3 · React · Docker. 4. RADIUS &amp; network ops: ISP management on FreeRADIUS (auth, accounting, billing) and a config backup engine with compliance checks and firmware inventory. Stack: Rails API · Vue.js · FreeRADIUS · Rust. 5. Business platforms: NF-e issuing API with a layered design, a B2G sales CRM (110 requirements, 12 modules), a multi-tenant municipal portal and an ISP integration hub. Stack: Rails 8 · Pundit · AASM · GoodJob · Hotwire · React · TanStack. 6. Computer vision at the edge: License plate recognition for Brazilian plates running on edge devices, with a worker pipeline and a local UI. Stack: Python · YOLO (Ultralytics) · OpenCV · fast-alpr. 7. Websites &amp; landing pages: Institutional sites and landing pages with a focus on performance and accessibility. Stack: Astro · Nuxt · Tailwind CSS. 8. Side projects: A GitHub → Discord notification bot and an RPG prototype in Godot 4. Questbound has its own strip below. Stack: TypeScript · Fastify · BullMQ · Godot.</desc>
+  <defs>
+    <linearGradient id="domains-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#161616"/>
+    </linearGradient>
+    <pattern id="domains-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#262626" stroke-width="1"/>
+    </pattern>
+    <clipPath id="domains-clip"><rect width="1200" height="640" rx="12"/></clipPath>
+  </defs>
+  <style>
+    .s { font-family: 'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; }
+    .m { font-family: 'IBM Plex Mono','JetBrains Mono',Consolas,monospace; }
+  </style>
+  <g clip-path="url(#domains-clip)">
+    <rect width="1200" height="640" fill="url(#domains-bg)"/>
+    <rect width="1200" height="640" fill="url(#domains-grid)" opacity="0.7"/>
+    <rect x="40" y="30" width="5" height="26" fill="#0f62fe"/>
+    <text class="s" x="58" y="50" fill="#ffffff" font-size="22" font-weight="600">Experience by domain</text>
+    <text class="s" x="58" y="74" fill="#c6c6c6" font-size="14">Mostly private work for clients and products, so it is described here instead of linked.</text>
+    <g data-fit="1">
+      <rect x="40" y="98" width="265" height="256" rx="8" fill="#262626" stroke="#393939"/>
+      <rect x="40" y="98" width="265" height="4" rx="2" fill="#0f62fe"/>
+      <text class="m" x="58" y="126" fill="#78a9ff" font-size="12">01</text>
+      <text class="s" x="58" y="150" fill="#ffffff" font-size="16" font-weight="600">GPON / OLT management</text>
+      <text class="s" x="58" y="176" fill="#c6c6c6" font-size="12.5">Multi-vendor ONT provisioning,</text>
+      <text class="s" x="58" y="194" fill="#c6c6c6" font-size="12.5">OLT/ONT telemetry over SNMP,</text>
+      <text class="s" x="58" y="212" fill="#c6c6c6" font-size="12.5">fiber plant maps and audited</text>
+      <text class="s" x="58" y="230" fill="#c6c6c6" font-size="12.5">changes with RBAC and LDAP</text>
+      <text class="s" x="58" y="248" fill="#c6c6c6" font-size="12.5">login.</text>
+      <path d="M58 286 H287" stroke="#393939"/>
+      <text class="m" x="58" y="304" fill="#8d8d8d" font-size="11.5">Elixir/OTP · Phoenix · Oban ·</text>
+      <text class="m" x="58" y="320" fill="#8d8d8d" font-size="11.5">PostgreSQL · Vue 3 + Carbon ·</text>
+      <text class="m" x="58" y="336" fill="#8d8d8d" font-size="11.5">Leaflet</text>
+    </g>
+    <g data-fit="1">
+      <rect x="325" y="98" width="265" height="256" rx="8" fill="#262626" stroke="#393939"/>
+      <rect x="325" y="98" width="265" height="4" rx="2" fill="#0f62fe"/>
+      <text class="m" x="343" y="126" fill="#78a9ff" font-size="12">02</text>
+      <text class="s" x="343" y="150" fill="#ffffff" font-size="16" font-weight="600">NOC &amp; monitoring</text>
+      <text class="s" x="343" y="176" fill="#c6c6c6" font-size="12.5">Topology map editor on Zabbix</text>
+      <text class="s" x="343" y="194" fill="#c6c6c6" font-size="12.5">with live status, traffic and</text>
+      <text class="s" x="343" y="212" fill="#c6c6c6" font-size="12.5">KMZ/KML import; per-contract</text>
+      <text class="s" x="343" y="230" fill="#c6c6c6" font-size="12.5">interface graphs; a Zabbix</text>
+      <text class="s" x="343" y="248" fill="#c6c6c6" font-size="12.5">browser extension.</text>
+      <path d="M343 302 H572" stroke="#393939"/>
+      <text class="m" x="343" y="320" fill="#8d8d8d" font-size="11.5">Rails · Vue 3 + TypeScript ·</text>
+      <text class="m" x="343" y="336" fill="#8d8d8d" font-size="11.5">Zabbix API · Sidekiq · Redis</text>
+    </g>
+    <g data-fit="1">
+      <rect x="610" y="98" width="265" height="256" rx="8" fill="#262626" stroke="#393939"/>
+      <rect x="610" y="98" width="265" height="4" rx="2" fill="#0f62fe"/>
+      <text class="m" x="628" y="126" fill="#78a9ff" font-size="12">03</text>
+      <text class="s" x="628" y="150" fill="#ffffff" font-size="16" font-weight="600">DNS for ISPs</text>
+      <text class="s" x="628" y="176" fill="#c6c6c6" font-size="12.5">Recursive and authoritative</text>
+      <text class="s" x="628" y="194" fill="#c6c6c6" font-size="12.5">DNS with RPZ filtering: a</text>
+      <text class="s" x="628" y="212" fill="#c6c6c6" font-size="12.5">central control plane plus a</text>
+      <text class="s" x="628" y="230" fill="#c6c6c6" font-size="12.5">local appliance per site,</text>
+      <text class="s" x="628" y="248" fill="#c6c6c6" font-size="12.5">shipped as Docker images.</text>
+      <path d="M628 302 H857" stroke="#393939"/>
+      <text class="m" x="628" y="320" fill="#8d8d8d" font-size="11.5">Rails · FastAPI · Knot · BIND ·</text>
+      <text class="m" x="628" y="336" fill="#8d8d8d" font-size="11.5">Vue 3 · React · Docker</text>
+    </g>
+    <g data-fit="1">
+      <rect x="895" y="98" width="265" height="256" rx="8" fill="#262626" stroke="#393939"/>
+      <rect x="895" y="98" width="265" height="4" rx="2" fill="#0f62fe"/>
+      <text class="m" x="913" y="126" fill="#78a9ff" font-size="12">04</text>
+      <text class="s" x="913" y="150" fill="#ffffff" font-size="16" font-weight="600">RADIUS &amp; network ops</text>
+      <text class="s" x="913" y="176" fill="#c6c6c6" font-size="12.5">ISP management on FreeRADIUS</text>
+      <text class="s" x="913" y="194" fill="#c6c6c6" font-size="12.5">(auth, accounting, billing)</text>
+      <text class="s" x="913" y="212" fill="#c6c6c6" font-size="12.5">and a config backup engine</text>
+      <text class="s" x="913" y="230" fill="#c6c6c6" font-size="12.5">with compliance checks and</text>
+      <text class="s" x="913" y="248" fill="#c6c6c6" font-size="12.5">firmware inventory.</text>
+      <path d="M913 302 H1142" stroke="#393939"/>
+      <text class="m" x="913" y="320" fill="#8d8d8d" font-size="11.5">Rails API · Vue.js · FreeRADIUS</text>
+      <text class="m" x="913" y="336" fill="#8d8d8d" font-size="11.5">· Rust</text>
+    </g>
+    <g data-fit="1">
+      <rect x="40" y="372" width="265" height="256" rx="8" fill="#262626" stroke="#393939"/>
+      <rect x="40" y="372" width="265" height="4" rx="2" fill="#0f62fe"/>
+      <text class="m" x="58" y="400" fill="#78a9ff" font-size="12">05</text>
+      <text class="s" x="58" y="424" fill="#ffffff" font-size="16" font-weight="600">Business platforms</text>
+      <text class="s" x="58" y="450" fill="#c6c6c6" font-size="12.5">NF-e issuing API with a</text>
+      <text class="s" x="58" y="468" fill="#c6c6c6" font-size="12.5">layered design, a B2G sales</text>
+      <text class="s" x="58" y="486" fill="#c6c6c6" font-size="12.5">CRM (110 requirements, 12</text>
+      <text class="s" x="58" y="504" fill="#c6c6c6" font-size="12.5">modules), a multi-tenant</text>
+      <text class="s" x="58" y="522" fill="#c6c6c6" font-size="12.5">municipal portal and an ISP</text>
+      <text class="s" x="58" y="540" fill="#c6c6c6" font-size="12.5">integration hub.</text>
+      <path d="M58 560 H287" stroke="#393939"/>
+      <text class="m" x="58" y="578" fill="#8d8d8d" font-size="11.5">Rails 8 · Pundit · AASM ·</text>
+      <text class="m" x="58" y="594" fill="#8d8d8d" font-size="11.5">GoodJob · Hotwire · React ·</text>
+      <text class="m" x="58" y="610" fill="#8d8d8d" font-size="11.5">TanStack</text>
+    </g>
+    <g data-fit="1">
+      <rect x="325" y="372" width="265" height="256" rx="8" fill="#262626" stroke="#393939"/>
+      <rect x="325" y="372" width="265" height="4" rx="2" fill="#0f62fe"/>
+      <text class="m" x="343" y="400" fill="#78a9ff" font-size="12">06</text>
+      <text class="s" x="343" y="424" fill="#ffffff" font-size="16" font-weight="600">Computer vision at</text>
+      <text class="s" x="343" y="444" fill="#ffffff" font-size="16" font-weight="600">the edge</text>
+      <text class="s" x="343" y="470" fill="#c6c6c6" font-size="12.5">License plate recognition for</text>
+      <text class="s" x="343" y="488" fill="#c6c6c6" font-size="12.5">Brazilian plates running on</text>
+      <text class="s" x="343" y="506" fill="#c6c6c6" font-size="12.5">edge devices, with a worker</text>
+      <text class="s" x="343" y="524" fill="#c6c6c6" font-size="12.5">pipeline and a local UI.</text>
+      <path d="M343 576 H572" stroke="#393939"/>
+      <text class="m" x="343" y="594" fill="#8d8d8d" font-size="11.5">Python · YOLO (Ultralytics) ·</text>
+      <text class="m" x="343" y="610" fill="#8d8d8d" font-size="11.5">OpenCV · fast-alpr</text>
+    </g>
+    <g data-fit="1">
+      <rect x="610" y="372" width="265" height="256" rx="8" fill="#262626" stroke="#393939"/>
+      <rect x="610" y="372" width="265" height="4" rx="2" fill="#0f62fe"/>
+      <text class="m" x="628" y="400" fill="#78a9ff" font-size="12">07</text>
+      <text class="s" x="628" y="424" fill="#ffffff" font-size="16" font-weight="600">Websites &amp; landing</text>
+      <text class="s" x="628" y="444" fill="#ffffff" font-size="16" font-weight="600">pages</text>
+      <text class="s" x="628" y="470" fill="#c6c6c6" font-size="12.5">Institutional sites and</text>
+      <text class="s" x="628" y="488" fill="#c6c6c6" font-size="12.5">landing pages with a focus on</text>
+      <text class="s" x="628" y="506" fill="#c6c6c6" font-size="12.5">performance and accessibility.</text>
+      <path d="M628 592 H857" stroke="#393939"/>
+      <text class="m" x="628" y="610" fill="#8d8d8d" font-size="11.5">Astro · Nuxt · Tailwind CSS</text>
+    </g>
+    <g data-fit="1">
+      <rect x="895" y="372" width="265" height="256" rx="8" fill="#262626" stroke="#393939"/>
+      <rect x="895" y="372" width="265" height="4" rx="2" fill="#0f62fe"/>
+      <text class="m" x="913" y="400" fill="#78a9ff" font-size="12">08</text>
+      <text class="s" x="913" y="424" fill="#ffffff" font-size="16" font-weight="600">Side projects</text>
+      <text class="s" x="913" y="450" fill="#c6c6c6" font-size="12.5">A GitHub → Discord</text>
+      <text class="s" x="913" y="468" fill="#c6c6c6" font-size="12.5">notification bot and an RPG</text>
+      <text class="s" x="913" y="486" fill="#c6c6c6" font-size="12.5">prototype in Godot 4.</text>
+      <text class="s" x="913" y="504" fill="#c6c6c6" font-size="12.5">Questbound has its own strip</text>
+      <text class="s" x="913" y="522" fill="#c6c6c6" font-size="12.5">below.</text>
+      <path d="M913 576 H1142" stroke="#393939"/>
+      <text class="m" x="913" y="594" fill="#8d8d8d" font-size="11.5">TypeScript · Fastify · BullMQ ·</text>
+      <text class="m" x="913" y="610" fill="#8d8d8d" font-size="11.5">Godot</text>
+    </g>
+  </g>
+</svg>
