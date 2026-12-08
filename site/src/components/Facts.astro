@@ -1,14 +1,26 @@
 ---
 import { hostOf } from '../lib/work';
-import type { Locale } from '../i18n/config';
+import { HTML_LANG, type Locale } from '../i18n/config';
 import { t } from '../i18n/ui';
 interface Props { locale: Locale; role: string; period: string; client?: string; status?: string; live?: string }
 const { locale, role, period, client, status, live } = Astro.props;
 const f = t(locale).case.facts;
+
+// "2026-08 – 2026-11" -> "ago 2026 – nov 2026" / "Aug 2026 – Nov 2026"; a single month when start = end.
+// Anything that is not YYYY-MM (e.g. an ongoing "atual") is shown as written.
+const month = new Intl.DateTimeFormat(HTML_LANG[locale], { month: 'short', timeZone: 'UTC' });
+const fmt = (s: string) => {
+  const m = /^(\d{4})-(\d{2})$/.exec(s.trim());
+  if (!m) return s.trim();
+  const name = month.format(new Date(Date.UTC(+m[1], +m[2] - 1, 1))).replace(/\.$/, '');
+  return `${name} ${m[1]}`;
+};
+const [start, end] = period.split(/\s+[–-]\s+/);
+const periodText = end === undefined || start.trim() === end.trim() ? fmt(start) : `${fmt(start)} – ${fmt(end)}`;
 ---
 <dl class="facts">
   <div><dt>{f.role}</dt><dd>{role}</dd></div>
-  <div><dt>{f.period}</dt><dd>{period}</dd></div>
+  <div><dt>{f.period}</dt><dd>{periodText}</dd></div>
   {client && <div><dt>{f.client}</dt><dd>{client}</dd></div>}
   {status && <div><dt>{f.status}</dt><dd>{status}</dd></div>}
   {live && <div><dt>{f.live}</dt><dd><a href={live}>{hostOf(live)}</a></dd></div>}
