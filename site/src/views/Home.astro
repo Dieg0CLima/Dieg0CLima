@@ -103,6 +103,7 @@ const repos = ['olt_installer', 'zabbix-map-api'];
           <a class="contact__repo card" href={`https://github.com/Dieg0CLima/${r}`}>
             <span>{ui.contact.publicRepo}</span>
             <b>{r}</b>
+            {ui.contact.repoContext[r] && <span>{ui.contact.repoContext[r]}</span>}
           </a>
         ))}
       </div>
