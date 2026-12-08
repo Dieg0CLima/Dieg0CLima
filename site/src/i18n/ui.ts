@@ -271,7 +271,7 @@ const ptBr: Dict = {
     count: (n) => `${n} ${n === 1 ? 'estudo de caso' : 'estudos de caso'}`,
     all: 'Todos',
     showing: (n, category) =>
-      category ? `Mostrando ${n} ${n === 1 ? 'trabalho' : 'trabalhos'} em ${category}` : `Mostrando todos os ${n} trabalhos`,
+      category ? `Mostrando ${n} ${n === 1 ? 'estudo de caso' : 'estudos de caso'} em ${category}` : `Mostrando todos os ${n} estudos de caso`,
   },
   case: {
     facts: { role: 'Papel', period: 'Período', client: 'Cliente', status: 'Status', live: 'No ar' },
@@ -413,7 +413,7 @@ const es: Dict = {
     count: (n) => `${n} ${n === 1 ? 'caso de estudio' : 'casos de estudio'}`,
     all: 'Todos',
     showing: (n, category) =>
-      category ? `Mostrando ${n} ${n === 1 ? 'trabajo' : 'trabajos'} en ${category}` : `Mostrando los ${n} trabajos`,
+      category ? `Mostrando ${n} ${n === 1 ? 'caso de estudio' : 'casos de estudio'} en ${category}` : `Mostrando los ${n} casos de estudio`,
   },
   case: {
     facts: { role: 'Rol', period: 'Período', client: 'Cliente', status: 'Estado', live: 'En línea' },
