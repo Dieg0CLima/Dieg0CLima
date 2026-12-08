@@ -26,6 +26,7 @@ const groups = CATEGORIES.map((c) => ({ name: ui.categories[c], id: categoryId(c
           {groups.map((g) => <li><a href={`#${g.id}`}>{g.name} · {g.items.length}</a></li>)}
         </ul>
       </nav>
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
     </div>
   </section>
 
@@ -57,8 +58,12 @@ const groups = CATEGORIES.map((c) => ({ name: ui.categories[c], id: categoryId(c
 <script>
   const nav = document.querySelector<HTMLElement>('[data-filter]');
   if (nav) {
-    nav.setAttribute('aria-label', nav.dataset.filterLabel!);
+    // toggle buttons don't navigate: drop the landmark, label the list as a group
+    nav.removeAttribute('aria-label');
+    nav.setAttribute('role', 'none');
     const list = nav.querySelector('ul')!;
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', nav.dataset.filterLabel!);
     const mk = (text: string, id: string) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -78,7 +83,14 @@ const groups = CATEGORIES.map((c) => ({ name: ui.categories[c], id: categoryId(c
       if (push) history.replaceState(null, '', id ? `#${id}` : location.pathname);
     };
     buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.target!, true)));
-    const start = location.hash.slice(1);
-    apply(sections.some((s) => s.id === start) ? start : '', false);
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      if (!id) apply('', false);
+      else if (sections.some((s) => s.id === id)) apply(id, false);
+      // any other hash (e.g. #main from the skip link) leaves the filter alone
+    };
+    addEventListener('hashchange', fromHash);
+    apply('', false);
+    fromHash();
   }
 </script>
