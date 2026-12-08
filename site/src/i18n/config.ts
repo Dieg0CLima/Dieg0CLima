@@ -4,7 +4,7 @@ export const DEFAULT_LOCALE: Locale = 'pt-br';
 
 /** BCP 47 tag for <html lang> and hreflang */
 export const HTML_LANG: Record<Locale, string> = { 'pt-br': 'pt-BR', en: 'en-US', es: 'es' };
-export const OG_LOCALE: Record<Locale, string> = { 'pt-br': 'pt_BR', en: 'en_US', es: 'es_ES' };
+export const OG_LOCALE: Record<Locale, string> = { 'pt-br': 'pt_BR', en: 'en_US', es: 'es_419' };
 /** short label in the switcher and the language's own name */
 export const LOCALE_LABEL: Record<Locale, { short: string; name: string }> = {
   'pt-br': { short: 'PT', name: 'Português (Brasil)' },
