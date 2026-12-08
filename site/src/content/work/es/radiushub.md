@@ -19,7 +19,7 @@ highlights:
 screens: []
 ---
 ## Qué es
-Los proveedores de red necesitan controlar dos tipos de acceso. Uno es el de suscriptores y personal que llegan a la red a través de routers, switches y access points (RADIUS). El otro es el de administradores que inician sesión en esos dispositivos (TACACS+). RadiusHub es una plataforma multi-tenant para ambos, dirigida a equipos de NOC y de seguridad, y combina AAA con búsqueda sobre los logs que emiten esos dispositivos.
+Los proveedores de red necesitan controlar dos tipos de acceso. Uno es el de suscriptores y personal que llegan a la red a través de routers, switches y access points (RADIUS). El otro es el de administradores que inician sesión en esos dispositivos (TACACS+). RadiusHub es una plataforma multi-tenant (atiende a varios clientes aislados entre sí) para ambos, dirigida a equipos de NOC y de seguridad, y combina AAA con búsqueda sobre los logs que emiten esos dispositivos.
 
 ## Cómo se construyó
 Una API en Rails con PostgreSQL sirve a una consola en Vue 3. FreeRADIUS lee los clientes NAS y los atributos de usuarios/grupos de la misma base de datos a través de `rlm_sql`, así que un cambio en la consola surte efecto sin regenerar configuración. tac_plus-ng hace lo mismo para la administración de dispositivos mediante un adaptador MAVIS externo. El syslog de los NAS y el accounting de TACACS+ pasan por Vector hacia OpenSearch. Rails consulta OpenSearch para búsqueda y correlación, y Sidekiq ejecuta jobs programados para fuentes de logs y alertas.
