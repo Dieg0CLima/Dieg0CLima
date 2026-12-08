@@ -4,12 +4,12 @@ import type { Locale } from './config';
 
 const en = {
   meta: {
-    homeTitle: 'Diego Costa Lima · Full Stack Developer, Network & Telecom Software',
+    homeTitle: 'Diego Costa Lima · Full Stack Developer, Specialist in Software for ISPs',
     homeDescription:
-      'I build software that runs internet service providers: from SNMP on the OLT to the screen in the NOC. Case studies in Elixir, Ruby, TypeScript and Vue.',
+      'Full stack developer: web platforms, business systems and websites in Ruby, Elixir, TypeScript and Vue, specializing in software for internet service providers.',
     workTitle: 'Work · Diego Costa Lima',
     workDescription: (n: number) =>
-      `${n} case studies across ISP software, business platforms, websites and side projects, with architecture, decisions and screens.`,
+      `${n} case studies across business platforms, websites, ISP software and side projects, with architecture, decisions and screens.`,
     caseTitle: (t: string) => `${t} · Diego Costa Lima`,
     notFoundTitle: 'Page not found · Diego Costa Lima',
     notFoundDescription: 'This page is not on the network.',
@@ -47,14 +47,14 @@ const en = {
     'Side projects': 'Side projects',
   } as Record<string, string>,
   hero: {
-    tagline: 'Full Stack Developer · Network & Telecom Software',
-    lead: 'I build software that runs internet service providers: from SNMP on the OLT to the screen in the NOC.',
+    tagline: 'Full Stack Developer · Specialist in software for ISPs',
+    lead: 'I build web platforms, business systems and websites, from Ruby on Rails and Elixir APIs to Vue 3 and TypeScript interfaces. My specialty is software for internet service providers: from SNMP on the OLT to the screen in the NOC.',
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brazil',
     cta: 'See my work',
   },
   selected: {
     title: 'Selected work',
-    lead: 'Six case studies, from the fiber to the browser.',
+    lead: (n: number) => `${n} case ${n === 1 ? 'study' : 'studies'} picked from the areas I work in.`,
     all: (n: number) => `All case studies (${n})`,
   },
   about: {
@@ -120,7 +120,7 @@ const en = {
     home: 'Home',
     title: 'Work',
     lead: (n: number) =>
-      `${n} case studies across ISP software, business platforms, websites and side projects. Screens are captured locally with fictitious data.`,
+      `${n} case studies across business platforms, websites, ISP software and side projects. Screens are captured locally with fictitious data.`,
     count: (n: number) => `${n} case ${n === 1 ? 'study' : 'studies'}`,
     all: 'All',
     /** announced to screen readers when the /work/ filter changes; no category = all */
@@ -150,12 +150,12 @@ export type Dict = typeof en;
 
 const ptBr: Dict = {
   meta: {
-    homeTitle: 'Diego Costa Lima · Desenvolvedor Full Stack, Software para Redes e Telecom',
+    homeTitle: 'Diego Costa Lima · Desenvolvedor Full Stack, especialista em software para provedores',
     homeDescription:
-      'Construo software que faz provedores de internet funcionarem: do SNMP na OLT até a tela do NOC. Estudos de caso em Elixir, Ruby, TypeScript e Vue.',
+      'Desenvolvedor full stack: plataformas web, sistemas de negócio e sites em Ruby, Elixir, TypeScript e Vue, com especialidade em software para provedores de internet.',
     workTitle: 'Trabalhos · Diego Costa Lima',
     workDescription: (n) =>
-      `${n} estudos de caso entre software para provedores, plataformas de negócio, sites e projetos pessoais, com arquitetura, decisões e telas.`,
+      `${n} estudos de caso entre plataformas de negócio, sites, software para provedores e projetos pessoais, com arquitetura, decisões e telas.`,
     caseTitle: (t) => `${t} · Diego Costa Lima`,
     notFoundTitle: 'Página não encontrada · Diego Costa Lima',
     notFoundDescription: 'Esta página não está na rede.',
@@ -193,14 +193,14 @@ const ptBr: Dict = {
     'Side projects': 'Projetos pessoais',
   },
   hero: {
-    tagline: 'Desenvolvedor Full Stack · Software para Redes e Telecom',
-    lead: 'Construo software que faz provedores de internet funcionarem: do SNMP na OLT até a tela do NOC.',
+    tagline: 'Desenvolvedor Full Stack · Especialista em software para provedores',
+    lead: 'Construo plataformas web, sistemas de negócio e sites, de APIs em Ruby on Rails e Elixir a interfaces em Vue 3 e TypeScript. Minha especialidade é software para provedores de internet: do SNMP na OLT até a tela do NOC.',
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brasil',
     cta: 'Ver meus trabalhos',
   },
   selected: {
     title: 'Trabalhos selecionados',
-    lead: 'Seis estudos de caso, da fibra ao navegador.',
+    lead: (n) => `${n} ${n === 1 ? 'estudo de caso escolhido' : 'estudos de caso escolhidos'} entre as áreas em que trabalho.`,
     all: (n) => `Todos os estudos de caso (${n})`,
   },
   about: {
@@ -265,7 +265,7 @@ const ptBr: Dict = {
     home: 'Início',
     title: 'Trabalhos',
     lead: (n) =>
-      `${n} estudos de caso entre software para provedores, plataformas de negócio, sites e projetos pessoais. As telas foram capturadas localmente com dados fictícios.`,
+      `${n} estudos de caso entre plataformas de negócio, sites, software para provedores e projetos pessoais. As telas foram capturadas localmente com dados fictícios.`,
     count: (n) => `${n} ${n === 1 ? 'estudo de caso' : 'estudos de caso'}`,
     all: 'Todos',
     showing: (n, category) =>
@@ -292,12 +292,12 @@ const ptBr: Dict = {
 
 const es: Dict = {
   meta: {
-    homeTitle: 'Diego Costa Lima · Desarrollador Full Stack, Software para Redes y Telecom',
+    homeTitle: 'Diego Costa Lima · Desarrollador Full Stack, especialista en software para proveedores',
     homeDescription:
-      'Construyo software que hace funcionar a proveedores de internet: desde el SNMP en la OLT hasta la pantalla del NOC. Casos de estudio en Elixir, Ruby, TypeScript y Vue.',
+      'Desarrollador full stack: plataformas web, sistemas de negocio y sitios web en Ruby, Elixir, TypeScript y Vue, con especialidad en software para proveedores de internet.',
     workTitle: 'Trabajos · Diego Costa Lima',
     workDescription: (n) =>
-      `${n} casos de estudio de software para proveedores, plataformas de negocio, sitios web y proyectos personales, con arquitectura, decisiones y pantallas.`,
+      `${n} casos de estudio de plataformas de negocio, sitios web, software para proveedores y proyectos personales, con arquitectura, decisiones y pantallas.`,
     caseTitle: (t) => `${t} · Diego Costa Lima`,
     notFoundTitle: 'Página no encontrada · Diego Costa Lima',
     notFoundDescription: 'Esta página no está en la red.',
@@ -335,14 +335,14 @@ const es: Dict = {
     'Side projects': 'Proyectos personales',
   },
   hero: {
-    tagline: 'Desarrollador Full Stack · Software para Redes y Telecom',
-    lead: 'Construyo software que hace funcionar a proveedores de internet: desde el SNMP en la OLT hasta la pantalla del NOC.',
+    tagline: 'Desarrollador Full Stack · Especialista en software para proveedores',
+    lead: 'Construyo plataformas web, sistemas de negocio y sitios web, desde APIs en Ruby on Rails y Elixir hasta interfaces en Vue 3 y TypeScript. Mi especialidad es el software para proveedores de internet: desde el SNMP en la OLT hasta la pantalla del NOC.',
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brasil',
     cta: 'Ver mis trabajos',
   },
   selected: {
     title: 'Trabajos destacados',
-    lead: 'Seis casos de estudio, de la fibra al navegador.',
+    lead: (n) => `${n} ${n === 1 ? 'caso de estudio elegido' : 'casos de estudio elegidos'} entre las áreas en las que trabajo.`,
     all: (n) => `Todos los casos de estudio (${n})`,
   },
   about: {
@@ -407,7 +407,7 @@ const es: Dict = {
     home: 'Inicio',
     title: 'Trabajos',
     lead: (n) =>
-      `${n} casos de estudio de software para proveedores, plataformas de negocio, sitios web y proyectos personales. Las pantallas se capturaron localmente con datos ficticios.`,
+      `${n} casos de estudio de plataformas de negocio, sitios web, software para proveedores y proyectos personales. Las pantallas se capturaron localmente con datos ficticios.`,
     count: (n) => `${n} ${n === 1 ? 'caso de estudio' : 'casos de estudio'}`,
     all: 'Todos',
     showing: (n, category) =>

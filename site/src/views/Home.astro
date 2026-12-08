@@ -46,7 +46,7 @@ const repos = ['olt_installer', 'zabbix-map-api'];
 
   <section id="work" class="band band--1" aria-labelledby="work-title">
     <div class="wrap col g40">
-      <SectionHead id="work-title" title={ui.selected.title} lead={ui.selected.lead}>
+      <SectionHead id="work-title" title={ui.selected.title} lead={ui.selected.lead(featured.length)}>
         <a class="more" href={localePath(locale, '/work/')}>{ui.selected.all(work.length)} <Icon name="arrow" /></a>
       </SectionHead>
       <div class="cards">
