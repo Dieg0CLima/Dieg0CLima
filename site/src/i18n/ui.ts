@@ -125,6 +125,9 @@ const en = {
       `${n} case studies across ISP software, business platforms, websites and side projects. Screens are captured locally with fictitious data.`,
     count: (n: number) => `${n} case ${n === 1 ? 'study' : 'studies'}`,
     all: 'All',
+    /** announced to screen readers when the /work/ filter changes; no category = all */
+    showing: (n: number, category?: string) =>
+      category ? `Showing ${n} case ${n === 1 ? 'study' : 'studies'} in ${category}` : `Showing all ${n} case studies`,
   },
   case: {
     facts: { role: 'Role', period: 'Period', client: 'Client', status: 'Status', live: 'Live' },
@@ -267,6 +270,8 @@ const ptBr: Dict = {
       `${n} estudos de caso entre software para provedores, plataformas de negócio, sites e projetos pessoais. As telas foram capturadas localmente com dados fictícios.`,
     count: (n) => `${n} ${n === 1 ? 'estudo de caso' : 'estudos de caso'}`,
     all: 'Todos',
+    showing: (n, category) =>
+      category ? `Mostrando ${n} ${n === 1 ? 'trabalho' : 'trabalhos'} em ${category}` : `Mostrando todos os ${n} trabalhos`,
   },
   case: {
     facts: { role: 'Papel', period: 'Período', client: 'Cliente', status: 'Status', live: 'No ar' },
@@ -407,6 +412,8 @@ const es: Dict = {
       `${n} casos de estudio de software para proveedores, plataformas de negocio, sitios web y proyectos personales. Las pantallas se capturaron localmente con datos ficticios.`,
     count: (n) => `${n} ${n === 1 ? 'caso de estudio' : 'casos de estudio'}`,
     all: 'Todos',
+    showing: (n, category) =>
+      category ? `Mostrando ${n} ${n === 1 ? 'trabajo' : 'trabajos'} en ${category}` : `Mostrando los ${n} trabajos`,
   },
   case: {
     facts: { role: 'Rol', period: 'Período', client: 'Cliente', status: 'Estado', live: 'En línea' },
