@@ -1,6 +1,7 @@
 ---
-import Chips from './Chips.astro';
-interface Row { label: string; items: readonly string[]; tone: 'primary' | 'link' | 'accent' | 'ok' }
+import StackChip from './StackChip.astro';
+import type { StackItem, Tone } from '../lib/stack';
+interface Row { label: string; items: readonly StackItem[]; tone: Tone }
 interface Props { rows: readonly Row[] }
 const { rows } = Astro.props;
 ---
@@ -8,7 +9,11 @@ const { rows } = Astro.props;
   {rows.map((r) => (
     <div class="row">
       <dt>{r.label}</dt>
-      <dd><Chips items={r.items} tone={r.tone} label={r.label} /></dd>
+      <dd>
+        <ul class="chips" aria-label={r.label} role="list">
+          {r.items.map((item) => <li><StackChip item={item} tone={r.tone} /></li>)}
+        </ul>
+      </dd>
     </div>
   ))}
 </dl>
@@ -17,4 +22,6 @@ const { rows } = Astro.props;
   .row{display:flex;flex-wrap:wrap;gap:10px 24px;padding:20px 0;border-top:1px solid var(--border)}
   dt{flex:0 0 150px;font-size:15px;font-weight:700;color:var(--text2);padding-top:3px}
   dd{margin:0;flex:1 1 320px}
+  ul{list-style:none;margin:0;padding:0}
+  li{display:flex}
 </style>

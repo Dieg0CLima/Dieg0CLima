@@ -1,0 +1,34 @@
+---
+// One technology in the Stack section: the global chip look, with its logo (Simple Icons, inline SVG)
+// and a link to its official site. Logos are monochrome (currentColor); the brand color shows on
+// hover/focus only when brandColor() finds it readable in both themes. No logo: a neutral node square.
+import SimpleIcon from './SimpleIcon.astro';
+import { brandColor, type StackItem, type Tone } from '../lib/stack';
+interface Props { item: StackItem; tone: Tone }
+const { item, tone } = Astro.props;
+const brand = brandColor(item.icon);
+const Tag = item.href ? 'a' : 'span';
+---
+<Tag
+  class:list={['chip', tone !== 'primary' && `chip--${tone}`, 'schip', { 'schip--link': item.href }]}
+  href={item.href}
+  style={brand ? `--brand:${brand}` : undefined}
+>
+  {item.icon ? (
+    <SimpleIcon icon={item.icon} class="schip__icon" />
+  ) : (
+    <svg class="schip__icon schip__icon--none" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" /></svg>
+  )}
+  <span>{item.name}</span>
+</Tag>
+<style>
+  .schip{display:inline-flex;align-items:center;gap:6px;min-height:28px}
+  .schip :global(.schip__icon){flex:none;width:14px;height:14px;fill:currentColor}
+  .schip :global(.schip__icon--none){fill:none;stroke:var(--text3);stroke-width:2.5}
+  .schip--link{text-decoration:none;transition:background .15s,border-color .15s}
+  .schip--link:hover,.schip--link:focus-visible{background:var(--layerH);border-top-color:var(--text3);border-right-color:var(--text3);border-bottom-color:var(--text3)}
+  .schip--link:is(:hover,:focus-visible) :global(.schip__icon:not(.schip__icon--none)){fill:var(--brand,currentColor)}
+  .schip--link:hover span{text-decoration:underline;text-underline-offset:3px}
+  .schip--link:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.schip--link{transition:none}}
+</style>

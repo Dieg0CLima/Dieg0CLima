@@ -2,8 +2,6 @@
 // pt-BR and es are translations of it: same facts, nothing added.
 import type { Locale } from './config';
 
-type Tone = 'primary' | 'link' | 'accent' | 'ok';
-
 const en = {
   meta: {
     homeTitle: 'Diego Costa Lima · Full Stack Developer, Network & Telecom Software',
@@ -437,10 +435,5 @@ const es: Dict = {
 const dicts: Record<Locale, Dict> = { 'pt-br': ptBr, en, es };
 export const t = (locale: Locale): Dict => dicts[locale];
 
-/** stack rows on the home page: items are technology names, the same in every language */
-export const STACK_ROWS: { key: keyof Dict['stack']['rows']; tone: Tone; items: readonly string[] }[] = [
-  { key: 'languages', tone: 'primary', items: ['Ruby', 'Elixir', 'TypeScript', 'JavaScript', 'Python', 'Rust', 'Shell'] },
-  { key: 'frameworks', tone: 'link', items: ['Ruby on Rails', 'Phoenix', 'FastAPI', 'Flask', 'Fastify', 'Vue.js', 'Nuxt', 'React', 'Astro', 'Vite', 'Tailwind CSS', 'IBM Carbon', 'Leaflet', 'Tauri', 'Godot', 'OpenCV'] },
-  { key: 'data', tone: 'accent', items: ['PostgreSQL', 'Redis', 'Sidekiq', 'Oban', 'Docker', 'Nginx', 'Caddy', 'GitHub Actions'] },
-  { key: 'network', tone: 'ok', items: ['GPON', 'OLT/ONT', 'SNMP', 'Zabbix', 'Knot DNS', 'Knot Resolver', 'BIND', 'RPZ', 'FreeRADIUS'] },
-];
+/** stack rows on the home page: curated in lib/stack.ts (names, official links, logos) */
+export { STACK_ROWS } from '../lib/stack';
