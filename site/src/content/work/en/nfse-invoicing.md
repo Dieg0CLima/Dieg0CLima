@@ -9,7 +9,7 @@ period: "2026-06 – 2026-11"
 client: "MCD Telecom"
 status: "In development"
 stack: ["Ruby on Rails", "PostgreSQL", "Solid Queue", "Savon (SOAP)", "Nokogiri / XSD validation", "Vue 3", "TypeScript", "Pinia", "Docker", "Caddy"]
-featured: false
+featured: true
 order: 8
 highlights:
   - "Hexagonal Rails core: domain, use cases and adapters, decisions kept in 16 ADRs"
