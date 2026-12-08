@@ -33,21 +33,14 @@ const ui = t(locale);
 const og = new URL(ogImage, Astro.site);
 const ogAlt = Astro.props.ogImageAlt ?? `Diego Costa Lima: ${ui.hero.tagline}`;
 
-// JSON-LD: Person and WebSite on the home page; pages add their own nodes through jsonLd
+// JSON-LD: the Person goes in every graph emitted, so pages that point to it (author) resolve on their own;
+// WebSite only on the home pages; pages add their own nodes through jsonLd
 const site = new URL('/', Astro.site).href;
 const person = { '@id': `${site}#person` };
 const home = path === '/' && !noindex;
-const graph = [
+const nodes = [
   ...(home
     ? [
-        {
-          '@type': 'Person',
-          ...person,
-          name: 'Diego Costa Lima',
-          url: site,
-          jobTitle: ui.hero.tagline.split(' · ')[0],
-          sameAs: ['https://github.com/Dieg0CLima'],
-        },
         {
           '@type': 'WebSite',
           '@id': `${canonical.href}#website`,
@@ -60,6 +53,19 @@ const graph = [
     : []),
   ...[Astro.props.jsonLd ?? []].flat(),
 ];
+const graph = nodes.length
+  ? [
+      {
+        '@type': 'Person',
+        ...person,
+        name: 'Diego Costa Lima',
+        url: site,
+        jobTitle: ui.hero.tagline.split(' · ')[0],
+        sameAs: ['https://github.com/Dieg0CLima'],
+      },
+      ...nodes,
+    ]
+  : [];
 // "<" escaped so no string in the data can close the script element
 const jsonLd = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') : null;
 ---
