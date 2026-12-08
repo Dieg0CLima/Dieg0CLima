@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { allWork, cardLabel, type Work } from '../../lib/work';
 import { LOCALES, type Locale } from '../../i18n/config';
 import { t } from '../../i18n/ui';
-import { fit, measure, textPath } from './_text';
+import { ROOT, fit, measure, textPath } from './_text';
 
 export const getStaticPaths = (async () => {
   const perLocale = await Promise.all(
@@ -26,8 +26,6 @@ const H = 630;
 const SITE = 'diegoclima.com.br';
 const C = { bg: '#161616', grid: '#262626', border: '#393939', bar: '#262626', accent: '#0f62fe', link: '#78a9ff', ok: '#42be65', text: '#ffffff', text2: '#c6c6c6' };
 
-// npm scripts run in site/
-const ROOT = process.cwd();
 const assets = import.meta.glob<{ default: ImageMetadata }>('/src/assets/work/*/*.webp', { eager: true });
 
 /** Source file of a content image: match its emitted src against the asset glob. */

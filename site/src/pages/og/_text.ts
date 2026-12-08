@@ -1,11 +1,20 @@
 // Text to SVG <path> for the Open Graph images, from the site's own woff2 files.
 // librsvg would otherwise pick whatever fonts the build machine has (or none), so nothing here uses <text>.
 import { create, type Font } from 'fontkitten';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-// npm scripts run in site/; import.meta.url would point into the build's chunk folder instead
-const FONT_DIR = join(process.cwd(), 'public/fonts');
+/** The Astro project (site/): the nearest folder up from this module with astro.config.mjs.
+ *  Walking up works both from src/ in dev and from the bundled chunk under dist/ in a build,
+ *  whatever directory the build was started from. */
+export const ROOT = (() => {
+  for (let dir = dirname(fileURLToPath(import.meta.url)); ; dir = dirname(dir)) {
+    if (existsSync(join(dir, 'astro.config.mjs'))) return dir;
+    if (dirname(dir) === dir) throw new Error(`OG image: no astro.config.mjs above ${fileURLToPath(import.meta.url)}`);
+  }
+})();
+const FONT_DIR = join(ROOT, 'public/fonts');
 const FILES = {
   sans400: 'ibm-plex-sans-latin-400-normal.woff2',
   sans600: 'ibm-plex-sans-latin-600-normal.woff2',
