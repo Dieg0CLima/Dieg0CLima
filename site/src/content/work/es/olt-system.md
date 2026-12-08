@@ -69,11 +69,11 @@ El backend sigue una disposición hexagonal impuesta por el umbrella: `core` con
 - `olt_web` (Vue 3, Pinia, Carbon, Leaflet) consume la API y los channels
 
 ## Decisiones clave
-**Strangler fig (reemplazar el sistema anterior poco a poco, flujo por flujo) en lugar de un corte con reescritura.** Cada flujo de negocio migra por separado: los flujos de lectura (telemetría, topología) antes que las escrituras en equipos, un período shadow ejecutándose junto a v1 y promoción solo por una decisión manual registrada en la configuración (ADR 0012).
+**Strangler fig en lugar de un corte con reescritura.** El sistema anterior se reemplaza poco a poco, y cada flujo de negocio migra por separado: los flujos de lectura (telemetría, topología) antes que las escrituras en equipos, un período shadow ejecutándose junto a v1 y promoción solo por una decisión manual registrada en la configuración (ADR 0012).
 
 **Umbrella hexagonal sobre Elixir/OTP.** Puertos en un núcleo puro y una app OTP por adaptador convierten la regla de dependencias en una frontera en tiempo de compilación, y la supervisión de OTP da timeouts por operación y aislamiento de fallas al comunicarse con las OLTs (ADRs 0001-0003, 0013).
 
-**Conjuntos de comandos como configuración, con dry-run (simulación antes de aplicar) obligatorio.** Los comandos de cada fabricante viven como YAML versionado en la base de datos, editable por instalación; un dry-run de tres niveles (estructura, sustitución de variables, OLT de laboratorio cuando la hay) debe pasar antes de que un cambio se aplique, y nunca se ejecuta contra OLTs de producción (ADRs 0014, 0016, 0017).
+**Conjuntos de comandos como configuración, con dry-run obligatorio.** Los comandos de cada fabricante viven como YAML versionado en la base de datos, editable por instalación; un dry-run (simulación) de tres niveles (estructura, sustitución de variables, OLT de laboratorio cuando la hay) debe pasar antes de que un cambio se aplique, y nunca se ejecuta contra OLTs de producción (ADRs 0014, 0016, 0017).
 
 **Fallas parciales clasificadas, no adivinadas.** Los drivers devuelven exactamente qué pasos se completaron; el núcleo compensa automáticamente solo cuando cada paso ejecutado tuvo una respuesta determinista; de lo contrario, marca la operación para que la revise una persona (ADRs 0013, 0018).
 

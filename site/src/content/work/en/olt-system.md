@@ -69,11 +69,11 @@ The backend follows a hexagonal layout enforced by the umbrella: `core` holds en
 - `olt_web` (Vue 3, Pinia, Carbon, Leaflet) consumes the API and channels
 
 ## Key decisions
-**Strangler fig (replacing the old system gradually, flow by flow) instead of a rewrite cutover.** Each business flow migrates on its own: read flows (telemetry, topology) before writes to equipment, a shadow period running alongside v1, and promotion only by a manual decision recorded in config (ADR 0012).
+**Strangler fig instead of a rewrite cutover.** The old system is replaced gradually, and each business flow migrates on its own: read flows (telemetry, topology) before writes to equipment, a shadow period running alongside v1, and promotion only by a manual decision recorded in config (ADR 0012).
 
 **Hexagonal umbrella on Elixir/OTP.** Ports in a pure core and one OTP app per adapter make the dependency rule a compile-time boundary, and OTP supervision gives per-operation timeouts and fault isolation when talking to OLTs (ADRs 0001-0003, 0013).
 
-**Command sets as configuration, with a mandatory dry-run (a simulation before applying).** Vendor commands live as versioned YAML in the database, editable per installation; a three-level dry-run (structure, variable substitution, lab OLT when available) must pass before a change applies, and never runs against production OLTs (ADRs 0014, 0016, 0017).
+**Command sets as configuration, with a mandatory dry-run.** Vendor commands live as versioned YAML in the database, editable per installation; a three-level dry-run, that is, a simulation (structure, variable substitution, lab OLT when available), must pass before a change applies, and never runs against production OLTs (ADRs 0014, 0016, 0017).
 
 **Partial failures classified, not guessed.** Drivers return exactly which steps completed; the core compensates automatically only when every executed step had a deterministic answer, otherwise it flags the operation for a human (ADRs 0013, 0018).
 

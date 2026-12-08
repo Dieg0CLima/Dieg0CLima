@@ -69,11 +69,11 @@ O backend segue um layout hexagonal imposto pelo umbrella: `core` contém entida
 - `olt_web` (Vue 3, Pinia, Carbon, Leaflet) consome a API e os channels
 
 ## Decisões-chave
-**Strangler fig (substituir o sistema antigo aos poucos, fluxo a fluxo) em vez de uma reescrita com virada única.** Cada fluxo de negócio migra por conta própria: fluxos de leitura (telemetria, topologia) antes de escritas no equipamento, um período shadow rodando ao lado da v1 e promoção apenas por uma decisão manual registrada em configuração (ADR 0012).
+**Strangler fig em vez de uma reescrita com virada única.** O sistema antigo é substituído aos poucos, e cada fluxo de negócio migra por conta própria: fluxos de leitura (telemetria, topologia) antes de escritas no equipamento, um período shadow rodando ao lado da v1 e promoção apenas por uma decisão manual registrada em configuração (ADR 0012).
 
 **Umbrella hexagonal em Elixir/OTP.** Portas em um núcleo puro e um app OTP por adaptador transformam a regra de dependência em uma fronteira de tempo de compilação, e a supervisão do OTP dá timeouts por operação e isolamento de falhas na comunicação com as OLTs (ADRs 0001-0003, 0013).
 
-**Conjuntos de comandos como configuração, com dry-run (simulação antes de aplicar) obrigatório.** Os comandos de cada fabricante ficam como YAML versionado no banco de dados, editáveis por instalação; um dry-run em três níveis (estrutura, substituição de variáveis, OLT de laboratório quando disponível) precisa passar antes de uma alteração ser aplicada, e nunca roda contra OLTs de produção (ADRs 0014, 0016, 0017).
+**Conjuntos de comandos como configuração, com dry-run obrigatório.** Os comandos de cada fabricante ficam como YAML versionado no banco de dados, editáveis por instalação; um dry-run (simulação) em três níveis (estrutura, substituição de variáveis, OLT de laboratório quando disponível) precisa passar antes de uma alteração ser aplicada, e nunca roda contra OLTs de produção (ADRs 0014, 0016, 0017).
 
 **Falhas parciais classificadas, não adivinhadas.** Os drivers retornam exatamente quais etapas foram concluídas; o núcleo só compensa automaticamente quando todas as etapas executadas tiveram uma resposta determinística; caso contrário, sinaliza a operação para um humano (ADRs 0013, 0018).
 
