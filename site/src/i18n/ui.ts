@@ -107,6 +107,11 @@ const en = {
     title: 'Contact',
     lead: 'GitHub is the one channel. Most of my work is in private repositories, described in the case studies.',
     publicRepo: 'PUBLIC REPOSITORY',
+    /** one line of context under each public repository card, keyed by repository name */
+    repoContext: {
+      olt_installer: 'OLT System installer',
+      'zabbix-map-api': 'NOC Network Map API',
+    } as Record<string, string>,
   },
   footer: {
     quote: 'If the ONT is online and the tests are green, the coffee is well deserved.',
@@ -245,6 +250,10 @@ const ptBr: Dict = {
     title: 'Contato',
     lead: 'O GitHub é o único canal. A maior parte do meu trabalho está em repositórios privados, descritos nos estudos de caso.',
     publicRepo: 'REPOSITÓRIO PÚBLICO',
+    repoContext: {
+      olt_installer: 'Instalador do OLT System',
+      'zabbix-map-api': 'API do Mapa de rede para NOC',
+    },
   },
   footer: {
     quote: 'Se a ONT está online e os testes estão verdes, o café está mais que merecido.',
@@ -381,6 +390,10 @@ const es: Dict = {
     title: 'Contacto',
     lead: 'GitHub es el único canal. La mayor parte de mi trabajo está en repositorios privados, descritos en los casos de estudio.',
     publicRepo: 'REPOSITORIO PÚBLICO',
+    repoContext: {
+      olt_installer: 'Instalador de OLT System',
+      'zabbix-map-api': 'API del Mapa de red para NOC',
+    },
   },
   footer: {
     quote: 'Si la ONT está en línea y las pruebas están en verde, el café está bien merecido.',
