@@ -60,8 +60,10 @@ const en = {
   about: {
     title: 'About',
     bullets: [
-      'I build software for ISPs: GPON provisioning, OLT/ONT telemetry, fiber topology maps, DNS and RADIUS, all integrated with Zabbix.',
+      'I build everything from APIs and internal dashboards to public websites: multi-tenant platforms, NFS-e invoice issuing, a B2G sales CRM and websites for local businesses.',
       'I work across the stack: Ruby on Rails APIs, Elixir/OTP services, Python microservices and Vue 3 / React frontends in TypeScript.',
+      'My specialty is software for ISPs: GPON provisioning and OLT/ONT telemetry, fiber plant topology, a NOC network map integrated with Zabbix, DNS and RADIUS.',
+      'I integrate with systems that are hard to talk to: network equipment over SNMP and SSH, Zabbix, the municipal and national NFS-e systems and public procurement APIs.',
       'I ship things people can install: Docker images on GHCR, one-command production installers and CI on GitHub Actions.',
       "I care about honest data: if a value doesn't exist, the screen says so instead of making up a number.",
       'In my spare time I build Questbound, an offline-first virtual tabletop for RPGs in Rust + Tauri + Vue.',
@@ -71,6 +73,7 @@ const en = {
       ['Network & Telecom', 'GPON/OLT provisioning over SNMP, Zabbix integration, DNS (Knot, BIND, RPZ) and FreeRADIUS'],
       ['Backend', 'Ruby on Rails APIs, Elixir/OTP services with Oban, FastAPI/Flask microservices, PostgreSQL'],
       ['Frontend', 'Vue 3 + TypeScript, Nuxt, React, Astro and design systems (IBM Carbon)'],
+      ['Websites & product', 'Nuxt and Astro sites with Tailwind, accessibility tests with axe and Playwright, and conversion through WhatsApp'],
       ['Delivery', 'Docker, one-command production installers, GHCR images and GitHub Actions'],
     ] as [string, string][],
   },
@@ -206,8 +209,10 @@ const ptBr: Dict = {
   about: {
     title: 'Sobre',
     bullets: [
-      'Construo software para provedores de internet: provisionamento GPON, telemetria de OLT/ONT, mapas de topologia de fibra, DNS e RADIUS, tudo integrado ao Zabbix.',
+      'Construo de APIs e painéis internos a sites públicos: plataformas multi-tenant, emissão de NFS-e, um CRM de vendas B2G e sites para negócios locais.',
       'Trabalho em toda a stack: APIs em Ruby on Rails, serviços em Elixir/OTP, microsserviços em Python e frontends em Vue 3 / React com TypeScript.',
+      'Minha especialidade é software para provedores de internet: provisionamento GPON e telemetria de OLT/ONT, topologia da rede de fibra, mapa de rede do NOC integrado ao Zabbix, DNS e RADIUS.',
+      'Integro com sistemas difíceis: equipamentos de rede via SNMP e SSH, o Zabbix, os sistemas de NFS-e municipais e nacional e APIs de compras públicas.',
       'Entrego coisas que dá para instalar: imagens Docker no GHCR, instaladores de produção com um só comando e CI no GitHub Actions.',
       'Me importo com dados honestos: se um valor não existe, a tela diz isso em vez de inventar um número.',
       'No tempo livre, construo o Questbound, uma mesa virtual offline-first para RPG em Rust + Tauri + Vue.',
@@ -217,6 +222,7 @@ const ptBr: Dict = {
       ['Redes e Telecom', 'Provisionamento GPON/OLT via SNMP, integração com Zabbix, DNS (Knot, BIND, RPZ) e FreeRADIUS'],
       ['Backend', 'APIs em Ruby on Rails, serviços Elixir/OTP com Oban, microsserviços FastAPI/Flask, PostgreSQL'],
       ['Frontend', 'Vue 3 + TypeScript, Nuxt, React, Astro e design systems (IBM Carbon)'],
+      ['Sites e produto', 'Sites em Nuxt e Astro com Tailwind, testes de acessibilidade com axe e Playwright, e conversão pelo WhatsApp'],
       ['Entrega', 'Docker, instaladores de produção com um só comando, imagens no GHCR e GitHub Actions'],
     ],
   },
@@ -348,8 +354,10 @@ const es: Dict = {
   about: {
     title: 'Sobre mí',
     bullets: [
-      'Construyo software para proveedores de internet: aprovisionamiento GPON, telemetría de OLT/ONT, mapas de topología de fibra, DNS y RADIUS, todo integrado con Zabbix.',
+      'Construyo desde APIs y paneles internos hasta sitios públicos: plataformas multi-tenant, emisión de NFS-e, un CRM de ventas B2G y sitios web para negocios locales.',
       'Trabajo en todo el stack: APIs en Ruby on Rails, servicios en Elixir/OTP, microservicios en Python y frontends en Vue 3 / React con TypeScript.',
+      'Mi especialidad es el software para proveedores de internet: aprovisionamiento GPON y telemetría de OLT/ONT, topología de la red de fibra, mapa de red del NOC integrado con Zabbix, DNS y RADIUS.',
+      'Integro con sistemas difíciles: equipos de red vía SNMP y SSH, Zabbix, los sistemas de NFS-e municipales y nacional y APIs de compras públicas.',
       'Entrego cosas que se pueden instalar: imágenes Docker en GHCR, instaladores de producción con un solo comando y CI en GitHub Actions.',
       'Me importan los datos honestos: si un valor no existe, la pantalla lo dice en lugar de inventar un número.',
       'En mi tiempo libre construyo Questbound, una mesa virtual offline-first para juegos de rol en Rust + Tauri + Vue.',
@@ -359,6 +367,7 @@ const es: Dict = {
       ['Redes y Telecom', 'Aprovisionamiento GPON/OLT vía SNMP, integración con Zabbix, DNS (Knot, BIND, RPZ) y FreeRADIUS'],
       ['Backend', 'APIs en Ruby on Rails, servicios Elixir/OTP con Oban, microservicios FastAPI/Flask, PostgreSQL'],
       ['Frontend', 'Vue 3 + TypeScript, Nuxt, React, Astro y design systems (IBM Carbon)'],
+      ['Sitios web y producto', 'Sitios en Nuxt y Astro con Tailwind, pruebas de accesibilidad con axe y Playwright, y conversión por WhatsApp'],
       ['Entrega', 'Docker, instaladores de producción con un solo comando, imágenes en GHCR y GitHub Actions'],
     ],
   },
