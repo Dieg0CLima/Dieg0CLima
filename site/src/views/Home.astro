@@ -137,7 +137,8 @@ const repos = ['olt_installer', 'zabbix-map-api'];
   .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
   /* :where keeps this at low specificity so the global .card hover/focus can change background and border */
   :where(.contact) a{display:flex;flex-direction:column;text-decoration:none;background:var(--layer);border:1px solid var(--border)}
-  .contact__main{gap:6px;border-left:4px solid var(--primary);padding:24px}
+  /* .contact prefix: must beat the base link rule above for the 4px left border (hover keeps it, its colour is primary too) */
+  .contact .contact__main{gap:6px;border-left:4px solid var(--primary);padding:24px}
   .contact__main span{font-family:var(--font-mono);font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
   .contact__main b{font-size:22px;color:var(--link);overflow-wrap:anywhere}
   .contact__repo{gap:4px;padding:16px 20px}
