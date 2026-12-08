@@ -106,7 +106,9 @@ const en = {
   },
   contact: {
     title: 'Contact',
-    lead: 'GitHub is the one channel. Most of my work is in private repositories, described in the case studies.',
+    lead: 'Email is the most direct way to reach me. Most of my work is in private repositories, described in the case studies; the public ones are on GitHub.',
+    /** name of the e-mail channel (the other channels are brand names, the same in every language) */
+    email: 'Email',
     publicRepo: 'PUBLIC REPOSITORY',
     /** one line of context under each public repository card, keyed by repository name */
     repoContext: {
@@ -255,7 +257,8 @@ const ptBr: Dict = {
   },
   contact: {
     title: 'Contato',
-    lead: 'O GitHub é o único canal. A maior parte do meu trabalho está em repositórios privados, descritos nos estudos de caso.',
+    lead: 'O e-mail é o caminho mais direto para falar comigo. A maior parte do meu trabalho está em repositórios privados, descritos nos estudos de caso; os públicos estão no GitHub.',
+    email: 'E-mail',
     publicRepo: 'REPOSITÓRIO PÚBLICO',
     repoContext: {
       olt_installer: 'Instalador do OLT System',
@@ -400,7 +403,8 @@ const es: Dict = {
   },
   contact: {
     title: 'Contacto',
-    lead: 'GitHub es el único canal. La mayor parte de mi trabajo está en repositorios privados, descritos en los casos de estudio.',
+    lead: 'El correo es la vía más directa para contactarme. La mayor parte de mi trabajo está en repositorios privados, descritos en los casos de estudio; los públicos están en GitHub.',
+    email: 'Correo',
     publicRepo: 'REPOSITORIO PÚBLICO',
     repoContext: {
       olt_installer: 'Instalador de OLT System',
