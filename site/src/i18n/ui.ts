@@ -4,7 +4,7 @@ import type { Locale } from './config';
 
 const en = {
   meta: {
-    homeTitle: 'Diego Costa Lima · Full Stack Developer, Specialist in Software for ISPs',
+    homeTitle: 'Diego Costa Lima · Full Stack Developer, software for ISPs',
     homeDescription:
       'Full stack developer: web platforms, business systems and websites in Ruby, Elixir, TypeScript and Vue, specializing in software for internet service providers.',
     workTitle: 'Work · Diego Costa Lima',
@@ -150,7 +150,7 @@ export type Dict = typeof en;
 
 const ptBr: Dict = {
   meta: {
-    homeTitle: 'Diego Costa Lima · Desenvolvedor Full Stack, especialista em software para provedores',
+    homeTitle: 'Diego Costa Lima · Dev Full Stack, software para provedores',
     homeDescription:
       'Desenvolvedor full stack: plataformas web, sistemas de negócio e sites em Ruby, Elixir, TypeScript e Vue, com especialidade em software para provedores de internet.',
     workTitle: 'Trabalhos · Diego Costa Lima',
@@ -292,7 +292,7 @@ const ptBr: Dict = {
 
 const es: Dict = {
   meta: {
-    homeTitle: 'Diego Costa Lima · Desarrollador Full Stack, especialista en software para proveedores',
+    homeTitle: 'Diego Costa Lima · Dev Full Stack, software para proveedores',
     homeDescription:
       'Desarrollador full stack: plataformas web, sistemas de negocio y sitios web en Ruby, Elixir, TypeScript y Vue, con especialidad en software para proveedores de internet.',
     workTitle: 'Trabajos · Diego Costa Lima',
