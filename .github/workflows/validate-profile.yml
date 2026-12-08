@@ -26,11 +26,4 @@ jobs:
       - name: Validate SVGs, README and local links
         run: python3 scripts/validate_profile.py
 
-      - name: Site type-checks and builds
-        working-directory: site
-        env:
-          ASTRO_TELEMETRY_DISABLED: "1"
-        run: |
-          npm ci
-          npm run check
-          npm run build
+      # the site is type-checked and built by check.yml

@@ -1,0 +1,44 @@
+name: Site check
+
+# Type-checks and builds site/ on every push and pull request that touches it.
+# Deploys happen on Vercel (vercel.json); this only guards the build.
+on:
+  push:
+    paths:
+      - "site/**"
+      - "vercel.json"
+      - ".github/workflows/check.yml"
+  pull_request:
+    paths:
+      - "site/**"
+      - "vercel.json"
+      - ".github/workflows/check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - run: npm ci
+      - run: npx astro check
+      - run: npm run build
