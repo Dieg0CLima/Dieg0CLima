@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" role="img" aria-labelledby="stats-title stats-desc">
   <title id="stats-title">GitHub activity of Dieg0CLima</title>
-  <desc id="stats-desc">Commits (last year): 282, Public pull requests: 92, Public issues: 1, Stars earned: 0. Rank B-.</desc>
+  <desc id="stats-desc">Commits (last year): 309, Public pull requests: 94, Public issues: 1, Stars earned: 0. Rank B-.</desc>
   <defs>
     <linearGradient id="stats-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#000000"/>
@@ -21,15 +21,15 @@
     <rect x="24" y="24" width="5" height="26" fill="#0f62fe"/>
     <text class="s" x="42" y="44" fill="#ffffff" font-size="22" font-weight="600">GitHub activity</text>
     <text class="s" x="42" y="88" fill="#c6c6c6" font-size="14">Commits (last year)</text>
-    <text class="m" x="300" y="88" fill="#ffffff" font-size="14" font-weight="600" text-anchor="end">282</text>
+    <text class="m" x="300" y="88" fill="#ffffff" font-size="14" font-weight="600" text-anchor="end">309</text>
     <text class="s" x="42" y="116" fill="#c6c6c6" font-size="14">Public pull requests</text>
-    <text class="m" x="300" y="116" fill="#ffffff" font-size="14" font-weight="600" text-anchor="end">92</text>
+    <text class="m" x="300" y="116" fill="#ffffff" font-size="14" font-weight="600" text-anchor="end">94</text>
     <text class="s" x="42" y="144" fill="#c6c6c6" font-size="14">Public issues</text>
     <text class="m" x="300" y="144" fill="#ffffff" font-size="14" font-weight="600" text-anchor="end">1</text>
     <text class="s" x="42" y="172" fill="#c6c6c6" font-size="14">Stars earned</text>
     <text class="m" x="300" y="172" fill="#ffffff" font-size="14" font-weight="600" text-anchor="end">0</text>
     <circle cx="392" cy="116" r="46" fill="none" stroke="#262626" stroke-width="8"/>
-    <circle cx="392" cy="116" r="46" fill="none" stroke="#0f62fe" stroke-width="8" stroke-linecap="round" stroke-dasharray="78.9 289.0" transform="rotate(-90 392 116)"/>
+    <circle cx="392" cy="116" r="46" fill="none" stroke="#0f62fe" stroke-width="8" stroke-linecap="round" stroke-dasharray="85.0 289.0" transform="rotate(-90 392 116)"/>
     <text class="s" x="392" y="126" fill="#ffffff" font-size="28" font-weight="700" text-anchor="middle">B-</text>
     <text class="s" x="392" y="188" fill="#8d8d8d" font-size="12" text-anchor="middle">rank</text>
   </g>

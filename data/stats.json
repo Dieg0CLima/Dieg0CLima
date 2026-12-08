@@ -1,16 +1,59 @@
 {
   "login": "Dieg0CLima",
-  "commits": 282,
-  "pullRequests": 92,
+  "commits": 309,
+  "pullRequests": 94,
   "issues": 1,
   "stars": 0,
-  "followers": 0,
+  "followers": 2,
   "reviews": 0,
   "languages": [
-    { "name": "Ruby", "size": 700 },
-    { "name": "C++", "size": 170 },
-    { "name": "Shell", "size": 120 },
-    { "name": "Python", "size": 11 },
-    { "name": "Vue", "size": 4 }
+    {
+      "name": "Ruby",
+      "size": 901248
+    },
+    {
+      "name": "C++",
+      "size": 214895
+    },
+    {
+      "name": "Shell",
+      "size": 150893
+    },
+    {
+      "name": "Astro",
+      "size": 58300
+    },
+    {
+      "name": "JavaScript",
+      "size": 44224
+    },
+    {
+      "name": "TypeScript",
+      "size": 27446
+    },
+    {
+      "name": "CSS",
+      "size": 7815
+    },
+    {
+      "name": "Vue",
+      "size": 5416
+    },
+    {
+      "name": "Dockerfile",
+      "size": 3552
+    },
+    {
+      "name": "Python",
+      "size": 3532
+    },
+    {
+      "name": "CMake",
+      "size": 2014
+    },
+    {
+      "name": "HTML",
+      "size": 1120
+    }
   ]
 }
