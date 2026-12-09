@@ -3,7 +3,7 @@ title: "CIOCIRCLE"
 slug: "ciocircle"
 locale: "en"
 category: "Websites"
-summary: "Public website, member area and admin back office for an association of IT leaders, with events, forms, galleries and a growing member hub."
+summary: "Website, members area and admin panel for an association of IT leaders, where the team builds its own forms and checks people into events with QR code tickets."
 role: "Sole developer"
 period: "2026-03 – 2026-12"
 client: "CIOCIRCLE"
@@ -13,11 +13,9 @@ featured: true
 order: 10
 cover: "../../../assets/work/ciocircle/01-home.webp"
 highlights:
-  - "Public site, member area and admin back office on one Nuxt app and one Rails API"
-  - "Template-driven forms for applications, event registration and surveys"
-  - "Passwordless login with one-time e-mail codes and atomic attempt limits"
-  - "Ed25519-signed QR tickets with key rotation, revocation and check-in"
-  - "Single-file static demo of the whole site with a simulated API in the browser"
+  - "The team creates new sign-up, application and survey forms without a developer"
+  - "Passwordless login with a code sent by email"
+  - "QR code tickets with a digital signature and no personal data inside"
 screens:
   - file: "../../../assets/work/ciocircle/01-home.webp"
     caption: "Public site home."
@@ -30,7 +28,7 @@ screens:
   - file: "../../../assets/work/ciocircle/05-journey.webp"
     caption: "Annual journey of events."
   - file: "../../../assets/work/ciocircle/09-join.webp"
-    caption: "Membership application with LGPD consent."
+    caption: "Membership application, with the consent Brazil's data protection law (LGPD) requires."
   - file: "../../../assets/work/ciocircle/11-admin.webp"
     caption: "Admin dashboard."
   - file: "../../../assets/work/ciocircle/12-admin-events.webp"
@@ -40,36 +38,35 @@ screens:
   - file: "../../../assets/work/ciocircle/14-admin-members.webp"
     caption: "Admin: membership requests."
   - file: "../../../assets/work/ciocircle/15-admin-messages.webp"
-    caption: "Admin: contact inbox."
+    caption: "Admin: messages from the contact form."
   - file: "../../../assets/work/ciocircle/10-login.webp"
     caption: "Members area login."
 ---
 ## Context
-An association of IT leaders in Brazil needed a public presence and a place to run its activities. These include events and annual journeys, membership applications, photo galleries, surveys and media-kit requests. The product has three faces: a public institutional website, a member area, and an admin back office where staff publish content and handle incoming requests. A newer "Hub" area is being built on top of it for initiatives, organizations, guests and tickets.
+CIOCIRCLE is an association of IT leaders in Brazil. It needed a website and a place to run its day-to-day work: events and yearly journeys, membership applications, photo galleries, surveys and media kit requests. The project has a public site, an area for members and a panel where the team publishes content and handles what comes in. On top of that, a new area called the Hub is being built for initiatives, organizations, guests and tickets.
 
-## The problem
-The association's activity depends on forms that change often: membership applications, event registration and evaluation, and surveys. Hard-coding each one would not keep up, so forms had to be defined as data. The Hub then raised the bar on security and personal data. It needed login without passwords, role-based access for several member profiles, signed tickets for check-in, and retention and anonymization rules for guests under Brazil's data protection law (LGPD). All of this had to be added without breaking the public site, which the plan treats as frozen.
+Almost everything at the association runs through forms, and the forms change all the time: applications, event sign-ups, evaluations, surveys. Coding each one by hand would never keep up. The Hub raised the bar on security and personal data: login without passwords, several member profiles with different access, tickets that could not be forged, and rules for keeping, anonymizing and deleting guests' data, as required by LGPD, Brazil's data protection law. None of it could touch the public site, which was closed to changes while the Hub was being built.
 
-## What I built
-- The public site in Nuxt 4: about pages, services, agreements, events with a calendar, journeys, galleries, surveys, contact, media kit and membership application.
-- An admin back office for events (with registrations), galleries and photo uploads, journeys, form templates, surveys and responses, users, messages and media-kit requests.
-- A dynamic forms layer (`useDynamicForm` and `FieldRenderer`) driven by templates served by the API, with multi-step progress.
-- A Rails 8.1 API with `public`, `auth` and `admin` namespaces, thin controllers, one service per flow, and a uniform `{success, data, meta, errors}` envelope.
-- Passwordless login by e-mail code. The code is generated inside the background job and never passes through the queue or logs, with an atomic attempt counter per e-mail and rate limiting via rack-attack.
-- Hub features: membership and profile registration ("Participe"), organizations, initiatives, guests and invitations, tickets with QR codes, and check-in.
-- An audit log, a transactional domain-events outbox, and retention and purge jobs for guest data.
+## What I did
+I work on the project alone, from the server to the screens.
 
-## Architecture
-The Nuxt app talks to the Rails API only through `useApi`. It sends a Devise JWT in the `Authorization` header (allowlisted, so logout revokes it), and route middleware (`guest`, `auth`, `member`, `admin`) guards pages. On the Hub routes, composables and pages never call `$fetch` directly. They go through injected service factories, so tests can swap in a fake API.
-- **Web:** Nuxt UI and Tailwind v4 for the site and admin. IBM Carbon web components, wrapped in Vue `Hub*` components, are used only under `/hub/*` and for check-in.
-- **API:** PostgreSQL, Solid Queue/Cache/Cable (no Redis), Pundit for authorization, Active Storage on S3 in production and local disk in development.
-- **Deploy:** the API ships as a Docker image with Kamal and Thruster, with a separate staging configuration. The repo also has an AWS Amplify build file for the web.
+- The public site in Nuxt 4: about, services, partner benefits, events with a calendar, journeys, galleries, surveys, contact, media kit and membership application.
+- The admin panel for events and sign-ups, galleries and photos, journeys, form templates, surveys and answers, users and messages.
+- Forms built from templates stored on the server, with several steps and a progress bar.
+- The Ruby on Rails server, with separate areas for the public, for login and for administration.
+- Login with a code sent by email. The code is never written to a queue or a log, and attempts are limited.
+- The Hub features: member sign-up and profiles, organizations, initiatives, invitations, QR code tickets and check-in at the door.
+- A record of who did what, and automatic tasks that delete guests' data when the retention period ends.
+- A demo of the whole site that opens without a server, with made-up data.
 
-## Key decisions
-**Forms as data, not pages.** Registration, evaluation, application and survey forms are templates with sections and fields stored in the API. Admins create new forms without a deploy, and the front end renders them generically.
+## Decisions
+**A form is data, not a page.** Sign-ups, evaluations, applications and surveys are templates with sections and fields stored on the server. The team creates a new form in the admin panel and the site renders any of them the same way. No new release is needed.
 
-**Login only by code.** The ADR removes passwords in favour of six-digit e-mail codes. It uses a single attempt counter per normalized e-mail, reserved before comparing to avoid race conditions, so the endpoint cannot be used to check whether an e-mail exists.
+**Drop passwords.** I chose login with a six-digit code sent by email only. There is a single attempt counter per email, reserved before the code is checked, so two simultaneous tries cannot get around the limit. Nobody can use the login to find out whether an email is registered.
 
-**Carbon only where it pays off.** The Hub adopts IBM Carbon through its web components, but the public site and the admin stay on Nuxt UI. This limits the change to new routes and leaves the existing site untouched.
+**New design only in the new area.** The Hub uses IBM Carbon, IBM's set of interface components. The public site and the admin panel keep what they already had. That keeps the change to the new screens and leaves the existing site untouched.
 
-**Signed, minimal ticket payloads.** QR tickets use a versioned format with canonical JSON and an Ed25519 signature, with no personal data inside. Every validation failure returns the same generic error, and the API supports key rotation and bulk re-issue.
+**Signed tickets with no personal data.** A ticket's QR code carries a digital signature, so a fake ticket cannot be made, and it holds no name, email or ID number. Every invalid ticket gets the same generic message, and the signing keys can be replaced with every ticket reissued at once.
+
+## Where it stands
+In development. The public site, the members area and the admin panel are built, and the Hub is being built on top of them.

@@ -3,7 +3,7 @@ title: "CIOCIRCLE"
 slug: "ciocircle"
 locale: "es"
 category: "Websites"
-summary: "Sitio público, área de miembros y back office de administración para una asociación de líderes de TI, con eventos, formularios, galerías y un hub de miembros en crecimiento."
+summary: "Sitio web, área de miembros y panel de administración de una asociación de líderes de TI, donde el equipo crea sus propios formularios y controla el ingreso a los eventos con entradas en código QR."
 role: "Desarrollador único"
 period: "2026-03 – 2026-12"
 client: "CIOCIRCLE"
@@ -13,11 +13,9 @@ featured: true
 order: 10
 cover: "../../../assets/work/ciocircle/01-home.webp"
 highlights:
-  - "Sitio público, área de miembros y back office de administración en una app Nuxt y una API Rails"
-  - "Formularios basados en plantillas para solicitudes, inscripción a eventos y encuestas"
-  - "Login sin contraseña con códigos de un solo uso por e-mail y límites de intentos atómicos"
-  - "Entradas QR firmadas con Ed25519, con rotación de claves, revocación y check-in"
-  - "Demo estática de todo el sitio en un solo archivo, con una API simulada en el navegador"
+  - "El equipo crea formularios nuevos de inscripción, postulación y encuesta sin necesitar a un programador"
+  - "Inicio de sesión sin contraseña, con un código enviado por correo"
+  - "Entradas en código QR con firma digital y sin ningún dato personal adentro"
 screens:
   - file: "../../../assets/work/ciocircle/01-home.webp"
     caption: "Inicio del sitio público."
@@ -30,9 +28,9 @@ screens:
   - file: "../../../assets/work/ciocircle/05-journey.webp"
     caption: "Jornada anual de eventos."
   - file: "../../../assets/work/ciocircle/09-join.webp"
-    caption: "Solicitud de membresía con consentimiento LGPD."
+    caption: "Solicitud de membresía, con el consentimiento que exige la ley brasileña de protección de datos (LGPD)."
   - file: "../../../assets/work/ciocircle/11-admin.webp"
-    caption: "Dashboard de administración."
+    caption: "Panel de administración."
   - file: "../../../assets/work/ciocircle/12-admin-events.webp"
     caption: "Administración: eventos."
   - file: "../../../assets/work/ciocircle/13-admin-surveys.webp"
@@ -40,36 +38,35 @@ screens:
   - file: "../../../assets/work/ciocircle/14-admin-members.webp"
     caption: "Administración: solicitudes de membresía."
   - file: "../../../assets/work/ciocircle/15-admin-messages.webp"
-    caption: "Administración: bandeja de contacto."
+    caption: "Administración: mensajes del formulario de contacto."
   - file: "../../../assets/work/ciocircle/10-login.webp"
-    caption: "Login del área de miembros."
+    caption: "Inicio de sesión del área de miembros."
 ---
 ## Contexto
-Una asociación de líderes de TI en Brasil necesitaba una presencia pública y un lugar para gestionar sus actividades. Estas incluyen eventos y jornadas anuales, solicitudes de membresía, galerías de fotos, encuestas y pedidos del media kit. El producto tiene tres caras: un sitio web institucional público, un área de miembros y un back office de administración donde el personal publica contenido y atiende las solicitudes que llegan. Sobre esa base se está construyendo una nueva área "Hub" para iniciativas, organizaciones, invitados y entradas.
+CIOCIRCLE es una asociación de líderes de TI en Brasil. Necesitaba un sitio web y un lugar para llevar su día a día: eventos y jornadas anuales, solicitudes de membresía, galerías de fotos, encuestas y pedidos de kit de prensa. El proyecto tiene un sitio público, un área para los miembros y un panel donde el equipo publica contenido y atiende lo que llega. Encima de eso se está construyendo el Hub, un área nueva para iniciativas, organizaciones, invitados y entradas.
 
-## El problema
-La actividad de la asociación depende de formularios que cambian seguido: solicitudes de membresía, inscripción y evaluación de eventos, y encuestas. Programar cada uno a mano no daría abasto, así que los formularios tenían que definirse como datos. Luego el Hub elevó la exigencia en seguridad y datos personales. Necesitaba login sin contraseñas, acceso basado en roles para varios perfiles de miembros, entradas firmadas para el check-in y reglas de retención y anonimización para los invitados según la ley de protección de datos de Brasil (LGPD). Todo esto tenía que agregarse sin romper el sitio público, que el plan trata como congelado.
+Casi todo en la asociación pasa por formularios, y los formularios cambian todo el tiempo: postulaciones, inscripciones a eventos, evaluaciones, encuestas. Programar cada uno a mano no iba a seguir ese ritmo. El Hub subió la exigencia en seguridad y datos personales: inicio de sesión sin contraseña, varios perfiles de miembro con accesos distintos, entradas imposibles de falsificar y reglas para guardar, anonimizar y borrar los datos de los invitados, como pide la LGPD, la ley brasileña de protección de datos. Y nada de eso podía tocar el sitio público, que estaba cerrado a cambios mientras se construía el Hub.
 
-## Qué construí
-- El sitio público en Nuxt 4: páginas institucionales, servicios, convenios, eventos con calendario, jornadas, galerías, encuestas, contacto, media kit y solicitud de membresía.
-- Un back office de administración para eventos (con inscripciones), galerías y carga de fotos, jornadas, plantillas de formularios, encuestas y respuestas, usuarios, mensajes y pedidos del media kit.
-- Una capa de formularios dinámicos (`useDynamicForm` y `FieldRenderer`) guiada por plantillas servidas por la API, con progreso en varios pasos.
-- Una API en Rails 8.1 con los namespaces `public`, `auth` y `admin`, controllers delgados, un service por flujo y un envoltorio uniforme `{success, data, meta, errors}`.
-- Login sin contraseña con código por e-mail. El código se genera dentro del job en segundo plano y nunca pasa por la cola ni por los logs, con un contador de intentos atómico por e-mail y rate limiting vía rack-attack.
-- Funcionalidades del Hub: registro de membresía y de perfil ("Participe"), organizaciones, iniciativas, invitados e invitaciones, entradas con códigos QR y check-in.
-- Un registro de auditoría, un outbox transaccional de eventos de dominio y jobs de retención y purga para los datos de invitados.
+## Lo que hice
+Hago el proyecto solo, del servidor a las pantallas.
 
-## Arquitectura
-La app Nuxt se comunica con la API Rails solo a través de `useApi`. Envía un JWT de Devise en el header `Authorization` (en allowlist, así que el logout lo revoca), y un middleware de rutas (`guest`, `auth`, `member`, `admin`) protege las páginas. En las rutas del Hub, los composables y las páginas nunca llaman a `$fetch` directamente. Pasan por factories de servicios inyectadas, así que las pruebas pueden sustituirlas por una API falsa.
-- **Web:** Nuxt UI y Tailwind v4 para el sitio y la administración. Los web components de IBM Carbon, envueltos en componentes Vue `Hub*`, se usan solo bajo `/hub/*` y para el check-in.
-- **API:** PostgreSQL, Solid Queue/Cache/Cable (sin Redis), Pundit para autorización, Active Storage en S3 en producción y disco local en desarrollo.
-- **Deploy:** la API se publica como imagen Docker con Kamal y Thruster, con una configuración de staging separada. El repo también tiene un archivo de build de AWS Amplify para la web.
+- El sitio público en Nuxt 4: quiénes somos, servicios, convenios, eventos con calendario, jornadas, galerías, encuestas, contacto, kit de prensa y solicitud de membresía.
+- El panel de administración para eventos e inscripciones, galerías y fotos, jornadas, plantillas de formularios, encuestas y respuestas, usuarios y mensajes.
+- Los formularios armados a partir de plantillas guardadas en el servidor, con varios pasos y barra de progreso.
+- El servidor en Ruby on Rails, con áreas separadas para el público, el inicio de sesión y la administración.
+- El inicio de sesión con un código enviado por correo. El código nunca queda escrito en una cola ni en un log, y los intentos están limitados.
+- Las funciones del Hub: registro de miembros y perfiles, organizaciones, iniciativas, invitaciones, entradas en código QR y registro de ingreso en la puerta.
+- Un registro de quién hizo qué, y tareas automáticas que borran los datos de los invitados cuando vence el plazo de conservación.
+- Una demo del sitio completo que abre sin servidor, con datos de mentira.
 
-## Decisiones clave
-**Formularios como datos, no como páginas.** Los formularios de inscripción, evaluación, solicitud y encuesta son plantillas con secciones y campos almacenadas en la API. Los administradores crean formularios nuevos sin un deploy, y el frontend los renderiza de forma genérica.
+## Decisiones
+**Un formulario es un dato, no una página.** Inscripción, evaluación, postulación y encuesta son plantillas con secciones y campos guardadas en el servidor. El equipo crea un formulario nuevo desde el panel y el sitio muestra cualquiera de ellos de la misma manera. No hace falta publicar una versión nueva.
 
-**Login solo por código.** El ADR elimina las contraseñas en favor de códigos de seis dígitos por e-mail. Usa un único contador de intentos por e-mail normalizado, reservado antes de comparar para evitar condiciones de carrera, de modo que el endpoint no puede usarse para verificar si un e-mail existe.
+**Sacar las contraseñas.** Elegí que se entre solo con un código de seis dígitos enviado por correo. Hay un único contador de intentos por correo, reservado antes de comparar el código, así que dos intentos simultáneos no pueden saltarse el límite. Así, nadie puede usar el inicio de sesión para averiguar si un correo está registrado.
 
-**Carbon solo donde vale la pena.** El Hub adopta IBM Carbon a través de sus web components, pero el sitio público y la administración se quedan en Nuxt UI. Esto limita el cambio a las rutas nuevas y deja intacto el sitio existente.
+**El diseño nuevo solo en el área nueva.** El Hub usa IBM Carbon, el conjunto de componentes de interfaz de IBM. El sitio público y el panel siguen con lo que ya tenían. Así el cambio queda en las pantallas nuevas y el sitio existente no se toca.
 
-**Payloads de entradas firmados y mínimos.** Las entradas QR usan un formato versionado con JSON canónico y una firma Ed25519, sin datos personales adentro. Toda falla de validación devuelve el mismo error genérico, y la API admite rotación de claves y reemisión masiva.
+**Entradas firmadas y sin datos personales.** El código QR de la entrada lleva una firma digital, así que no se puede fabricar una entrada falsa, y no incluye nombre, correo ni documento. Toda entrada inválida recibe el mismo mensaje genérico, y las claves de firma se pueden cambiar reemitiendo todas las entradas de una vez.
+
+## Dónde está hoy
+En desarrollo. El sitio público, el área de miembros y el panel están construidos, y el Hub se está construyendo sobre ellos.

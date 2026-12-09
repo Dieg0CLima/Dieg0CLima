@@ -56,7 +56,7 @@ I wrote the whole new version, from the server to the screens. The server is in 
 - A single-file installer that also checks the installation, upgrades, rolls back, and takes and restores backups.
 
 ## Decisions
-**Replace the old system gradually.** I chose to migrate one function at a time instead of switching everything over in a day. Each function goes through three stages: the old version answers; both run together so the results can be compared; the new one takes over. Reads such as readings and maps move before actions that change the equipment, and every switch is a manual decision recorded in the configuration.
+**Replace the old system gradually.** I chose to migrate one function at a time instead of switching everything over in a day. Each function goes through three stages: the old version answers; both run together so the results can be compared; the new one takes over. Functions that only read, such as signal readings and the map, move before the ones that change the equipment, and every switch is a manual decision recorded in the configuration.
 
 **Simulate before touching the equipment.** The commands for each OLT brand and model are stored in the system, and the provider can adjust them. That is why every change to those commands first goes through a three-level simulation: the structure of the command, the filled-in values and, when one exists, a lab OLT. The simulation never runs against a production OLT.
 
