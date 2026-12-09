@@ -24,4 +24,4 @@ Design aprovado do site, pronto para o Claude Code implementar (Astro 7 estátic
 ## No repositório
 - Movido de `portfolio-design-handoff/` para `docs/design/` depois da implementação (branch `site-v1`).
 - `reference/screens/*.png` (27 MB) não é versionado (`.gitignore`); o resto é. As screenshots em `assets/` são os mesmos arquivos de `site/src/assets/work/`.
-- O conteúdo dos casos agora vive em `site/content-src/`: `case-studies.en.json` (cópia deste handoff, mais a tela de detalhe da ONT no OLT System e sem o escape `\"` em MyCollection) e as traduções `case-studies.pt-br.json` / `case-studies.es.json`. Para regerar: `cd site && npm run import-content`.
+- O conteúdo dos casos é editado direto em `site/src/content/work/<locale>/<slug>.md` (pt-br, en, es). Os JSON de `content/` deste handoff só serviram para gerar a primeira versão desses arquivos; o importador (`site/content-src/` e `npm run import-content`) foi removido porque regeraria o conteúdo antigo por cima do atual. Não use `content/case-studies.json` como fonte.

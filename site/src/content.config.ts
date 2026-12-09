@@ -16,7 +16,8 @@ const work = defineCollection({
       category: z.enum(CATEGORIES),
       summary: z.string(),
       role: z.string(),
-      period: z.string(),
+      /** "YYYY-MM – YYYY-MM", or "YYYY-MM – present" while the project is ongoing (see Facts.astro) */
+      period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2]) – (\d{4}-(0[1-9]|1[0-2])|present)$/, 'period: "YYYY-MM – YYYY-MM" or "YYYY-MM – present"'),
       client: z.string().optional(),
       status: z.string().optional(),
       live: z.url().optional(),

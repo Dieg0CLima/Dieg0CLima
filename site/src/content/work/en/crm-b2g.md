@@ -3,47 +3,45 @@ title: "B2G Sales CRM"
 slug: "crm-b2g"
 locale: "en"
 category: "Business platforms"
-summary: "A sales CRM for a company that sells software to public-sector bodies, covering the deal from lead and pricing to tender, contract and after-sale."
-role: "Back-end developer and planning lead"
-period: "2026-08 – 2026-11"
+summary: "Sales system for a company that sells software to the Brazilian government, tracking every deal from first contact through the tender, the contract and after-sales, and replacing the pricing spreadsheets."
+role: "Sole developer"
+period: "2026-08 – present"
 status: "In development"
 stack: ["Ruby on Rails 8 (API-only)", "PostgreSQL", "Devise + JWT", "Pundit", "AASM", "GoodJob", "rswag / OpenAPI", "Active Storage (S3)", "Kamal"]
 featured: false
 order: 7
 highlights:
-  - "Sales funnel as a state machine, with a business-rule guard on every stage transition"
-  - "Approval levels stored as data: one polymorphic approval flow for four kinds of record"
-  - "Pricing engine: markup, reverse calculation, price floor, readjustment projection"
-  - "In-house e-signature with SHA-256 document hashes and a public verification page"
-  - "Clients for Brazilian public procurement APIs, with retries, logs and feature flags"
+  - "A deal only moves forward when it meets that stage's rule, such as an approved price before the proposal"
+  - "Each person's approval limits are editable data, not code"
+  - "The system works with hand-entered data before it relies on any government portal"
 screens: []
 ---
 ## Context
-This is a B2G sales CRM for a company that sells software to public-sector bodies in Brazil. Its users are the company's own teams (sales, pre-sales, legal, finance, technical and admin). They track public bodies and their contacts, qualify tenders, price bids, take part in procurement sessions and manage the contracts that come out of them.
+This company sells software to public bodies in Brazil, and the people who use the system are its own teams: sales, pre-sales, legal, finance, technical and admin. They follow government agencies and their contacts, choose which public tenders to enter, price the proposals, take part in the bidding sessions and manage the contracts that come out of them.
 
-## The problem
-Selling to government follows procurement law, not a generic sales pipeline. A deal has to move through qualification, bid/no-bid, pricing, proposal, dispute session, ranking, award follow-up and contract. Each step has its own documents, deadlines and approvals, and the pricing work had been done in spreadsheets. I broke the original requirements matrix into about 160 atomic, testable requirements before choosing a stack.
+Selling to the government follows Brazil's public procurement law, not an ordinary sales funnel. A deal goes through qualification, the decision to bid or not, pricing, proposal, bidding session, ranking, award (when the agency officially names the winner and assigns it the object of the tender) and contract. Each stage has its own documents, deadlines and approvals, and pricing was done in spreadsheets.
 
-## What I built
-- The planning repository: requirements breakdown, data model, roles and approval matrix, phased roadmap, acceptance criteria and launch/rollback runbooks.
-- A Rails 8 API covering public bodies and contacts, leads, qualification scoring, opportunities, pricing scenarios, proposals and dispute sessions with bids.
-- The later stages in the same API: ranking, award follow-up (price registration records, purchase orders), contracts and amendments, and dashboards with CSV/XLSX/PDF export.
-- A pricing engine with cost composition, taxes, markup, reverse calculation, price floor, below-cost detection and contract readjustment projection.
-- Authentication hardening: JWT only in the `Authorization` header, account lockout, login rate limiting, and TOTP MFA for users who can approve.
-- Background jobs with GoodJob for deadline alerts and for syncing with PNCP, Compras.gov.br, Portal da Transparência and TCU. All syncs are off by default behind environment flags.
+## What I did
+I worked on the project alone, from the planning to the server. Before choosing any technology, I broke the original requirements list into about 160 small, testable requirements.
 
-## Architecture
-The system has a planning repo that is the source of truth for decisions and a Rails API-only backend. A separate single-page app consumes the API through an OpenAPI contract generated from RSpec request specs (rswag).
-- **API:** PostgreSQL, Devise + devise-jwt, Pundit policies per resource, AASM on `Oportunidade`, Alba serializers, Active Storage on S3, and GoodJob for jobs and cron on Postgres, so there is no Redis.
-- **Deploy:** a Kamal config with separate web and job roles behind a TLS proxy.
+- The planning: detailed requirements, data model, who can do what and approve up to how much, a phased roadmap, acceptance criteria, and step-by-step guides for putting the system live and for going back to the previous version if something goes wrong.
+- The Ruby on Rails server, covering agencies and contacts, potential deals with a score showing which are worth pursuing, opportunities, pricing scenarios, proposals and bidding sessions with bids.
+- The stages after bidding: ranking, award follow-up (price registration records, the documents in which the agency records the winning prices for future purchases, and purchase orders), contracts and amendments, and dashboards that export to spreadsheet and PDF.
+- Pricing: cost breakdown, taxes, markup (the amount added on top of cost), working back from a target price, minimum price, a warning for prices below cost and a projection of contract price adjustments.
+- Login security: lockout after repeated errors, attempt limits and an authenticator app code for anyone who approves amounts.
+- Automatic deadline alerts and data lookups in PNCP, Compras.gov.br, the Transparency Portal and TCU, the public sources for tenders and contracts. Each lookup stays off until someone turns it on.
+- API documentation generated by the tests themselves, so it never goes stale.
 
-## Key decisions
-**Two kinds of access, kept separate.** Each user has a job role (which modules they work in) and an approval level (which value and margin bands they can approve). Hard-coded rules like "only directors approve X" are avoided. Approval bands live in a `regras_alcada` table, so changing a band needs no deploy.
+## Decisions
+**Keep what a person does apart from how much they can approve.** Every user has a role (which parts of the system they work in) and an approval limit (up to what amount and margin). I avoided rules fixed in code, such as "only directors approve". The limits are data, and changing one needs no new release.
 
-**Permissions computed on the backend, two layers deep.** Coarse permissions come once with `/me`. Per-record permissions come in each record's JSON as `permitted_actions`, computed by Pundit. Clients only read them to decide what to show; Pundit enforces them on every request.
+**The server decides permissions.** Screens get from the server what the user may do with each record and only use it to show or hide buttons. The real check happens on the server, on every action. And anyone outside a deal does not even learn that it exists.
 
-**Guards on funnel transitions.** Each stage change in the AASM funnel checks a business condition first. For example, a proposal needs an approved pricing scenario, and a dispute needs an approved proposal. Users outside a deal's portfolio get a 404 rather than a 403.
+**Each stage has its own rule to pass.** Before a deal changes stage, the system checks a business condition. A proposal needs an approved price, and a bidding session needs an approved proposal.
 
-**External risk isolated in the last phase.** The roadmap makes the system fully usable with manual data entry before any government API is switched on, because those sources were checked by hand and found to be unstable or incomplete.
+**The government portals come last.** The roadmap makes the whole system usable with hand-entered data before any government portal is switched on. Those sources were checked by hand and turned out to be unstable or incomplete.
 
-**Build a simple e-signature in-house.** A polymorphic `Signature` stores a server-side SHA-256 hash, the signer, the server time and the version of the consent text, with a public verification page. Its legal limit (simple, not qualified, signature) is shown in the UI.
+**A built-in e-signature, with the legal limit in plain view.** Each signature stores a code computed from the document's content, which changes if the document is altered, who signed, the server time and the version of the consent text, and anyone can check it on a public page. The screen states the legal limit: it is a simple signature, not the qualified kind backed by a digital certificate.
+
+## Where it stands
+In development.

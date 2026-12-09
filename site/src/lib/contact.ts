@@ -9,7 +9,7 @@ export const CONTACT = {
   email: 'diegocliimaa4@gmail.com',
   github: 'https://github.com/Dieg0CLima',
   /** full profile URL, e.g. https://www.linkedin.com/in/<handle>/ */
-  linkedin: null as string | null,
+  linkedin: 'https://www.linkedin.com/in/dieg0clima/' as string | null,
   /** international number, digits only (country code first), e.g. 55 + area code + number */
   whatsapp: null as string | null,
 } as const;
@@ -23,14 +23,19 @@ export interface Channel {
   href: string;
   /** what the visitor reads: the address, profile path or number */
   text: string;
-  /** monochrome logo (Simple Icons) or the site's neutral mail glyph; LinkedIn has none
-      (Simple Icons dropped it at the brand's request, and no other logo stands in for it) */
+  /** monochrome logo (Simple Icons) or one of the site's neutral glyphs: LinkedIn's logo is not in
+      Simple Icons (dropped at the brand's request), so it gets a generic profile card, not a look-alike mark */
   icon?: Pick<SimpleIcon, 'path'>;
 }
 
 /** neutral envelope outline on Simple Icons' 24×24 grid, filled like the brand logos */
 const MAIL: Pick<SimpleIcon, 'path'> = {
   path: 'M2 4h20v16H2zM3.5 5.5v13h17v-13zM3.5 5.5 12 12.5l8.5-7h-2.36L12 10.56 5.86 5.5z',
+};
+
+/** neutral profile card (portrait and text lines) in the same frame as MAIL; not the LinkedIn mark */
+const PROFILE: Pick<SimpleIcon, 'path'> = {
+  path: 'M2 4h20v16H2zM3.5 5.5v13h17v-13zM10.5 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM5 16.5c0-2 1.6-3.2 3.5-3.2s3.5 1.2 3.5 3.2zM14 9h5v1.5h-5zM14 12h5v1.5h-5zM14 15h3.5v1.5H14z',
 };
 
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -46,7 +51,7 @@ export const channels = (): Channel[] => {
   const list: (Channel | null)[] = [
     { kind: 'email', href: `mailto:${CONTACT.email}`, text: CONTACT.email, icon: MAIL },
     { kind: 'github', brand: 'GitHub', href: CONTACT.github, text: bare(CONTACT.github), icon: siGithub },
-    CONTACT.linkedin ? { kind: 'linkedin', brand: 'LinkedIn', href: CONTACT.linkedin, text: bare(CONTACT.linkedin) } : null,
+    CONTACT.linkedin ? { kind: 'linkedin', brand: 'LinkedIn', href: CONTACT.linkedin, text: bare(CONTACT.linkedin), icon: PROFILE } : null,
     CONTACT.whatsapp ? { kind: 'whatsapp', brand: 'WhatsApp', href: `https://wa.me/${CONTACT.whatsapp}`, text: phone(CONTACT.whatsapp), icon: siWhatsapp } : null,
   ];
   return list.filter((c): c is Channel => c !== null);

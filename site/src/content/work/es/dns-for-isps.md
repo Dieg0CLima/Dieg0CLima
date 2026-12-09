@@ -1,33 +1,39 @@
 ---
-title: "FB DNS: Knot DNS gestionado para proveedores de internet"
+title: "DNS gestionado para proveedores"
 slug: "dns-for-isps"
 locale: "es"
 category: "Network & Telecom"
-summary: "Un appliance DNS licenciado y gestionado centralmente para proveedores de internet: nodos Knot Resolver o Knot DNS, una UI de administración local y una central multi-tenant."
-role: "Desarrollador full stack (capa de gestión central y local)"
+summary: "DNS vendido a proveedores de internet como un producto listo: cada proveedor corre su propio servidor, y una central se encarga de las licencias y las listas de bloqueo de todos."
+role: "Desarrollador único"
 period: "2025-11 – 2026-10"
-client: "FB Consultoria"
+client: "Una consultora de redes"
 stack: ["Ruby on Rails", "FastAPI", "Vue 3", "PrimeVue", "Go", "Knot Resolver", "Knot DNS", "PostgreSQL", "Sidekiq", "Docker"]
 featured: false
 order: 3
 highlights:
-  - "Central multi-tenant que licencia instalaciones mediante un handshake firmado"
-  - "API de appliance por nodo que ejecuta Knot Resolver o Knot DNS (autoritativo)"
-  - "Zonas autoritativas con AXFR/IXFR, NOTIFY, TSIG, ACLs y rotación de claves DNSSEC"
-  - "Frontend que habilita pantallas según capacidades en tiempo de ejecución, no según versiones de la API"
-  - "Instalador de un solo archivo con dry-run, doctor, upgrade, backup, restore y rollback"
+  - "Cada instalación le demuestra a la central que tiene una licencia válida, y cada decisión sobre la licencia queda registrada"
+  - "El panel de cada servidor muestra solo lo que ese servidor sabe hacer"
+  - "Solo un pequeño agente, con una lista cerrada de comandos, puede tocar el servidor de DNS"
 screens: []
 ---
-## Qué es
-Una consultora de redes vende DNS a proveedores de internet regionales como un producto empaquetado. Cada proveedor ejecuta uno o más nodos DNS en su propia red, ya sea como resolvedor recursivo para sus suscriptores o como servidor autoritativo para sus zonas. La consultora gestiona las licencias, la política de los resolvedores y las listas de bloqueo RPZ de todos esos proveedores desde un único sistema central.
+## Contexto
+El DNS es el directorio de internet: traduce un nombre, como la dirección de un sitio, al número del servidor que responde por él. Todo proveedor de internet necesita servidores de DNS. Algunos responden las consultas de sus propios abonados; otros guardan los nombres del propio proveedor.
 
-## Cómo se construyó
-Dos capas. La capa central es una API en Rails con PostgreSQL y Sidekiq (sincronización programada de RPZ y jobs de cumplimiento), con su propia UI de administración en Vue. Cada nodo de proveedor ejecuta un stack Docker en modo de red host: el motor Knot, el agente local en Go, la API local en FastAPI y el frontend local en Vue. La API local se comunica con la central por HTTPS con un token de instalación. Solo llega al motor Knot a través del agente.
+Una consultora de redes vende este DNS a proveedores regionales como un producto listo. Cada proveedor corre uno o más servidores en su propia red, y la consultora administra desde un solo lugar las licencias, las reglas de los servidores y las listas de bloqueo de dominios de todos sus clientes. Esas listas se aplican en el propio DNS, en un formato llamado RPZ.
 
-- **API central (Rails 8):** tenants, usuarios, licencias, instalaciones, tokens de bootstrap, configuraciones de resolvedor, resolvedores upstream y perfiles/zonas RPZ.
-- **Licenciamiento:** handshake que evalúa el estado de la licencia (activa, período de gracia, suspendida, revocada, vencida), los límites de instalaciones y una coincidencia de huella de la máquina basada en puntaje, y registra cada decisión como un evento de licencia.
-- **Frontend central (Vue 3, PrimeVue):** detalles de tenants, usuarios, configuraciones de resolvedor, el catálogo RPZ y una pantalla de administración de zonas RPZ.
-- **API local (FastAPI, SQLite):** un appliance por nodo para bootstrap, autenticación local, aplicación/validación de la configuración del resolvedor, RPZ, métricas, eventos y gestión de zonas autoritativas (zonas primarias/secundarias, perfiles de transferencia, NOTIFY, políticas de ACL, claves DNSSEC, exportación de DS).
-- **Frontend local (Vue 3):** formulario tipado de configuración DNS, editor Monaco, diffs de configuración, dashboards y observabilidad de zonas.
-- **Agente local (Go):** un servicio HTTP mínimo que permite a la API local reiniciar contenedores y ejecutar comandos `kresctl`/`knotc` de una lista permitida.
-- **Instalador (bash):** `fb-dns-install.sh` con `install`, `doctor`, `upgrade`, `backup`, `restore` y `uninstall`, y los archivos de Compose embebidos en el script.
+## Lo que hice
+Construí solo las dos capas de gestión: la central, que usa la consultora, y la local, que corre en cada proveedor. Las consultas de DNS las responde Knot, un software libre; el resto es mío:
+
+- La central, en Ruby on Rails: clientes, usuarios, licencias, instalaciones, configuración de los servidores y catálogo de listas de bloqueo, con tareas automáticas que sincronizan esas listas.
+- El licenciamiento: cuando una instalación se conecta, la central revisa si la licencia está activa, en período de gracia, suspendida, revocada o vencida, si se respeta el límite de instalaciones y si la máquina es la misma, con una comparación por puntaje que tolera pequeñas diferencias. Cada decisión queda registrada.
+- El panel de la central, en Vue 3.
+- La API local, en Python, que corre en cada servidor del proveedor: primera instalación, inicio de sesión local, aplicación y verificación de la configuración del DNS, listas de bloqueo, métricas y la gestión de los nombres propios del proveedor, incluida la copia segura entre servidores y la firma digital del DNS (DNSSEC) con cambio periódico de claves.
+- El panel local, con un formulario para la configuración del DNS, un editor de texto para quien prefiere escribirla a mano, la comparación entre versiones y gráficos.
+- El agente local, en Go, y un instalador de un solo archivo que instala, revisa, actualiza, hace y restaura respaldos, vuelve a la versión anterior y desinstala.
+
+## Decisiones
+**El servidor de DNS queda detrás de un agente.** La API local nunca toca el DNS directamente. Le pide a un agente pequeño, que solo puede reiniciar los servicios y ejecutar comandos de una lista cerrada. Aunque la API local tuviera una falla, no podría hacer en el servidor nada más que reiniciar los servicios y ejecutar los comandos de la lista.
+
+**Un solo panel para servidores en versiones distintas.** Cada servidor informa las funciones que tiene, y el panel muestra solo las pantallas que corresponden, sin necesidad de saber qué versión del sistema tiene instalada cada proveedor.
+
+**Una licencia atada a la máquina, pero con tolerancia.** La central compara la máquina con la registrada usando un puntaje, no una coincidencia exacta, así que una pequeña diferencia no tumba la licencia.

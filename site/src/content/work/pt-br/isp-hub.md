@@ -3,7 +3,7 @@ title: "ISP Hub"
 slug: "isp-hub"
 locale: "pt-br"
 category: "Network & Telecom"
-summary: "Um hub de integração multi-tenant que orquestra os fluxos de onboarding e de instalação em campo de provedores de internet como fluxos auditados e idempotentes."
+summary: "Protótipo de uma central que conduz cada novo cliente de um provedor de internet por todas as etapas, da consulta de cobertura à visita do técnico, e registra o que aconteceu em cada uma."
 role: "Desenvolvedor único"
 period: "2026-03 – 2026-04"
 status: "Protótipo"
@@ -11,42 +11,38 @@ stack: ["Ruby on Rails 8", "PostgreSQL (JSONB)", "Solid Queue", "Vue 3", "TypeSc
 featured: false
 order: 6
 highlights:
-  - "Motor de fluxos com registros por etapa, eventos classificados e trilha de auditoria"
-  - "Criação idempotente de fluxos pela chave de idempotência + escopo do tenant"
-  - "Ramificações condicionais: recusas executam etapas de tratamento em vez de falhar"
-  - "Seleção de provedor por capacidade e por tenant em tempo de execução, sem redeploy"
-  - "Simulações em sandbox e um motor de chat para demonstrar o onboarding de ponta a ponta"
+  - "Se o mesmo pedido chega duas vezes, o cliente não é cadastrado duas vezes"
+  - "Trocar de fornecedor, como o de análise de crédito, é só mudar a configuração, sem nova versão"
+  - "Uma recusa, como falta de cobertura, segue por outro caminho em vez de virar erro"
 screens: []
 ---
 ## Contexto
-Provedores de internet executam a mesma sequência para cada novo cliente: qualificar o lead, verificar a cobertura no endereço, fazer a análise de crédito, gerar e assinar o contrato, agendar a instalação e cadastrar o cliente no ERP. Depois vêm a visita técnica e as pesquisas de acompanhamento. O ISP Hub é uma plataforma que coloca essas etapas atrás de uma única API versionada, para que chatbots, ferramentas de back-office e parceiros possam dispará-las e acompanhá-las.
+Para cada cliente novo, um provedor de internet repete a mesma sequência: qualificar o interessado, ver se há cobertura no endereço, analisar o crédito, gerar e assinar o contrato, agendar a instalação e cadastrar o cliente no sistema de gestão. Depois vêm a visita do técnico e as pesquisas de satisfação. O ISP Hub é um protótipo que reúne essas etapas num só lugar, para que um chatbot, a equipe interna ou um parceiro possam disparar o processo e acompanhar em que pé ele está.
 
-## O problema
-Cada etapa depende de um sistema externo diferente (birô de crédito, assinatura eletrônica, ERP, dados de cobertura), e cada provedor pode usar fornecedores diferentes. Sem um modelo de execução comum, as novas tentativas causam efeitos colaterais duplicados, as falhas são difíceis de rastrear entre sistemas e trocar de fornecedor exige uma alteração de código e um deploy. A documentação de arquitetura também aponta o risco de as regras de negócio se espalharem por controllers e models à medida que mais capacidades são adicionadas.
+Cada etapa depende de um serviço de fora diferente (análise de crédito, assinatura eletrônica, sistema de gestão, mapa de cobertura), e cada provedor pode usar fornecedores diferentes. Sem um jeito comum de executar as etapas, uma nova tentativa pode cadastrar o cliente duas vezes, fica difícil saber onde um processo travou e trocar de fornecedor exige mexer no código e publicar uma versão nova.
 
-## O que construí
-- **hub_api**: um app Rails 8 somente API com recursos `/api/v1` para fluxos, clientes, contratos, agendamentos, configurações de provedores, webhooks e analytics.
-- Um motor de fluxos (`StartFlow`, `EnqueueFlow`, `FlowOrchestrator`, `ProviderResolver`) que executa pipelines nomeados como `full_onboarding`, `credit_check` ou `installation_checkin`, de forma síncrona ou em segundo plano com o Solid Queue.
-- Retry e replay de fluxos com falha: um retry reconstrói o contexto a partir das etapas concluídas e retoma da primeira etapa que não terminou, vinculado ao fluxo pai.
-- Fluxos de instalação: check-in/check-out do técnico, confirmação do cliente, um botão de pânico para o cliente durante a visita, uma nota do instalador baseada no tempo de SLA, fotos, teste de velocidade e avaliação do cliente, e uma sequência de pesquisas de satisfação agendadas com jobs atrasados.
-- Notificações de saída assinadas: callbacks por fluxo e endpoints de webhook cadastrados, ambos assinados com HMAC-SHA256 sobre timestamp e corpo.
-- Templates de fluxo armazenados no banco de dados, para que um tenant possa definir sua própria sequência de etapas a partir de um registro de etapas conhecidas.
-- **hub_ui**: um console em Vue 3 + TypeScript (dashboards, fluxos, clientes, funil, instaladores, pesquisas, configurações) com grafos de pipeline desenhados no Vue Flow.
-- **integration-hub-docs**: um site VitePress em português com documentação de arquitetura, nove ADRs e uma referência da API renderizada a partir de um arquivo OpenAPI com o vitepress-openapi.
+## O que eu fiz
+Construí o protótipo sozinho: o servidor em Ruby on Rails, o painel em Vue 3 e a documentação.
 
-## Arquitetura
-A API é um monólito modular. Uma requisição para `POST /api/v1/flows` é autenticada (bearer token opcional por consumidor da API), validada contra um contrato canônico e entregue ao `StartFlow`. O `StartFlow` verifica a idempotência (se a mesma requisição já criou um fluxo), cria o `Flow`, escolhe um pipeline para o `flow_type` e o executa. Cada etapa grava um `FlowStep` com sua entrada e saída em JSONB e emite um `FlowEvent` classificado como evento de domínio, de integração ou de auditoria, marcado com os IDs de requisição, fluxo, lead e tenant. As etapas chamam capacidades (crédito, endereço, contrato, agendamento, rede, ERP, qualificação de cliente) por meio de portas, e uma factory de provedores escolhe o adaptador a partir da configuração no banco de dados. A maioria dos adaptadores ainda é simulador. A qualificação de cliente já consegue ler de arquivos CSV ou XLSX.
+- Um motor que executa as sequências, como "cadastro completo", "análise de crédito" ou "chegada do técnico", na hora ou em segundo plano.
+- A nova tentativa de um processo que falhou: ela retoma da primeira etapa que não terminou, sem repetir as que já deram certo.
+- O acompanhamento da instalação: chegada e saída do técnico, confirmação do cliente, um botão de pânico para o cliente pedir ajuda durante a visita, uma nota de avaliação do técnico calculada pelo cumprimento do prazo combinado, fotos, teste de velocidade, avaliação do cliente e uma sequência de pesquisas de satisfação agendadas.
+- Avisos automáticos para outros sistemas quando um processo avança. Cada aviso vai assinado com uma chave combinada entre os dois sistemas, para que quem recebe saiba que ele veio mesmo do Hub.
+- Sequências de etapas que cada provedor pode montar do seu jeito, a partir de uma lista de etapas conhecidas.
+- O painel, com o desenho de cada sequência em forma de diagrama.
+- Um modo de simulação e um motor de conversa por chat, para demonstrar o atendimento de um cliente novo do começo ao fim.
+- Um site de documentação em português, com as decisões de arquitetura e a referência da API. Quando o código muda, um processo automático escreve uma proposta de atualização da documentação, que fica esperando revisão antes de entrar.
 
-- O `hub_ui` chama o `hub_api` via REST.
-- O CI do `hub_api` envia um evento `repository_dispatch` para o repositório de documentação, onde um workflow redige atualizações da documentação e abre um pull request.
+## Decisões
+**Um sistema só, dividido em partes.** Optei por um único sistema organizado em partes separadas, em vez de vários serviços independentes. Nesse estágio, vários serviços sairiam caros demais para manter.
 
-## Decisões-chave
-**Monólito modular em vez de microsserviços.** As capacidades são separadas em pastas `application/domain/ports/adapters` dentro de um único app Rails. O plano de reorganização rejeitou microsserviços por serem caros demais neste estágio.
+**O mesmo pedido não cria dois cadastros.** Cada pedido carrega uma identificação. Se ele chega de novo, o Hub devolve o processo que já existe, e o banco de dados barra a duplicata mesmo quando os dois pedidos chegam ao mesmo tempo.
 
-**Idempotência em uma chave composta.** Os fluxos são únicos por `idempotency_key` (vinda de `X-Idempotency-Key` ou do ID da requisição) mais um escopo de tenant. Uma requisição duplicada retorna o fluxo existente, e uma constraint no banco de dados cobre a condição de corrida (ADR-0003).
+**Quando uma etapa diz não.** Quando uma etapa recusa, por exemplo porque não há cobertura no endereço, o processo segue por outro caminho, como colocar o endereço numa lista de espera, e termina normalmente.
 
-**Interrupções de negócio são resultados, não falhas.** Uma etapa pode retornar `halt: :reason`. O orquestrador então executa a ramificação para esse motivo, por exemplo adicionando o endereço a uma lista de espera de cobertura, e o fluxo ainda assim é concluído (ADR-0008, ADR-0009).
+**Fornecedor escolhido na configuração.** Qual serviço de crédito, de assinatura ou de sistema de gestão cada provedor usa fica gravado no banco de dados. Trocar de fornecedor é mudar a configuração, sem publicar uma versão nova.
 
-**Escolha do provedor no banco de dados.** O `ProviderConfig` substituiu variáveis de ambiente, então um provedor pode ser trocado por capacidade e por tenant sem deploy (ADR-0009).
+**A simulação usa o caminho de verdade.** A demonstração percorre o mesmo caminho do uso real e só troca os serviços de fora por simuladores. Assim ela gera as mesmas etapas, os mesmos eventos e o mesmo registro que um processo real.
 
-**A simulação reutiliza o pipeline real.** O sandbox injeta adaptadores simuladores no mesmo caminho do `StartFlow`, então as execuções simuladas produzem as mesmas etapas, eventos e trilha de auditoria que as reais (ADR-0008).
+## Onde está hoje
+É um protótipo. A maior parte das ligações com serviços de fora ainda é simulada; a qualificação de clientes já consegue ler planilhas CSV ou XLSX.

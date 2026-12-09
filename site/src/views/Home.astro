@@ -12,7 +12,7 @@ import SimpleIcon from '../components/SimpleIcon.astro';
 import { channels } from '../lib/contact';
 import avatar from '../assets/avatar.jpg';
 import { allWork } from '../lib/work';
-import { localePath, type Locale } from '../i18n/config';
+import { localePath, LOCALES, type Locale } from '../i18n/config';
 import { t, STACK_ROWS } from '../i18n/ui';
 
 interface Props { locale: Locale }
@@ -24,6 +24,14 @@ const stack = STACK_ROWS.map((r) => ({ label: ui.stack.rows[r.key], tone: r.tone
 const repos = ['olt_installer', 'zabbix-map-api'];
 const [mainChannel, ...otherChannels] = channels();
 const channelName = (c: (typeof otherChannels)[number]) => c.brand ?? ui.contact.email;
+// Personal sections switch on only when the approved text is in all three languages, so no empty or
+// half-translated block reaches the build. Until then About keeps its bullets and #ai is not rendered.
+const filledEverywhere = (pick: (d: ReturnType<typeof t>) => boolean) => LOCALES.every((l) => pick(t(l)));
+const aboutProse = filledEverywhere((d) => d.about.body.length > 0);
+const aiReady = filledEverywhere((d) => d.ai.title !== '' && d.ai.body.length > 0);
+const aiExample = aiReady && filledEverywhere((d) => d.ai.example.label !== '' && d.ai.example.text !== '');
+// bands alternate 1/0 down the page; #ai is one more band, so the two after it flip when it is shown
+const band = (n: 0 | 1) => `band band--${aiReady ? n : 1 - n}`;
 ---
 <Base locale={locale} path="/" title={ui.meta.homeTitle} description={ui.meta.homeDescription}>
   <section class="hero grid-bg" aria-labelledby="hero-title">
@@ -64,7 +72,9 @@ const channelName = (c: (typeof otherChannels)[number]) => c.brand ?? ui.contact
       <SectionHead id="about-title" title={ui.about.title} />
       <div class="about">
         <div class="about__text">
-          <ul class="about__list">{ui.about.bullets.map((a) => <li>{a}</li>)}</ul>
+          {aboutProse
+            ? <div class="about__prose">{ui.about.body.map((p) => <p>{p}</p>)}</div>
+            : <ul class="about__list">{ui.about.bullets.map((a) => <li>{a}</li>)}</ul>}
           <p class="about__edu mono">{ui.about.education}</p>
         </div>
         <ul class="focus" aria-label={ui.a11y.focusAreas}>
@@ -88,14 +98,31 @@ const channelName = (c: (typeof otherChannels)[number]) => c.brand ?? ui.contact
     </div>
   </section>
 
-  <section id="stack" class="band band--1" aria-labelledby="stack-title">
+  {aiReady && (
+    <section id="ai" class="band band--1" aria-labelledby="ai-title">
+      <div class="wrap col g40">
+        <SectionHead id="ai-title" title={ui.ai.title} lead={ui.ai.lead || undefined} />
+        <div class="ai">
+          <div class:list={['ai__prose', { 'ai__prose--cols': !aiExample }]}>{ui.ai.body.map((p) => <p>{p}</p>)}</div>
+          {aiExample && (
+            <aside class="ai__example" aria-labelledby="ai-example">
+              <p id="ai-example" class="ai__k">{ui.ai.example.label}</p>
+              <p>{ui.ai.example.text}</p>
+            </aside>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section id="stack" class={band(0)} aria-labelledby="stack-title">
     <div class="wrap col g40">
       <SectionHead id="stack-title" title={ui.stack.title} />
       <StackRows rows={stack} />
     </div>
   </section>
 
-  <section id="contact" class="band band--0" aria-labelledby="contact-title">
+  <section id="contact" class={band(1)} aria-labelledby="contact-title">
     <div class="wrap col g40">
       <SectionHead id="contact-title" title={ui.contact.title} lead={ui.contact.lead} />
       <div class="contact">
@@ -139,6 +166,10 @@ const channelName = (c: (typeof otherChannels)[number]) => c.brand ?? ui.contact
   .about__text{flex:1 1 380px;display:flex;flex-direction:column;gap:24px}
   .about__list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px}
   .about__list li{font-size:17px;line-height:1.6;color:var(--text2)}
+  /* prose: the first paragraph reads in the main text colour, which is all the lead it needs */
+  .about__prose,.ai__prose{display:flex;flex-direction:column;gap:16px}
+  .about__prose p,.ai__prose p{margin:0;max-width:62ch;font-size:17px;line-height:1.65;color:var(--text2)}
+  .about__prose p:first-child{color:var(--text)}
   .about__edu{font-size:13px;color:var(--text2);border-top:1px solid var(--border);padding-top:16px}
   /* at most 2 columns (a track is never narrower than half the row), so an odd last card can take the whole row */
   .focus{list-style:none;margin:0;padding:0;flex:1 1 360px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(220px,calc(50% - 6px))),1fr));gap:12px;align-content:start}
@@ -147,9 +178,23 @@ const channelName = (c: (typeof otherChannels)[number]) => c.brand ?? ui.contact
   .focus b{font-size:16px;color:var(--link)}
   .focus span{font-size:14px;line-height:1.5;color:var(--text2)}
 
-  /* e-mail takes the first row; the other channels and the public repositories share the rows below */
-  .contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
-  .contact .contact__main{grid-column:1/-1}
+  .ai{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+  .ai__prose{flex:1 1 420px}
+  /* without the aside the prose would leave the right half empty: on wide screens it flows in two
+     newspaper columns (top to bottom, then the next column), so the reading order stays the text's own */
+  @media (min-width:1000px){
+    .ai__prose--cols{display:block;columns:2;column-gap:48px}
+    .ai__prose--cols p{max-width:none;break-inside:avoid;margin-bottom:16px}
+  }
+  /* not a .card: it has no link, so it must not take the card hover */
+  .ai__example{flex:1 1 280px;background:var(--layer);border:1px solid var(--border);border-left:4px solid var(--primary);padding:20px 24px;display:flex;flex-direction:column;gap:8px}
+  .ai__example p{margin:0;font-size:15px;line-height:1.6;color:var(--text2)}
+  .ai__example .ai__k{font-family:var(--font-mono);font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
+
+  /* e-mail takes the first row; the other channels and the public repositories share the rows below,
+     at most two to a row (a track is never narrower than half), and an odd last card takes the whole row */
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(280px,calc(50% - 6px))),1fr));gap:12px}
+  .contact .contact__main,.contact > a:last-child:nth-child(even){grid-column:1/-1}
   /* :where keeps this at low specificity so the global .card hover/focus can change background and border */
   :where(.contact) a{display:flex;flex-direction:column;text-decoration:none;background:var(--layer);border:1px solid var(--border)}
   /* .contact prefix: must beat the base link rule above for the 4px left border (hover keeps it, its colour is primary too) */

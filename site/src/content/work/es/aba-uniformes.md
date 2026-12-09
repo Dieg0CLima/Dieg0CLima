@@ -3,9 +3,9 @@ title: "Sitio web de ABA Uniformes"
 slug: "aba-uniformes"
 locale: "es"
 category: "Websites"
-summary: "Un sitio catálogo estático de varias páginas para un fabricante de uniformes, que convierte visitantes en solicitudes de cotización por WhatsApp."
+summary: "Sitio catálogo de un fabricante de uniformes, hecho para reemplazar una landing page vieja y llevar al visitante a pedir presupuesto por WhatsApp."
 role: "Desarrollador único"
-period: "2026-10 – 2026-10"
+period: "2026-10 – present"
 client: "ABA Uniformes"
 status: "En desarrollo"
 stack: ["Astro", "TypeScript", "Tailwind CSS 4", "React (islands)", "Playwright", "axe-core", "Vitest", "Vercel"]
@@ -13,37 +13,40 @@ featured: false
 order: 12
 cover: "../../../assets/work/aba-uniformes/01-hero.webp"
 highlights:
-  - "Sitio estático en Astro con React usado solo para islas interactivas"
-  - "Catálogo, páginas de modelos y portafolio construidos a partir de contenido JSON validado por esquemas"
-  - "Cada enlace de cotización lo arma un único helper que prellena un mensaje de WhatsApp"
-  - "Pruebas end-to-end con Playwright + axe, pruebas de contraste sobre los design tokens"
-  - "Verificaciones de release para placeholders y SEO; CSP estricta y headers de seguridad"
+  - "Todos los enlaces de presupuesto se arman en un solo lugar, así que el número y el mensaje nunca cambian entre páginas"
+  - "La publicación falla si queda texto de ejemplo o un enlace de WhatsApp armado a mano"
+  - "Pruebas de accesibilidad en el navegador escritas antes del código, y pruebas de contraste de los colores de la marca"
 screens:
   - file: "../../../assets/work/aba-uniformes/01-hero.webp"
     caption: "Página de inicio, primera pantalla en escritorio."
   - file: "../../../assets/work/aba-uniformes/03-scroll.webp"
-    caption: "Página de inicio, tercera pantalla"
+    caption: "Página de inicio, tercera pantalla."
   - file: "../../../assets/work/aba-uniformes/04-scroll.webp"
-    caption: "Página de inicio, cuarta pantalla"
+    caption: "Página de inicio, cuarta pantalla."
   - file: "../../../assets/work/aba-uniformes/10-mobile.webp"
     caption: "La misma página en un teléfono."
     mobile: true
 ---
 ## Contexto
-Un fabricante de uniformes quería un sitio web propiamente dicho para reemplazar una única landing page en WordPress. El único objetivo de negocio es lograr que los visitantes pidan una cotización por WhatsApp. No hay tienda, login, backend ni formulario de contacto.
+Un fabricante de uniformes quería un sitio de verdad en lugar de una sola landing page en WordPress. El objetivo es uno: que el visitante pida presupuesto por WhatsApp. No hay tienda, ni inicio de sesión, ni formulario de contacto.
 
-## Qué construí
-- Un sitio estático de varias páginas: inicio, un catálogo de uniformes filtrado por segmento, una página de detalle por modelo, un portafolio con carrusel, carpetas y visor de imágenes, además de páginas de quiénes somos, contacto, política de privacidad (LGPD) y 404.
-- Colecciones de contenido en JSON (modelos, portafolio, testimonios) validadas por esquemas, para que el contenido del cliente pueda cambiar sin tocar componentes.
-- Un único archivo de configuración para el nombre del negocio, contactos y horarios, y un helper `buildWhatsAppUrl` que arma cada enlace de cotización con un mensaje prellenado.
-- Un pequeño script que redirige las anclas de la página anterior (como `#modelos`) a las nuevas rutas y conserva query strings como las etiquetas UTM.
-- Design tokens limitados a los colores de la marca, con pruebas unitarias que verifican las relaciones de contraste entre texto y fondo.
+## Lo que hice
+Hice el sitio solo, en Astro.
 
-## Decisiones clave
-**Astro con React solo como islas.** Las páginas y los layouts son `.astro` y se entregan como HTML plano. React se carga solo donde un componente necesita interacción, lo que mantiene el JavaScript pequeño y permite que el sitio funcione bajo una política estricta `script-src 'self'`.
+- Las páginas: inicio, catálogo de uniformes filtrado por rubro, una página para cada modelo, portafolio con carrusel y galería de fotos, quiénes somos, contacto, política de privacidad y página de error.
+- El contenido del cliente (modelos, portafolio, testimonios) en archivos de datos que se verifican automáticamente. Se pueden cambiar textos y modelos sin tocar el diseño.
+- Un único archivo con el nombre de la empresa, los contactos y los horarios, y una única función que arma todos los enlaces de presupuesto. El visitante llega a la conversación de WhatsApp con el mensaje ya escrito.
+- Un pequeño script que lleva los enlaces de la página vieja a las páginas nuevas sin perder las marcas que indican de qué anuncio o campaña vino cada visita.
+- Los colores de la marca definidos en un solo lugar, con pruebas que garantizan que el texto siga siendo legible sobre ellos.
 
-**Barandas en el build.** Un escaneo de placeholders hace fallar un build de release si queda contenido de ejemplo o un enlace de WhatsApp que no fue armado por el helper. Una verificación de SEO valida robots, sitemap y redirecciones en la salida.
+## Decisiones
+**Páginas listas, y código solo donde hay clic.** Las páginas se generan listas al publicar, y solo las partes en las que se hace clic cargan código. El sitio queda liviano y funciona con una regla de seguridad del navegador que bloquea cualquier código que venga de otro sitio.
 
-**Las pruebas como especificación.** Las pruebas de Playwright, incluidas las verificaciones de accesibilidad con axe, se escribieron por requisito antes de la implementación, junto con pruebas unitarias en Vitest para los helpers puros.
+**Los errores de contenido no llegan a publicarse.** Si queda texto de ejemplo o aparece un enlace de WhatsApp que no pasó por la función central, la publicación se rechaza. Otra verificación revisa la lista de páginas que se envía a los buscadores y las redirecciones de las direcciones viejas.
 
-**Fuentes autoalojadas y una CSP cerrada.** Las fuentes van empaquetadas, así que la página no hace solicitudes a terceros. `vercel.json` define la CSP, `nosniff`, una política de referrer y una política de permisos.
+**Pruebas antes del código.** Escribí las pruebas en el navegador, incluidas las de accesibilidad, a partir de cada requisito y antes de la implementación.
+
+**Todo servido por el propio sitio.** Las fuentes van con el sitio, y la página no busca nada en servidores de otras empresas. El hosting también aplica las instrucciones de seguridad que el navegador sigue al abrir el sitio.
+
+## Dónde está hoy
+En desarrollo.

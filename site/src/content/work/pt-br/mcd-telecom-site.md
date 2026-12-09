@@ -3,7 +3,7 @@ title: "Site de provedor de internet regional e montador de planos"
 slug: "mcd-telecom-site"
 locale: "pt-br"
 category: "Websites"
-summary: "Site público de um provedor de fibra regional: planos por estado, montador de planos com adicionais que encaminha para o WhatsApp, mapa de cobertura e landing pages de campanha."
+summary: "O site de um provedor de fibra regional, onde o visitante vê se há cobertura na cidade dele, monta o plano com adicionais e manda o pedido pronto para o WhatsApp da equipe de vendas."
 role: "Desenvolvedor único"
 period: "2024-09 – 2026-11"
 client: "MCD Telecom"
@@ -14,39 +14,42 @@ featured: true
 order: 9
 cover: "../../../assets/work/mcd-telecom-site/01-hero.webp"
 highlights:
-  - "Montador de planos: escolha um plano, adicione serviços de valor agregado, veja o total mensal"
-  - "Envia o plano escolhido, os adicionais e o total para o WhatsApp como mensagem pré-preenchida"
-  - "Mapa de cobertura das cidades atendidas construído com Leaflet e GeoJSON"
-  - "Consentimento de cookies que carrega o gerenciador de tags só após o opt-in"
-  - "Imagem Docker publicada no GHCR a cada push na main"
+  - "O visitante monta o plano com adicionais, vê o total do mês e envia tudo para o WhatsApp numa mensagem pronta"
+  - "Cada estado mostra os próprios planos e preços"
+  - "Os scripts de análise de visitas só carregam depois que o visitante aceita os cookies"
 screens:
   - file: "../../../assets/work/mcd-telecom-site/01-hero.webp"
     caption: "Página inicial, primeira tela no desktop."
   - file: "../../../assets/work/mcd-telecom-site/02-scroll.webp"
-    caption: "Página inicial, segunda tela"
+    caption: "Página inicial, segunda tela."
   - file: "../../../assets/work/mcd-telecom-site/03-scroll.webp"
-    caption: "Página inicial, terceira tela"
+    caption: "Página inicial, terceira tela."
   - file: "../../../assets/work/mcd-telecom-site/04-scroll.webp"
-    caption: "Página inicial, quarta tela"
+    caption: "Página inicial, quarta tela."
   - file: "../../../assets/work/mcd-telecom-site/10-mobile.webp"
     caption: "A mesma página no celular."
     mobile: true
 ---
 ## Contexto
-Um provedor de internet por fibra regional vende planos residenciais e empresariais em várias cidades de mais de um estado. O site é onde as pessoas verificam a cobertura, comparam planos e iniciam uma venda, que a equipe comercial depois fecha pelo WhatsApp.
+Um provedor de internet por fibra regional vende planos para casas e empresas em várias cidades, em mais de um estado. O site é onde a pessoa confere se o provedor atende a cidade dela, compara os planos e começa a compra. A venda em si quem fecha é a equipe comercial, pelo WhatsApp.
 
-## O que construí
-- Um site single-page em Vue 3 + Vite com páginas inicial, da empresa, de serviços, empresarial e jurídicas.
-- Um seletor de cidade e estado apoiado em uma store Pinia. Os planos são carregados de arquivos JSON por estado, então cada região mostra seu próprio catálogo e seus preços.
-- Um montador de planos: os cards de plano abrem um diálogo em que o visitante adiciona serviços de valor agregado (adicionais). O diálogo mostra o total mensal com os adicionais e monta uma mensagem de WhatsApp listando o plano, os serviços incluídos, os adicionais escolhidos e o total estimado.
-- Um mapa de cobertura com Leaflet que plota as cidades atendidas a partir de um arquivo GeoJSON, com marcadores e popups personalizados.
-- Landing pages de campanha em `/lp` (uma landing page de fibra, reconstruída depois) e uma página de evento de inauguração. O widget de chat do site fica oculto nessas rotas para que as páginas mantenham o foco.
-- Um banner de cookies com categorias. O script do gerenciador de tags de analytics só é injetado depois que o visitante aceita essa categoria.
-- Um Dockerfile que serve o build com Nginx e um workflow do GitHub Actions que faz o build e o push da imagem para o GHCR a cada push na `main` e em tags de versão.
+## O que eu fiz
+Construí o site sozinho, em Vue 3.
 
-## Decisões-chave
-**WhatsApp como checkout.** As vendas são fechadas por pessoas, então o site não recebe pedidos. Ele envia uma mensagem estruturada com tudo de que o vendedor precisa: plano, adicionais e total estimado.
+- As páginas inicial, da empresa, de serviços, para empresas e as páginas legais.
+- A escolha de cidade e estado. Os planos e os preços mudam conforme a região escolhida.
+- O montador de planos: ao abrir um plano, o visitante soma serviços extras e vê o total do mês. O site monta uma mensagem de WhatsApp com o plano, o que ele inclui, os adicionais escolhidos e o total estimado.
+- O mapa de cobertura com as cidades atendidas, com marcadores e janelas de informação próprios.
+- Páginas de campanha (uma delas, de fibra, foi refeita depois) e uma página para o evento de inauguração. Nelas, a janela de chat do site fica escondida para não tirar o foco.
+- O aviso de cookies por categoria.
+- A publicação automática: cada atualização na versão principal do código gera um pacote pronto para colocar no ar.
 
-**JSON estático por estado em vez de um backend.** Planos e cobertura mudam raramente, então são entregues como arquivos JSON buscados por região. Isso mantém o site como um bundle estático servido pelo Nginx.
+## Decisões
+**O site prepara a conversa, e o vendedor fecha.** Quem fecha a venda é uma pessoa, então o site não recebe pedidos. Ele entrega ao vendedor uma mensagem com o plano, os adicionais e o total estimado, e o vendedor não precisa perguntar de novo o que o cliente escolheu.
 
-**Consentimento antes do rastreamento.** Os scripts de analytics não estão no HTML inicial. Eles só são carregados após o opt-in pelo banner de cookies.
+**Planos em arquivos, sem servidor.** Planos e cobertura mudam pouco. Por isso ficam em arquivos de dados por estado, que o site busca conforme a região. O site continua sendo só um conjunto de arquivos prontos, simples de hospedar.
+
+**Análise de visitas só com consentimento.** O código de análise de visitas não vem na página. Ele só é carregado depois que o visitante aceita essa categoria no aviso de cookies.
+
+## Onde está hoje
+Está no ar em mcdtelecom.com.br.

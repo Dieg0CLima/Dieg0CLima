@@ -4,9 +4,14 @@
   "installCommand": "npm ci --prefix site",
   "buildCommand": "npm run build --prefix site",
   "outputDirectory": "site/dist",
-  "ignoreCommand": "[ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git cat-file -e \"$VERCEL_GIT_PREVIOUS_SHA^{commit}\" 2>/dev/null && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- site vercel.json",
+  "ignoreCommand": "[ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git cat-file -e \"$VERCEL_GIT_PREVIOUS_SHA^{commit}\" 2>/dev/null && { git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- site vercel.json 2>/dev/null; [ $? -eq 0 ]; }; [ $? -eq 0 ]",
   "trailingSlash": true,
   "build": { "env": { "ASTRO_TELEMETRY_DISABLED": "1" } },
+  "redirects": [
+    { "source": "/work/:slug(ciocircle|network-backup-compliance|life-link)/", "destination": "/work/", "statusCode": 301 },
+    { "source": "/en/work/:slug(ciocircle|network-backup-compliance|life-link)/", "destination": "/en/work/", "statusCode": 301 },
+    { "source": "/es/work/:slug(ciocircle|network-backup-compliance|life-link)/", "destination": "/es/work/", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",

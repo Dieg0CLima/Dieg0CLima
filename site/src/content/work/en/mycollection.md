@@ -3,7 +3,7 @@ title: "MyCollection storefront"
 slug: "mycollection"
 locale: "en"
 category: "Websites"
-summary: "A product showcase for a small fashion and accessories collection, with WhatsApp checkout and a lightweight self-hosted click-tracking service."
+summary: "A fashion and accessories storefront where visitors pick a product and close the purchase on WhatsApp, with its own click counter and no third-party tools."
 role: "Sole developer"
 period: "2025-05 – 2025-05"
 client: "MyCollection"
@@ -12,36 +12,33 @@ featured: false
 order: 14
 cover: "../../../assets/work/mycollection/01-hero.webp"
 highlights:
-  - "Product grid and per-product pages at /produto/[id] with image zoom"
-  - "\"Buy on WhatsApp\" routes each product to its own shop's number"
-  - "Tracks visits, product views and WhatsApp clicks without third-party analytics"
-  - "Small Express + SQLite tracking API with an origin allow-list"
+  - "The \"Buy on WhatsApp\" button opens a chat with the shop that sells that product"
+  - "Records visits, products viewed and WhatsApp clicks without third-party analytics"
+  - "Products live in a single, easy-to-edit data file"
 screens:
   - file: "../../../assets/work/mycollection/01-hero.webp"
     caption: "Home page, first screen on desktop."
   - file: "../../../assets/work/mycollection/02-scroll.webp"
-    caption: "Home page, second screen"
+    caption: "Home page, second screen."
   - file: "../../../assets/work/mycollection/03-scroll.webp"
-    caption: "Home page, third screen"
+    caption: "Home page, third screen."
   - file: "../../../assets/work/mycollection/10-mobile.webp"
     caption: "The same page on a phone."
     mobile: true
 ---
 ## Context
-MyCollection brings together products from a few small local shops (accessories, footwear and clothing) on one page. There is no cart or payment. Visitors browse, open a product and finish the purchase in a WhatsApp conversation with the seller.
+MyCollection shows fashion products on one page: accessories, shoes and clothing. There is no cart and no payment. Visitors browse, open a product and close the purchase in a WhatsApp chat with the seller.
 
-## What I built
-- A Nuxt 3 site with a hero, a product showcase grid and a dynamic product page (`/produto/[id]`) showing price, launch-promotion price, attributes, source shop and an image gallery with click-to-zoom.
-- Product data kept in a single composable, so the catalog can be edited without touching components.
-- A "Buy on WhatsApp" button that opens a chat with the shop that sells the item, pre-filled with the product name and a link back to its page.
-- A tracking utility on the client that records a first visit (once per browser, using localStorage), each product view and each WhatsApp click.
-- A separate tracking service in Node.js/Express with three POST endpoints that write the event, product ID, IP and user agent to SQLite. CORS origins come from configuration.
-- Dockerfiles for the Nuxt app (multi-stage build) and the tracking service.
+## What I did
+I built the site and the click counter on my own.
 
-## Architecture
-The storefront runs as its own Nuxt server. The browser calls the tracking API directly, and that API stores events in a local SQLite file. The two parts only share the HTTP contract (`/api/track-visit`, `/api/track-product-view`, `/api/track-whatsapp-click`).
+- The site in Nuxt 3: opening, product grid and a page for each product, with price, launch discount price, features, the shop it comes from and zoomable photos.
+- The products in a single data file, so the catalog can be edited without touching the screens.
+- The "Buy on WhatsApp" button, which opens a chat with the shop selling the item, with the product name and a link back to its page already filled in.
+- A record of each browser's first visit, of every product viewed and of every WhatsApp click.
+- A small service of its own that stores those records in a simple database. Each record holds the event type, the product, the IP address and the browser of the visitor, and none of it is sent to another company. It keeps a list of the sites allowed to call it.
 
-## Key decisions
-**WhatsApp as the checkout.** The site presents products and hands the sale to the shop's own WhatsApp, which avoids building a cart, checkout and payments for a small catalog.
+## Decisions
+**Selling through WhatsApp, with no online store.** For a small catalog, a cart, a checkout and payments would be a lot of work for little use. The site shows the products and takes the customer to a chat with the shop, which closes the sale there.
 
-**Own tracking instead of an analytics suite.** A three-table SQLite service answers the questions that matter here (which products get views and which lead to a WhatsApp click), with no third-party scripts on the page.
+**A click counter of its own.** To find out which products get viewed and which lead to a WhatsApp click, I chose a counter of my own over another company's analytics tool. It answers those two questions, and the page loads no third-party code.

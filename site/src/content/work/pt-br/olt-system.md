@@ -3,78 +3,67 @@ title: "OLT System"
 slug: "olt-system"
 locale: "pt-br"
 category: "Network & Telecom"
-summary: "Plataforma de gestão GPON para provedores de internet: provisiona e monitora ONTs em OLTs, substituindo um serviço Rails anterior fluxo a fluxo."
+summary: "Produto para provedores de internet ativarem e acompanharem a fibra de cada cliente. Substitui aos poucos a primeira versão, que também fiz."
 role: "Desenvolvedor único"
-period: "2026-08 – 2026-11"
-status: "Em desenvolvimento"
+period: "2026-08 – present"
+client: "MCD Telecom"
+status: "Em produção parcial"
 stack: ["Elixir/OTP", "Phoenix", "PostgreSQL", "Oban", "SNMP", "Vue 3", "TypeScript", "IBM Carbon", "Docker"]
 featured: true
 order: 1
 cover: "../../../assets/work/olt-system/06-ont-detail.webp"
 highlights:
-  - "Provisionamento de ONTs em OLTs via templates de CLI armazenados como YAML validado, com dry-run"
-  - "Telemetria SNMP nativa, descoberta de ONTs e reconciliação de drift contra o equipamento real"
-  - "Migração strangler fig a partir do serviço v1, roteada por fluxo de negócio (v1/shadow/v2)"
-  - "Modelo de rede neutra: parceiros, RBAC com escopo e ações granulares, log de auditoria"
-  - "Instalador de produção autocontido com doctor, upgrade, backup e restore"
+  - "Toda alteração nos comandos cadastrados passa por uma simulação, que nunca toca uma OLT de produção"
+  - "A versão antiga sai função por função, com as duas rodando lado a lado antes de cada virada"
+  - "Os comandos de cada marca e modelo de OLT ficam cadastrados no sistema e mudam sem nova versão"
 screens:
   - file: "../../../assets/work/olt-system/06-ont-detail.webp"
-    caption: "Detalhe da ONT: potência óptica, distância óptica e tráfego, com histórico por métrica. Sem leitura ao vivo da OLT, os campos de status dizem isso em vez de inventar um valor."
+    caption: "Detalhe da ONT: sinal óptico, distância e tráfego, com o histórico de cada medida. Sem leitura ao vivo da OLT, o campo avisa que não há leitura."
   - file: "../../../assets/work/olt-system/05-topology-map.webp"
-    caption: "Mapa de topologia: POPs, CEOs e CTOs de uma localidade, com legenda de alertas."
+    caption: "Mapa da rede de fibra de uma localidade: pontos de presença, caixas de emenda e caixas de atendimento, com os alertas."
   - file: "../../../assets/work/olt-system/02-olts.webp"
-    caption: "Inventário de OLTs (OLTs fictícias em IPs de documentação)."
+    caption: "Lista de OLTs, com equipamentos e endereços fictícios."
   - file: "../../../assets/work/olt-system/03-olt-detail.webp"
-    caption: "Detalhe da OLT: totais de ONTs, cards de telemetria e histórico. Valores vazios ficam vazios em vez de serem inventados."
+    caption: "Detalhe da OLT: total de ONTs, medições e histórico."
   - file: "../../../assets/work/olt-system/04-onts.webp"
-    caption: "ONTs provisionadas com o status da sua máquina de estados."
+    caption: "ONTs ativadas, cada uma com a etapa em que está."
   - file: "../../../assets/work/olt-system/07-ctos.webp"
-    caption: "CTOs de uma localidade com ocupação de splitters e portas."
+    caption: "Caixas de atendimento de uma localidade, com as portas livres e ocupadas."
   - file: "../../../assets/work/olt-system/08-ceos.webp"
-    caption: "Caixas de emenda (CEOs) vinculadas a slot/PON da OLT."
+    caption: "Caixas de emenda ligadas à porta da OLT de onde sai a fibra."
   - file: "../../../assets/work/olt-system/13-alerts.webp"
-    caption: "Alertas de rede com fluxos de reconhecimento e silenciamento."
+    caption: "Alertas de rede, com reconhecimento e silenciamento."
   - file: "../../../assets/work/olt-system/14-access-profiles.webp"
-    caption: "Perfis de acesso granulares (RBAC)."
+    caption: "Perfis de acesso: quem pode ver e fazer o quê."
   - file: "../../../assets/work/olt-system/15-audit.webp"
-    caption: "Trilha de auditoria de cada alteração."
+    caption: "Registro de cada alteração e de quem a fez."
   - file: "../../../assets/work/olt-system/16-branding.webp"
-    caption: "Identidade visual white-label por instalação."
+    caption: "Cada instalação usa a marca do provedor."
   - file: "../../../assets/work/olt-system/00-login.webp"
     caption: "Login."
 ---
 ## Contexto
-Provedores de internet que operam redes GPON gerenciam terminais de linha óptica (OLTs) e as ONTs dos clientes ligadas a eles: autorizar ONTs, ler níveis ópticos, rastrear para onde vai cada fibra. O OLT System é uma plataforma para esse trabalho, com um console web para operadores de NOC e equipes de campo. É single-tenant (uma instalação por provedor) e white-label (cada instalação leva a identidade visual do provedor).
+Um provedor de internet por fibra liga cada cliente a um equipamento central, a OLT. Na casa do cliente fica a ONT, o aparelho de fibra. Para o cliente navegar, alguém precisa autorizar a ONT na OLT. Depois, a equipe acompanha o sinal, o tráfego e o caminho físico da fibra até a casa. O OLT System é o sistema web para esse trabalho, usado pela equipe que monitora a rede (o NOC) e pelos técnicos de campo. É um produto para vender a provedores, e cada um recebe a própria instalação, com a própria marca. Hoje atende a MCD Telecom.
 
-## O problema
-Um serviço Rails anterior já provisionava e monitorava ONTs em produção, mas a própria revisão de design dele lista as dívidas: dois modelos de domínio paralelos, três formas diferentes de determinar o fabricante de uma OLT, autorização aplicada a apenas alguns endpoints, transações de banco de dados envolvendo comandos Telnet e SNMP feito chamando ferramentas de CLI pelo shell. Substituí-lo em uma única virada era arriscado: o código controla equipamento físico, então uma regressão desconecta clientes em campo.
+A primeira versão, que eu mesmo fiz em Ruby on Rails, já estava em uso. Ela funcionava, mas tinha problemas de estrutura: dois jeitos paralelos de representar a mesma coisa, permissões conferidas só em parte do sistema e comandos ao equipamento misturados com gravações no banco de dados. Trocar tudo de uma vez era arriscado: esse código manda comandos para equipamento de verdade, e um erro tira clientes do ar.
 
-## O que construí
-- Uma API em umbrella Elixir (10 apps OTP) com um núcleo de domínio puro, uma máquina de estados de ONT e casos de uso atrás de portas.
-- Um driver de CLI genérico que executa conjuntos de comandos e templates específicos por fabricante/modelo (YAML, com o banco de dados como fonte da verdade) via SSH/Telnet, com lock por OLT e parsing declarativo da saída.
-- Um adaptador SNMP sobre o `:snmp` nativo do OTP para telemetria, descoberta de ONTs e consulta de posição, guiado por um catálogo de OIDs por fabricante.
-- Jobs em segundo plano no Oban: coleta periódica de telemetria, reconciliação de drift entre o banco de dados e a OLT real, importação de VLANs; todas as automações começam desativadas e são ativadas, reagendadas ou disparadas pela UI.
-- Um app de migração que lê o banco de dados da v1 por polling e roteia cada fluxo de negócio como `:v1`, `:shadow` (a v2 roda ao lado da v1) ou `:v2`.
-- Autenticação própria (Bcrypt, tokens opacos armazenados apenas como hashes SHA-256), login LDAP, papéis com escopos geográficos/de parceiro, perfis de acesso granulares e negações auditadas.
-- Um console em Vue 3 + IBM Carbon: telas de OLT e ONT, fluxo de autorização de ONT, topologia da rede externa em um mapa Leaflet (caixas de emenda, splitters, caixas terminais), alertas com silenciamentos e histórico, painéis de automação e de filas, administração de parceiros e usuários, identidade visual white-label.
-- Ambiente de desenvolvimento em Docker, imagens de produção com `mix release` e um instalador de arquivo único com doctor, upgrade/rollback, backup e restore.
+## O que eu fiz
+Escrevi a nova versão inteira, do servidor à tela. O servidor é em Elixir, uma linguagem pensada para sistemas que fazem muitas coisas ao mesmo tempo e isolam falhas, de modo que o problema de uma OLT não derruba as outras.
 
-## Arquitetura
-O backend segue um layout hexagonal imposto pelo umbrella: `core` contém entidades, casos de uso e portas e não depende de mais nada; os adaptadores (`persistence`, `auth`, `queue`, `snmp_adapter`, `device_drivers`, `web`) implementam essas portas e são conectados por configuração. O Phoenix roda apenas como API: REST/JSON mais Channels para alertas ao vivo, diagnósticos de PON e telemetria.
+- A conversa com as OLTs, por dois caminhos: comandos de terminal (SSH ou Telnet) para configurar, e SNMP, o protocolo padrão de leitura de equipamentos de rede, para medir sinal e tráfego.
+- Tarefas automáticas: coleta periódica de medições, conferência entre o que o sistema registra e o que está de fato na OLT, importação das redes virtuais (VLANs) configuradas nela. Todas começam desligadas, e o operador liga, reagenda ou dispara cada uma pela tela.
+- Login próprio ou pelo diretório da empresa (LDAP), perfis que limitam cada usuário a uma região ou a um parceiro, e registro de toda ação negada.
+- O painel em Vue 3, com as telas de OLT e ONT, o fluxo de autorização, o mapa da rede de fibra, os alertas e a administração de usuários.
+- Um instalador de um arquivo só, que também diagnostica a instalação, atualiza, volta versão, faz e restaura backup.
 
-- `web` (Phoenix/Bandit) -> casos de uso do `core` -> portas
-- `device_drivers` (CLI via SSH/Telnet) e `snmp_adapter` (SNMP v2c) conversam com as OLTs
-- `persistence`, `auth`, `queue` usam cada um seu próprio repo Ecto em um PostgreSQL dedicado
-- `migration` lê o PostgreSQL da v1 em modo somente leitura e sincroniza as OLTs pelo id da v1
-- `olt_web` (Vue 3, Pinia, Carbon, Leaflet) consome a API e os channels
+## Decisões
+**A troca é feita função por função.** Optei por migrar uma função de cada vez, em vez de virar tudo num dia. Cada função passa por três estados: a versão antiga responde; as duas rodam juntas para comparar os resultados; a nova assume. As leituras, como medições e mapa, migram antes das ações que mudam o equipamento, e a passagem de cada função para a versão nova é feita por uma pessoa, à mão, e fica registrada na configuração.
 
-## Decisões-chave
-**Strangler fig em vez de uma reescrita com virada única.** O sistema antigo é substituído aos poucos, e cada fluxo de negócio migra por conta própria: fluxos de leitura (telemetria, topologia) antes de escritas no equipamento, um período shadow rodando ao lado da v1 e promoção apenas por uma decisão manual registrada em configuração (ADR 0012).
+**Comandos testados antes de chegar ao equipamento.** Os comandos de cada marca e modelo de OLT ficam cadastrados no sistema, e o provedor pode ajustá-los. Por isso, qualquer alteração nesses comandos passa antes por uma simulação. O sistema confere se o comando está bem escrito, mostra como ele fica com os valores preenchidos e, se o provedor tiver uma OLT de laboratório, roda o comando nela. A simulação nunca usa uma OLT de produção, então erros de escrita e de valores aparecem antes de chegar a um cliente.
 
-**Umbrella hexagonal em Elixir/OTP.** Portas em um núcleo puro e um app OTP por adaptador transformam a regra de dependência em uma fronteira de tempo de compilação, e a supervisão do OTP dá timeouts por operação e isolamento de falhas na comunicação com as OLTs (ADRs 0001-0003, 0013).
+**Quando uma ativação para no meio.** Ativar uma ONT envolve vários comandos em sequência, e às vezes um deles falha no meio. O sistema registra exatamente quais etapas foram concluídas. Ele só desfaz sozinho quando sabe o que foi aplicado; se não souber, marca a operação para alguém revisar.
 
-**Conjuntos de comandos como configuração, com dry-run obrigatório.** Os comandos de cada fabricante ficam como YAML versionado no banco de dados, editáveis por instalação; um dry-run (simulação) em três níveis (estrutura, substituição de variáveis, OLT de laboratório quando disponível) precisa passar antes de uma alteração ser aplicada, e nunca roda contra OLTs de produção (ADRs 0014, 0016, 0017).
+**Um código só para todas as marcas de OLT.** A parte que conversa com as OLTs fica separada das regras de negócio. Em vez de um código para cada marca, há um só, e o que muda de uma marca para outra são os comandos cadastrados. Cada conversa com uma OLT também tem o próprio tempo limite: se uma OLT travar, só aquela operação cai, e as outras seguem.
 
-**Falhas parciais classificadas, não adivinhadas.** Os drivers retornam exatamente quais etapas foram concluídas; o núcleo só compensa automaticamente quando todas as etapas executadas tiveram uma resposta determinística; caso contrário, sinaliza a operação para um humano (ADRs 0013, 0018).
-
-**Um driver genérico, os templates carregam a diferença entre fabricantes.** Em vez de um driver por fabricante, os templates são indexados por fabricante, modelo de OLT e ação, com uma verificação de compatibilidade entre template e OLT (ADR 0028).
+## Onde está hoje
+Já está em produção na MCD Telecom na ativação de clientes e no mapeamento das caixas de emenda e de atendimento. O resto segue em desenvolvimento, migrando função por função a partir da primeira versão.

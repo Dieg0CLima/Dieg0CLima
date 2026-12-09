@@ -3,9 +3,9 @@ title: "Site da ABA Uniformes"
 slug: "aba-uniformes"
 locale: "pt-br"
 category: "Websites"
-summary: "Um site-catálogo estático de várias páginas para um fabricante de uniformes, que transforma visitantes em pedidos de orçamento pelo WhatsApp."
+summary: "O site-catálogo de um fabricante de uniformes, feito para trocar uma landing page antiga e levar o visitante a pedir orçamento pelo WhatsApp."
 role: "Desenvolvedor único"
-period: "2026-10 – 2026-10"
+period: "2026-10 – present"
 client: "ABA Uniformes"
 status: "Em desenvolvimento"
 stack: ["Astro", "TypeScript", "Tailwind CSS 4", "React (islands)", "Playwright", "axe-core", "Vitest", "Vercel"]
@@ -13,37 +13,40 @@ featured: false
 order: 12
 cover: "../../../assets/work/aba-uniformes/01-hero.webp"
 highlights:
-  - "Site estático em Astro, com React usado apenas em ilhas interativas"
-  - "Catálogo, páginas de modelos e portfólio montados a partir de conteúdo JSON validado por schema"
-  - "Todo link de orçamento é montado por um único helper que pré-preenche uma mensagem de WhatsApp"
-  - "Testes end-to-end com Playwright + axe, testes de contraste nos design tokens"
-  - "Verificações de release para placeholders e SEO; CSP estrita e headers de segurança"
+  - "Todo link de orçamento é montado num lugar só, então número e mensagem nunca ficam diferentes entre páginas"
+  - "A publicação falha se sobrar texto de exemplo ou um link de WhatsApp montado à mão"
+  - "Testes de acessibilidade no navegador escritos antes do código, e testes de contraste das cores da marca"
 screens:
   - file: "../../../assets/work/aba-uniformes/01-hero.webp"
     caption: "Página inicial, primeira tela no desktop."
   - file: "../../../assets/work/aba-uniformes/03-scroll.webp"
-    caption: "Página inicial, terceira tela"
+    caption: "Página inicial, terceira tela."
   - file: "../../../assets/work/aba-uniformes/04-scroll.webp"
-    caption: "Página inicial, quarta tela"
+    caption: "Página inicial, quarta tela."
   - file: "../../../assets/work/aba-uniformes/10-mobile.webp"
     caption: "A mesma página no celular."
     mobile: true
 ---
 ## Contexto
-Um fabricante de uniformes queria um site de verdade para substituir uma única landing page em WordPress. O único objetivo de negócio é fazer os visitantes pedirem um orçamento pelo WhatsApp. Não há loja, login, backend nem formulário de contato.
+Um fabricante de uniformes queria um site de verdade no lugar de uma única landing page em WordPress. O objetivo é um só: fazer o visitante pedir orçamento pelo WhatsApp. Não há loja, login nem formulário de contato.
 
-## O que construí
-- Um site estático de várias páginas: página inicial, um catálogo de uniformes filtrado por segmento, uma página de detalhe por modelo, um portfólio com carrossel, pastas e visualizador de imagens, além das páginas sobre, contato, política de privacidade (LGPD) e 404.
-- Content collections em JSON (modelos, portfólio, depoimentos) validadas por schemas, para que o conteúdo do cliente possa mudar sem mexer nos componentes.
-- Um único arquivo de configuração para nome da empresa, contatos e horários, e um helper `buildWhatsAppUrl` que monta todos os links de orçamento com uma mensagem pré-preenchida.
-- Um pequeno script que redireciona as âncoras da página antiga (como `#modelos`) para as novas rotas e preserva query strings como as tags UTM.
-- Design tokens limitados às cores da marca, com testes unitários que verificam as razões de contraste entre texto e fundo.
+## O que eu fiz
+Fiz o site sozinho, em Astro.
 
-## Decisões-chave
-**Astro com React apenas em ilhas.** Páginas e layouts são `.astro` e são entregues como HTML puro. O React só é carregado onde um componente precisa de interação, o que mantém o JavaScript pequeno e permite que o site rode sob uma política estrita `script-src 'self'`.
+- As páginas: inicial, catálogo de uniformes filtrado por segmento, uma página para cada modelo, portfólio com carrossel e galeria de fotos, sobre, contato, política de privacidade e página de erro.
+- O conteúdo do cliente (modelos, portfólio, depoimentos) em arquivos de dados conferidos automaticamente. Dá para trocar textos e modelos sem mexer no layout.
+- Um único arquivo com o nome da empresa, os contatos e os horários, e uma única função que monta todos os links de orçamento. O visitante chega à conversa no WhatsApp com a mensagem já escrita.
+- Um pequeno script que leva os links da página antiga para as páginas novas, sem perder as marcações que mostram de qual anúncio ou campanha veio cada visita.
+- As cores da marca fixadas num só lugar, com testes que garantem que o texto continua legível sobre elas.
 
-**Proteções no build.** Uma varredura de placeholders faz um build de release falhar se sobrar conteúdo de exemplo ou um link de WhatsApp não montado pelo helper. Uma verificação de SEO valida robots, sitemap e redirecionamentos na saída.
+## Decisões
+**Página pronta, e código só onde há clique.** As páginas são geradas prontas na publicação, e só os pedaços clicáveis carregam código. O site fica leve e funciona com uma regra de segurança do navegador que bloqueia qualquer código vindo de outro site.
 
-**Testes como especificação.** Os testes em Playwright, incluindo verificações de acessibilidade com axe, foram escritos por requisito antes da implementação, junto com testes unitários em Vitest para os helpers puros.
+**Erros de conteúdo não chegam ao ar.** Se sobrar texto de exemplo ou aparecer um link de WhatsApp que não passou pela função central, a publicação é recusada. Outra verificação confere a lista de páginas enviada aos buscadores e os redirecionamentos dos endereços antigos.
 
-**Fontes auto-hospedadas e uma CSP restrita.** As fontes são empacotadas, então a página não faz requisições a terceiros. O `vercel.json` define a CSP, `nosniff`, uma referrer policy e uma permissions policy.
+**Testes antes do código.** Escrevi os testes no navegador, incluindo os de acessibilidade, a partir de cada requisito e antes da implementação.
+
+**Tudo servido pelo próprio site.** As fontes vão junto com o site, e a página não busca nada em servidores de outras empresas. A hospedagem também aplica as instruções de segurança que o navegador segue ao abrir o site.
+
+## Onde está hoje
+Está em desenvolvimento.

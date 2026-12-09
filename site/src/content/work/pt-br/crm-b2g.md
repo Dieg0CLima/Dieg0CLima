@@ -3,47 +3,45 @@ title: "CRM de vendas B2G"
 slug: "crm-b2g"
 locale: "pt-br"
 category: "Business platforms"
-summary: "Um CRM de vendas para uma empresa que vende software para órgãos públicos, cobrindo o negócio do lead e da precificação à licitação, ao contrato e ao pós-venda."
-role: "Desenvolvedor back-end e responsável pelo planejamento"
-period: "2026-08 – 2026-11"
+summary: "Sistema de vendas para uma empresa que vende software ao governo, que acompanha cada negócio do primeiro contato à licitação, ao contrato e ao pós-venda, e substitui as planilhas de preço."
+role: "Desenvolvedor único"
+period: "2026-08 – present"
 status: "Em desenvolvimento"
 stack: ["Ruby on Rails 8 (API-only)", "PostgreSQL", "Devise + JWT", "Pundit", "AASM", "GoodJob", "rswag / OpenAPI", "Active Storage (S3)", "Kamal"]
 featured: false
 order: 7
 highlights:
-  - "Funil de vendas como máquina de estados, com uma guarda de regra de negócio em cada transição de etapa"
-  - "Alçadas de aprovação armazenadas como dados: um fluxo de aprovação polimórfico para quatro tipos de registro"
-  - "Motor de precificação: markup, cálculo reverso, preço mínimo, projeção de reajuste"
-  - "Assinatura eletrônica própria com hashes SHA-256 dos documentos e uma página pública de verificação"
-  - "Clientes para APIs de compras públicas brasileiras, com retentativas, logs e feature flags"
+  - "Uma venda só avança de etapa quando cumpre a regra da etapa, como ter o preço aprovado antes da proposta"
+  - "Os limites de aprovação de cada pessoa ficam em dados editáveis, não no código"
+  - "O sistema funciona com dados digitados à mão antes de depender de qualquer portal do governo"
 screens: []
 ---
 ## Contexto
-Este é um CRM de vendas B2G para uma empresa que vende software para órgãos públicos no Brasil. Seus usuários são as próprias equipes da empresa (vendas, pré-vendas, jurídico, financeiro, técnico e administrativo). Eles acompanham órgãos públicos e seus contatos, qualificam licitações, precificam propostas, participam de sessões de licitação e gerenciam os contratos que resultam delas.
+Esta empresa vende software para órgãos públicos no Brasil, e quem usa o sistema são as próprias equipes dela: vendas, pré-vendas, jurídico, financeiro, técnico e administrativo. Elas acompanham os órgãos e seus contatos, escolhem de quais licitações participar, calculam o preço das propostas, disputam as sessões de lances e cuidam dos contratos que saem delas.
 
-## O problema
-Vender para o governo segue a lei de licitações, não um pipeline de vendas genérico. Um negócio precisa passar por qualificação, decisão bid/no-bid, precificação, proposta, sessão de disputa, classificação, acompanhamento da adjudicação e contrato. Cada etapa tem seus próprios documentos, prazos e aprovações, e o trabalho de precificação era feito em planilhas. Quebrei a matriz de requisitos original em cerca de 160 requisitos atômicos e testáveis antes de escolher uma stack.
+Vender para o governo segue a lei de licitações, não um funil de vendas comum. Um negócio passa por qualificação, pela decisão de disputar ou não, por preço, proposta, sessão de disputa, classificação, adjudicação (quando o órgão declara oficialmente o vencedor e lhe atribui o objeto da licitação) e contrato. Cada etapa tem documentos, prazos e aprovações próprios, e o cálculo de preço era feito em planilhas.
 
-## O que construí
-- O repositório de planejamento: detalhamento dos requisitos, modelo de dados, matriz de papéis e alçadas, roadmap em fases, critérios de aceite e runbooks de lançamento/rollback.
-- Uma API Rails 8 cobrindo órgãos públicos e contatos, leads, pontuação de qualificação, oportunidades, cenários de precificação, propostas e sessões de disputa com lances.
-- As etapas posteriores na mesma API: classificação, acompanhamento da adjudicação (atas de registro de preços, ordens de compra), contratos e aditivos, e dashboards com exportação em CSV/XLSX/PDF.
-- Um motor de precificação com composição de custos, impostos, markup, cálculo reverso, preço mínimo, detecção de preço abaixo do custo e projeção de reajuste contratual.
-- Hardening da autenticação: JWT apenas no header `Authorization`, bloqueio de conta, rate limiting de login e MFA TOTP para usuários que podem aprovar.
-- Jobs em segundo plano com GoodJob para alertas de prazo e para sincronização com PNCP, Compras.gov.br, Portal da Transparência e TCU. Todas as sincronizações ficam desligadas por padrão atrás de flags de ambiente.
+## O que eu fiz
+Trabalhei sozinho no projeto, do planejamento ao servidor. Antes de escolher qualquer tecnologia, quebrei a lista de requisitos original em cerca de 160 requisitos pequenos e testáveis.
 
-## Arquitetura
-O sistema tem um repositório de planejamento que é a fonte da verdade para as decisões e um backend Rails somente API. Uma single-page app separada consome a API por meio de um contrato OpenAPI gerado a partir das request specs do RSpec (rswag).
-- **API:** PostgreSQL, Devise + devise-jwt, policies do Pundit por recurso, AASM em `Oportunidade`, serializers Alba, Active Storage no S3 e GoodJob para jobs e cron no Postgres, então não há Redis.
-- **Deploy:** uma configuração do Kamal com papéis web e de jobs separados atrás de um proxy TLS.
+- O planejamento: requisitos detalhados, modelo de dados, quem pode fazer o quê e aprovar até quanto, um roteiro em fases, critérios de aceite e roteiros passo a passo para pôr o sistema no ar e para voltar à versão anterior se algo der errado.
+- O servidor em Ruby on Rails, cobrindo órgãos e contatos, possíveis negócios com uma pontuação que indica quais valem o esforço, oportunidades, cenários de preço, propostas e sessões de disputa com lances.
+- As etapas depois da disputa: classificação, acompanhamento da adjudicação (as atas de registro de preços, documentos em que o órgão registra os preços vencedores para compras futuras, e as ordens de compra), contratos e aditivos, e painéis com exportação para planilha e PDF.
+- O cálculo de preço: composição de custos, impostos, markup (o acréscimo sobre o custo), cálculo a partir do preço desejado, preço mínimo, aviso de preço abaixo do custo e projeção de reajuste do contrato.
+- Segurança no login: bloqueio depois de erros repetidos, limite de tentativas e código de autenticador no celular para quem aprova valores.
+- Alertas automáticos de prazo e a busca de dados no PNCP, no Compras.gov.br, no Portal da Transparência e no TCU, as fontes públicas de licitações e contratos. Cada busca fica desligada até alguém ativar.
+- A documentação da API, gerada pelos próprios testes, para não ficar desatualizada.
 
-## Decisões-chave
-**Dois tipos de acesso, mantidos separados.** Cada usuário tem um papel funcional (em quais módulos trabalha) e uma alçada de aprovação (quais faixas de valor e margem pode aprovar). Regras fixas no código como "só diretores aprovam X" são evitadas. As faixas de alçada ficam em uma tabela `regras_alcada`, então mudar uma faixa não exige deploy.
+## Decisões
+**Separar o que a pessoa faz do quanto ela aprova.** Cada usuário tem uma função (em quais partes do sistema trabalha) e uma alçada (até que valor e margem pode aprovar). Evitei regras fixas no código, como "só diretor aprova". As faixas ficam em dados, e mudar uma faixa não exige versão nova.
 
-**Permissões calculadas no backend, em duas camadas.** As permissões gerais vêm uma vez com `/me`. As permissões por registro vêm no JSON de cada registro como `permitted_actions`, calculadas pelo Pundit. Os clientes apenas as leem para decidir o que mostrar; o Pundit as aplica em toda requisição.
+**O servidor decide as permissões.** As telas recebem do servidor o que o usuário pode fazer em cada registro e só usam isso para mostrar ou esconder botões. A conferência de verdade acontece no servidor, a cada ação. E quem não faz parte de uma venda nem fica sabendo que ela existe.
 
-**Guardas nas transições do funil.** Cada mudança de etapa no funil AASM verifica antes uma condição de negócio. Por exemplo, uma proposta precisa de um cenário de precificação aprovado, e uma disputa precisa de uma proposta aprovada. Usuários fora da carteira de um negócio recebem 404 em vez de 403.
+**Cada etapa tem sua regra de passagem.** Antes de mudar de etapa, o sistema confere uma condição de negócio. Uma proposta precisa de um preço aprovado, e uma disputa precisa de uma proposta aprovada.
 
-**Risco externo isolado na última fase.** O roadmap torna o sistema totalmente utilizável com entrada manual de dados antes que qualquer API do governo seja ligada, porque essas fontes foram verificadas manualmente e se mostraram instáveis ou incompletas.
+**Os portais do governo entram por último.** O roteiro deixa o sistema inteiro utilizável com dados digitados à mão antes de ligar qualquer portal do governo. Essas fontes foram conferidas manualmente e se mostraram instáveis ou incompletas.
 
-**Construir uma assinatura eletrônica simples internamente.** Uma `Signature` polimórfica armazena um hash SHA-256 gerado no servidor, o signatário, o horário do servidor e a versão do texto de consentimento, com uma página pública de verificação. Seu limite legal (assinatura simples, não qualificada) é mostrado na UI.
+**Assinatura eletrônica própria, com o limite legal à vista.** Cada assinatura guarda um código calculado a partir do conteúdo do documento, que muda se o documento for alterado, quem assinou, a hora do servidor e a versão do texto de consentimento, e qualquer pessoa pode conferir numa página pública. A tela deixa claro o limite legal: é uma assinatura simples, não a qualificada com certificado digital.
+
+## Onde está hoje
+Está em desenvolvimento.

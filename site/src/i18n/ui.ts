@@ -48,27 +48,32 @@ const en = {
   } as Record<string, string>,
   hero: {
     tagline: 'Full Stack Developer · Specialist in software for ISPs',
-    lead: 'I build web platforms, business systems and websites, from Ruby on Rails and Elixir APIs to Vue 3 and TypeScript interfaces. My specialty is software for internet service providers: from SNMP on the OLT to the screen in the NOC.',
+    lead: "I build web platforms, business systems and websites, from Ruby on Rails and Elixir APIs to Vue 3 and TypeScript interfaces. My specialty is software for internet service providers: systems that switch on and monitor every customer's fiber and show the network on a map to the team that looks after it.",
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brazil',
     cta: 'See my work',
   },
   selected: {
     title: 'Selected work',
-    lead: (n: number) => `${n} case ${n === 1 ? 'study' : 'studies'} picked from the areas I work in.`,
+    lead: (_n: number) => 'A few highlights: software for internet providers, business systems, websites and a personal project.',
     all: (n: number) => `All case studies (${n})`,
   },
   about: {
-    title: 'About',
+    title: 'About me',
     bullets: [
-      'I build everything from APIs and internal dashboards to public websites: multi-tenant platforms, NFS-e invoice issuing, a B2G sales CRM and websites for local businesses.',
+      'I build everything from APIs and internal dashboards to public websites: platforms that serve several companies from one installation, NFS-e invoice issuing, a B2G sales CRM and websites for local businesses.',
       'I work across the stack: Ruby on Rails APIs, Elixir/OTP services, Python microservices and Vue 3 / React frontends in TypeScript.',
       'My specialty is software for ISPs: GPON provisioning and OLT/ONT telemetry, fiber plant topology, a NOC network map integrated with Zabbix, DNS and RADIUS.',
       'I integrate with systems that are hard to talk to: network equipment over SNMP and SSH, Zabbix, the municipal and national NFS-e systems and public procurement APIs.',
       'I ship things people can install: Docker images on GHCR, one-command production installers and CI on GitHub Actions.',
-      "I care about honest data: if a value doesn't exist, the screen says so instead of making up a number.",
       'In my spare time I build Questbound, an offline-first virtual tabletop for RPGs in Rust + Tauri + Vue.',
     ],
-    education: 'Technologist degree in Systems Analysis and Development (ADS)',
+    education: 'Systems Analysis and Development (ADS)',
+    // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
+    body: [
+      "I'm a full stack developer based in Brasília. I grew up in front of a computer, studied Graphic Design and then Systems Analysis and Development. My first job was as a NOC assistant at an internet provider, where I put what I was learning in class to work, and after a few months in IT I moved into development.",
+      'At one company I designed and built systems on my own, at a consultancy I learned to ship software faster and with fewer mistakes, and in my current job I develop with several AI agents.',
+      "I like network problems, the kind that make me study a protocol and read the manufacturer's documentation. Before I code, I write the specification and the tests, and I document the whole way through. Outside work, I read, listen to music and build Questbound, a friend's idea.",
+    ],
     focus: [
       ['Network & Telecom', 'GPON/OLT provisioning over SNMP, Zabbix integration, DNS (Knot, BIND, RPZ) and FreeRADIUS'],
       ['Backend', 'Ruby on Rails APIs, Elixir/OTP services with Oban, FastAPI/Flask microservices, PostgreSQL'],
@@ -78,14 +83,13 @@ const en = {
     ] as [string, string][],
   },
   pipeline: {
-    title: 'From the OLT to the NOC',
-    lead: "The path most of my work lives on: from the fiber to the operator's screen.",
+    title: 'Software for internet providers',
+    lead: 'Four separate products I built, each for a different part of running a provider.',
     steps: [
-      { n: '01', stage: 'SOURCE', title: 'OLT / ONT', detail: 'GPON · SNMP' },
-      { n: '02', stage: 'COLLECT', title: 'Elixir/OTP + Oban', detail: 'provisioning · telemetry' },
-      { n: '03', stage: 'MONITOR', title: 'Zabbix', detail: 'live status · traffic' },
-      { n: '04', stage: 'SERVE', title: 'Rails', detail: 'APIs · multi-tenant' },
-      { n: '05', stage: 'OPERATE', title: 'NOC map', detail: 'Vue 3 + TypeScript' },
+      { stage: 'ACTIVATION', title: 'OLT System', detail: "switches on each customer's fiber" },
+      { stage: 'MONITORING', title: 'NOC map', detail: 'the network on a map, live' },
+      { stage: 'DNS', title: 'Managed DNS', detail: 'ready-made DNS for providers' },
+      { stage: 'ACCESS', title: 'RadiusHub', detail: 'who gets into the network' },
     ],
   },
   principles: {
@@ -94,11 +98,23 @@ const en = {
     window: 'principles',
     command: 'cat principles.txt',
     lines: [
-      'Never fabricate data: an honest empty state beats a fake number.',
-      'Scalable by default: pagination, queues and indexes from day one.',
-      'Architecture decisions become ADRs, not hallway memory.',
-      'Validate against real equipment, not just a green test.',
+      'Specification and tests before the code.',
+      'Architecture decisions are written down, along with the reason.',
+      'Documentation from start to finish: from the requirements conversation to the API docs.',
+      'Never make up data: when a value does not exist, the screen says so.',
     ],
+  },
+  // 'How I use AI' section; renders only when title and body are filled in all three locales
+  ai: {
+    title: 'How I use AI',
+    lead: 'What AI does in my work and what stays with me.',
+    body: [
+      'At work I use Claude Code and Maestri, where I coordinate several AI agents, mostly to generate code and documentation. GPT only comes in to make images for personal projects.',
+      'I review everything the AI delivers. Since I write the tests before the code, the tests are what help me check what it did. Decisions, deployment and talking to clients stay with me.',
+      'Once I gave the AI access to the same branch that was going to production, and I had to debug and fix the errors by hand. Since then, I keep what the AI touches separate from what is in production.',
+      'I tell clients that I use AI. The reason is simple: I would rather spend my time studying architecture, design patterns and requirements gathering than syntax.',
+    ] as string[],
+    example: { label: '', text: '' },
   },
   stack: {
     title: 'Tech stack',
@@ -133,7 +149,7 @@ const en = {
       category ? `Showing ${n} case ${n === 1 ? 'study' : 'studies'} in ${category}` : `Showing all ${n} case studies`,
   },
   case: {
-    facts: { role: 'Role', period: 'Period', client: 'Client', status: 'Status', live: 'Live' },
+    facts: { role: 'Role', period: 'Period', client: 'Client', status: 'Status', live: 'Live', present: 'present' },
     highlights: 'Highlights',
     screens: 'Screens',
     fictitious: 'Captured locally with fictitious data.',
@@ -145,7 +161,7 @@ const en = {
   notFound: {
     prompt: '$ ping /this-page',
     title: 'ONT not found.',
-    lead: 'This page is not on the network. Honest empty state: nothing here, and nothing made up to fill the space.',
+    lead: 'This page is not on the network. Head back home or take a look at the work.',
     home: 'Back to home',
     work: 'Browse the work',
   },
@@ -199,27 +215,32 @@ const ptBr: Dict = {
   },
   hero: {
     tagline: 'Desenvolvedor Full Stack · Especialista em software para provedores',
-    lead: 'Construo plataformas web, sistemas de negócio e sites, de APIs em Ruby on Rails e Elixir a interfaces em Vue 3 e TypeScript. Minha especialidade é software para provedores de internet: do SNMP na OLT até a tela do NOC.',
+    lead: 'Construo plataformas web, sistemas de negócio e sites, de APIs em Ruby on Rails e Elixir a interfaces em Vue 3 e TypeScript. Minha especialidade é software para provedores de internet: sistemas que ativam e monitoram a fibra de cada cliente e mostram a rede num mapa para a equipe que cuida dela.',
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brasil',
     cta: 'Ver meus trabalhos',
   },
   selected: {
     title: 'Trabalhos selecionados',
-    lead: (n) => `${n} ${n === 1 ? 'estudo de caso escolhido' : 'estudos de caso escolhidos'} entre as áreas em que trabalho.`,
+    lead: (_n) => 'Alguns destaques: software para provedores de internet, sistemas de negócio, sites e um projeto pessoal.',
     all: (n) => `Todos os estudos de caso (${n})`,
   },
   about: {
-    title: 'Sobre',
+    title: 'Sobre mim',
     bullets: [
-      'Construo de APIs e painéis internos a sites públicos: plataformas multi-tenant, emissão de NFS-e, um CRM de vendas B2G e sites para negócios locais.',
+      'Construo de APIs e painéis internos a sites públicos: plataformas que atendem várias empresas numa mesma instalação, emissão de NFS-e, um CRM de vendas B2G e sites para negócios locais.',
       'Trabalho em toda a stack: APIs em Ruby on Rails, serviços em Elixir/OTP, microsserviços em Python e frontends em Vue 3 / React com TypeScript.',
       'Minha especialidade é software para provedores de internet: provisionamento GPON e telemetria de OLT/ONT, topologia da rede de fibra, mapa de rede do NOC integrado ao Zabbix, DNS e RADIUS.',
       'Integro com sistemas difíceis: equipamentos de rede via SNMP e SSH, o Zabbix, os sistemas de NFS-e municipais e nacional e APIs de compras públicas.',
       'Entrego coisas que dá para instalar: imagens Docker no GHCR, instaladores de produção com um só comando e CI no GitHub Actions.',
-      'Me importo com dados honestos: se um valor não existe, a tela diz isso em vez de inventar um número.',
       'No tempo livre, construo o Questbound, uma mesa virtual offline-first para RPG em Rust + Tauri + Vue.',
     ],
-    education: 'Tecnólogo em Análise e Desenvolvimento de Sistemas (ADS)',
+    education: 'Análise e Desenvolvimento de Sistemas (ADS)',
+    // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
+    body: [
+      'Sou desenvolvedor full stack em Brasília. Cresci na frente do computador, estudei Design Gráfico e depois Análise e Desenvolvimento de Sistemas. Meu primeiro emprego foi como assistente de NOC num provedor, onde eu aplicava o que aprendia no curso, e depois de alguns meses no TI passei para o desenvolvimento.',
+      'Numa empresa, projetei e construí sistemas sozinho; numa consultoria, aprendi a colocar software no ar com mais rapidez e menos erro; e no trabalho atual desenvolvo com vários agentes de IA.',
+      'Gosto de problemas de rede, daqueles que me fazem estudar um protocolo e ler a documentação do fabricante. Antes de programar, escrevo a especificação e os testes, e documento o caminho todo. Fora do trabalho, leio, ouço música e desenvolvo o Questbound, ideia de um amigo.',
+    ],
     focus: [
       ['Redes e Telecom', 'Provisionamento GPON/OLT via SNMP, integração com Zabbix, DNS (Knot, BIND, RPZ) e FreeRADIUS'],
       ['Backend', 'APIs em Ruby on Rails, serviços Elixir/OTP com Oban, microsserviços FastAPI/Flask, PostgreSQL'],
@@ -229,14 +250,13 @@ const ptBr: Dict = {
     ],
   },
   pipeline: {
-    title: 'Da OLT ao NOC',
-    lead: 'O caminho onde vive a maior parte do meu trabalho: da fibra até a tela do operador.',
+    title: 'Software para provedores',
+    lead: 'Quatro produtos separados que construí, cada um para uma parte diferente da operação de um provedor.',
     steps: [
-      { n: '01', stage: 'ORIGEM', title: 'OLT / ONT', detail: 'GPON · SNMP' },
-      { n: '02', stage: 'COLETA', title: 'Elixir/OTP + Oban', detail: 'provisionamento · telemetria' },
-      { n: '03', stage: 'MONITORA', title: 'Zabbix', detail: 'status ao vivo · tráfego' },
-      { n: '04', stage: 'SERVE', title: 'Rails', detail: 'APIs · multi-tenant' },
-      { n: '05', stage: 'OPERA', title: 'Mapa do NOC', detail: 'Vue 3 + TypeScript' },
+      { stage: 'ATIVAÇÃO', title: 'OLT System', detail: 'liga a fibra de cada cliente' },
+      { stage: 'MONITORAMENTO', title: 'Mapa do NOC', detail: 'a rede num mapa, ao vivo' },
+      { stage: 'DNS', title: 'DNS gerenciado', detail: 'DNS pronto para provedores' },
+      { stage: 'ACESSO', title: 'RadiusHub', detail: 'quem entra na rede' },
     ],
   },
   principles: {
@@ -245,11 +265,23 @@ const ptBr: Dict = {
     window: 'princípios',
     command: 'cat principios.txt',
     lines: [
-      'Nunca inventar dados: um estado vazio honesto vale mais que um número falso.',
-      'Escalável por padrão: paginação, filas e índices desde o primeiro dia.',
-      'Decisões de arquitetura viram ADRs, não memória de corredor.',
-      'Validar contra equipamento real, não só um teste verde.',
+      'Especificação e testes antes do código.',
+      'Decisões de arquitetura ficam por escrito, junto com o motivo.',
+      'Documentação do começo ao fim: da conversa sobre requisitos à documentação da API.',
+      'Nunca inventar dados: quando um valor não existe, a tela diz isso.',
     ],
+  },
+  // 'How I use AI' section; renders only when title and body are filled in all three locales
+  ai: {
+    title: 'Como eu uso IA',
+    lead: 'O que a IA faz no meu trabalho e o que fica comigo.',
+    body: [
+      'No trabalho, uso o Claude Code e o Maestri, onde coordeno vários agentes de IA, principalmente para gerar código e documentação. O GPT entra só para fazer imagens em projetos pessoais.',
+      'Reviso tudo o que a IA entrega. Como escrevo os testes antes do código, são eles que me ajudam a conferir o que ela fez. Decisões, deploy e conversa com cliente ficam comigo.',
+      'Uma vez deixei a IA com acesso à mesma branch que ia para produção e tive de depurar e corrigir os erros à mão. Desde então, mantenho o que a IA mexe separado do que está em produção.',
+      'Aviso aos clientes que uso IA. O motivo é simples: prefiro gastar meu tempo estudando arquitetura, padrões de projeto e levantamento de requisitos a estudar sintaxe.',
+    ],
+    example: { label: '', text: '' },
   },
   stack: {
     title: 'Stack técnica',
@@ -281,7 +313,7 @@ const ptBr: Dict = {
       category ? `Mostrando ${n} ${n === 1 ? 'estudo de caso' : 'estudos de caso'} em ${category}` : `Mostrando todos os ${n} estudos de caso`,
   },
   case: {
-    facts: { role: 'Papel', period: 'Período', client: 'Cliente', status: 'Status', live: 'No ar' },
+    facts: { role: 'Papel', period: 'Período', client: 'Cliente', status: 'Status', live: 'No ar', present: 'até hoje' },
     highlights: 'Destaques',
     screens: 'Telas',
     fictitious: 'Capturadas localmente com dados fictícios.',
@@ -293,7 +325,7 @@ const ptBr: Dict = {
   notFound: {
     prompt: '$ ping /esta-pagina',
     title: 'ONT não encontrada.',
-    lead: 'Esta página não está na rede. Estado vazio honesto: nada aqui, e nada inventado para preencher o espaço.',
+    lead: 'Esta página não está na rede. Volte ao início ou veja os trabalhos.',
     home: 'Voltar ao início',
     work: 'Ver os trabalhos',
   },
@@ -345,27 +377,32 @@ const es: Dict = {
   },
   hero: {
     tagline: 'Desarrollador Full Stack · Especialista en software para proveedores',
-    lead: 'Construyo plataformas web, sistemas de negocio y sitios web, desde APIs en Ruby on Rails y Elixir hasta interfaces en Vue 3 y TypeScript. Mi especialidad es el software para proveedores de internet: desde el SNMP en la OLT hasta la pantalla del NOC.',
-    meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brasil',
+    lead: 'Construyo plataformas web, sistemas de negocio y sitios web, desde APIs en Ruby on Rails y Elixir hasta interfaces en Vue 3 y TypeScript. Mi especialidad es el software para proveedores de internet: sistemas que activan y monitorean la fibra de cada cliente y muestran la red en un mapa al equipo que la cuida.',
+    meta: 'Elixir · Ruby · TypeScript · Vue | Brasilia, DF, Brasil',
     cta: 'Ver mis trabajos',
   },
   selected: {
     title: 'Trabajos destacados',
-    lead: (n) => `${n} ${n === 1 ? 'caso de estudio elegido' : 'casos de estudio elegidos'} entre las áreas en las que trabajo.`,
+    lead: (_n) => 'Algunos destacados: software para proveedores de internet, sistemas de negocio, sitios web y un proyecto personal.',
     all: (n) => `Todos los casos de estudio (${n})`,
   },
   about: {
     title: 'Sobre mí',
     bullets: [
-      'Construyo desde APIs y paneles internos hasta sitios públicos: plataformas multi-tenant, emisión de NFS-e, un CRM de ventas B2G y sitios web para negocios locales.',
+      'Construyo desde APIs y paneles internos hasta sitios públicos: plataformas que atienden a varias empresas en una misma instalación, emisión de NFS-e, un CRM de ventas B2G y sitios web para negocios locales.',
       'Trabajo en todo el stack: APIs en Ruby on Rails, servicios en Elixir/OTP, microservicios en Python y frontends en Vue 3 / React con TypeScript.',
       'Mi especialidad es el software para proveedores de internet: aprovisionamiento GPON y telemetría de OLT/ONT, topología de la red de fibra, mapa de red del NOC integrado con Zabbix, DNS y RADIUS.',
       'Integro con sistemas difíciles: equipos de red vía SNMP y SSH, Zabbix, los sistemas de NFS-e municipales y nacional y APIs de compras públicas.',
       'Entrego cosas que se pueden instalar: imágenes Docker en GHCR, instaladores de producción con un solo comando y CI en GitHub Actions.',
-      'Me importan los datos honestos: si un valor no existe, la pantalla lo dice en lugar de inventar un número.',
       'En mi tiempo libre construyo Questbound, una mesa virtual offline-first para juegos de rol en Rust + Tauri + Vue.',
     ],
-    education: 'Tecnólogo en Análisis y Desarrollo de Sistemas (ADS)',
+    education: 'Análisis y Desarrollo de Sistemas (ADS)',
+    // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
+    body: [
+      'Soy desarrollador full stack en Brasilia. Crecí frente a la computadora, estudié Diseño Gráfico y después Análisis y Desarrollo de Sistemas. Mi primer trabajo fue como asistente de NOC en un proveedor de internet, donde aplicaba lo que iba aprendiendo en la carrera, y después de unos meses en el área de TI pasé al desarrollo.',
+      'En una empresa diseñé y construí sistemas por mi cuenta, en una consultora aprendí a poner software en producción más rápido y con menos errores, y en mi trabajo actual desarrollo con varios agentes de IA.',
+      'Me gustan los problemas de red, de los que me obligan a estudiar un protocolo y leer la documentación del fabricante. Antes de programar, escribo la especificación y las pruebas, y documento todo el camino. Fuera del trabajo, leo, escucho música y desarrollo Questbound, una idea de un amigo.',
+    ],
     focus: [
       ['Redes y Telecom', 'Aprovisionamiento GPON/OLT vía SNMP, integración con Zabbix, DNS (Knot, BIND, RPZ) y FreeRADIUS'],
       ['Backend', 'APIs en Ruby on Rails, servicios Elixir/OTP con Oban, microservicios FastAPI/Flask, PostgreSQL'],
@@ -375,14 +412,13 @@ const es: Dict = {
     ],
   },
   pipeline: {
-    title: 'De la OLT al NOC',
-    lead: 'El camino donde vive la mayor parte de mi trabajo: de la fibra a la pantalla del operador.',
+    title: 'Software para proveedores',
+    lead: 'Cuatro productos separados que construí, cada uno para una parte distinta de la operación de un proveedor.',
     steps: [
-      { n: '01', stage: 'ORIGEN', title: 'OLT / ONT', detail: 'GPON · SNMP' },
-      { n: '02', stage: 'RECOLECTA', title: 'Elixir/OTP + Oban', detail: 'aprovisionamiento · telemetría' },
-      { n: '03', stage: 'MONITOREA', title: 'Zabbix', detail: 'estado en vivo · tráfico' },
-      { n: '04', stage: 'SIRVE', title: 'Rails', detail: 'APIs · multi-tenant' },
-      { n: '05', stage: 'OPERA', title: 'Mapa del NOC', detail: 'Vue 3 + TypeScript' },
+      { stage: 'ACTIVACIÓN', title: 'OLT System', detail: 'activa la fibra de cada cliente' },
+      { stage: 'MONITOREO', title: 'Mapa del NOC', detail: 'la red en un mapa, en vivo' },
+      { stage: 'DNS', title: 'DNS gestionado', detail: 'DNS listo para proveedores' },
+      { stage: 'ACCESO', title: 'RadiusHub', detail: 'quién entra a la red' },
     ],
   },
   principles: {
@@ -391,11 +427,23 @@ const es: Dict = {
     window: 'principios',
     command: 'cat principios.txt',
     lines: [
-      'Nunca inventar datos: un estado vacío honesto vale más que un número falso.',
-      'Escalable por defecto: paginación, colas e índices desde el primer día.',
-      'Las decisiones de arquitectura se vuelven ADRs, no memoria de pasillo.',
-      'Validar contra equipos reales, no solo con una prueba en verde.',
+      'Especificación y pruebas antes del código.',
+      'Las decisiones de arquitectura quedan por escrito, junto con el motivo.',
+      'Documentación de principio a fin: de la conversación sobre requisitos a la documentación de la API.',
+      'Nunca inventar datos: cuando un valor no existe, la pantalla lo dice.',
     ],
+  },
+  // 'How I use AI' section; renders only when title and body are filled in all three locales
+  ai: {
+    title: 'Cómo uso la IA',
+    lead: 'Lo que la IA hace en mi trabajo y lo que no delego.',
+    body: [
+      'En el trabajo uso Claude Code y Maestri, donde coordino varios agentes de IA, sobre todo para generar código y documentación. GPT solo entra para hacer imágenes en proyectos personales.',
+      'Reviso todo lo que entrega la IA. Como escribo las pruebas antes del código, son ellas las que me ayudan a verificar lo que hizo. Las decisiones, el deploy y la conversación con el cliente quedan en mis manos.',
+      'Una vez le di a la IA acceso a la misma rama que iba a producción y tuve que depurar y corregir los errores a mano. Desde entonces, mantengo lo que toca la IA separado de lo que está en producción.',
+      'Les aviso a los clientes que uso IA. El motivo es simple: prefiero dedicar mi tiempo a estudiar arquitectura, patrones de diseño y levantamiento de requisitos antes que sintaxis.',
+    ],
+    example: { label: '', text: '' },
   },
   stack: {
     title: 'Stack técnico',
@@ -414,7 +462,7 @@ const es: Dict = {
   footer: {
     quote: 'Si la ONT está en línea y las pruebas están en verde, el café está bien merecido.',
     lights: ['ONT en línea', 'pruebas pasando', 'café merecido'],
-    place: 'Diego Costa Lima · Brasília, DF, Brasil',
+    place: 'Diego Costa Lima · Brasilia, DF, Brasil',
   },
   work: {
     home: 'Inicio',
@@ -427,7 +475,7 @@ const es: Dict = {
       category ? `Mostrando ${n} ${n === 1 ? 'caso de estudio' : 'casos de estudio'} en ${category}` : `Mostrando los ${n} casos de estudio`,
   },
   case: {
-    facts: { role: 'Rol', period: 'Período', client: 'Cliente', status: 'Estado', live: 'En línea' },
+    facts: { role: 'Rol', period: 'Período', client: 'Cliente', status: 'Estado', live: 'En línea', present: 'actualidad' },
     highlights: 'Destacados',
     screens: 'Pantallas',
     fictitious: 'Capturadas localmente con datos ficticios.',
@@ -439,7 +487,7 @@ const es: Dict = {
   notFound: {
     prompt: '$ ping /esta-pagina',
     title: 'ONT no encontrada.',
-    lead: 'Esta página no está en la red. Estado vacío honesto: nada aquí, y nada inventado para llenar el espacio.',
+    lead: 'Esta página no está en la red. Vuelve al inicio o mira los trabajos.',
     home: 'Volver al inicio',
     work: 'Ver los trabajos',
   },

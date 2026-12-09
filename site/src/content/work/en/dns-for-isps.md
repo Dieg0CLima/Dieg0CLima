@@ -1,33 +1,39 @@
 ---
-title: "FB DNS: managed Knot DNS for ISPs"
+title: "Managed DNS for ISPs"
 slug: "dns-for-isps"
 locale: "en"
 category: "Network & Telecom"
-summary: "A licensed, centrally managed DNS appliance for ISPs: Knot Resolver or Knot DNS nodes, a local admin UI, and a multi-tenant central."
-role: "Full-stack developer (central and local management layer)"
+summary: "DNS sold to internet providers as a ready-made product: each provider runs its own server, and a central system handles licenses and blocklists for all of them."
+role: "Sole developer"
 period: "2025-11 – 2026-10"
-client: "FB Consultoria"
+client: "A network consultancy"
 stack: ["Ruby on Rails", "FastAPI", "Vue 3", "PrimeVue", "Go", "Knot Resolver", "Knot DNS", "PostgreSQL", "Sidekiq", "Docker"]
 featured: false
 order: 3
 highlights:
-  - "Multi-tenant central that licenses installations through a signed handshake"
-  - "Per-node appliance API that runs Knot Resolver or Knot DNS (authoritative)"
-  - "Authoritative zones with AXFR/IXFR, NOTIFY, TSIG, ACLs and DNSSEC key rollover"
-  - "Front end that enables screens from runtime capabilities, not API versions"
-  - "One-file installer with dry-run, doctor, upgrade, backup, restore and rollback"
+  - "Each installation proves to the central system that it holds a valid license, and every license decision is recorded"
+  - "Each server's dashboard shows only what that server can do"
+  - "Only a small agent, with a closed list of commands, can touch the DNS server"
 screens: []
 ---
-## What it is
-A network consultancy sells DNS to regional internet providers as a packaged product. Each provider runs one or more DNS nodes on its own network, either as a recursive resolver for subscribers or as an authoritative server for its zones. The consultancy manages licences, resolver policy and RPZ blocklists for all of those providers from one central system.
+## Context
+DNS is the internet's directory: it turns a name, such as a website address, into the number of the server behind it. Every internet provider needs DNS servers. Some answer lookups from the provider's own subscribers; others hold the provider's own names.
 
-## How it was built
-Two tiers. The central tier is a Rails API with PostgreSQL and Sidekiq (scheduled RPZ sync and compliance jobs), with its own Vue admin UI. Every provider node runs a Docker stack in host network mode: the Knot engine, the Go local agent, the FastAPI local API and the Vue local front end. The local API talks to the central over HTTPS with an installation token. It reaches the Knot engine only through the agent.
+A network consultancy sells this DNS to regional providers as a ready-made product. Each provider runs one or more servers on its own network, and the consultancy manages everyone's licenses, server rules and domain blocklists from one place. The blocklists are applied in the DNS itself, in a format called RPZ.
 
-- **Central API (Rails 8):** tenants, users, licences, installations, bootstrap tokens, resolver configs, upstream resolvers and RPZ profiles/zones.
-- **Licensing:** handshake that evaluates licence state (active, grace period, suspended, revoked, expired), installation limits and a score-based machine fingerprint match, and records every decision as a licence event.
-- **Central front end (Vue 3, PrimeVue):** tenant details, users, resolver configs, the RPZ catalogue and an RPZ zone admin screen.
-- **Local API (FastAPI, SQLite):** a per-node appliance for bootstrap, local auth, resolver config apply/validate, RPZ, metrics, events, and authoritative zone management (primary/secondary zones, transfer profiles, NOTIFY, ACL policies, DNSSEC keys, DS export).
-- **Local front end (Vue 3):** typed DNS config form, Monaco editor, config diffs, dashboards and zone observability.
-- **Local agent (Go):** a minimal HTTP service that lets the local API restart containers and run allow-listed `kresctl`/`knotc` commands.
-- **Installer (bash):** `fb-dns-install.sh` with `install`, `doctor`, `upgrade`, `backup`, `restore` and `uninstall`, and the Compose files embedded in the script.
+## What I did
+I built both management layers on my own: the central one the consultancy uses, and the local one that runs at each provider. The DNS lookups themselves are answered by Knot, an open source server; the rest is mine:
+
+- The central system, in Ruby on Rails: customers, users, licenses, installations, server settings and the blocklist catalog, with automatic tasks that keep those lists in sync.
+- Licensing: when an installation connects, the central system checks whether the license is active, in its grace period, suspended, revoked or expired, whether the installation limit is respected and whether it is the same machine, through a scored comparison that tolerates small differences. Every decision is recorded.
+- The central dashboard, in Vue 3.
+- The local API, in Python, which runs on each provider server: first-time setup, local login, applying and checking the DNS configuration, blocklists, metrics, and management of the provider's own names, including secure copies between servers and DNS signing (DNSSEC) with regular key rotation.
+- The local dashboard, with a form for the DNS configuration, a text editor for those who prefer to write it by hand, a comparison between versions and charts.
+- The local agent, in Go, and a single-file installer that installs, checks, upgrades, takes and restores backups, rolls back and uninstalls.
+
+## Decisions
+**The DNS server sits behind an agent.** The local API never touches the DNS directly. It asks a small agent, which can only restart the services and run commands from a closed list. Even if the local API had a flaw, it could do nothing on the server beyond restarting the services and running the commands on the list.
+
+**One dashboard for servers on different versions.** Each server reports the features it has, and the dashboard shows only the matching screens, without needing to know which version of the system each provider has installed.
+
+**A license tied to the machine, with some tolerance.** The central system compares the machine with the registered one using a score, not an exact match, so a small difference does not break the license.
