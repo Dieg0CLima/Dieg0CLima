@@ -58,7 +58,7 @@ const en = {
     all: (n: number) => `All case studies (${n})`,
   },
   about: {
-    title: 'About',
+    title: 'About me',
     bullets: [
       'I build everything from APIs and internal dashboards to public websites: platforms that serve several companies from one installation, NFS-e invoice issuing, a B2G sales CRM and websites for local businesses.',
       'I work across the stack: Ruby on Rails APIs, Elixir/OTP services, Python microservices and Vue 3 / React frontends in TypeScript.',
@@ -225,7 +225,7 @@ const ptBr: Dict = {
     all: (n) => `Todos os estudos de caso (${n})`,
   },
   about: {
-    title: 'Sobre',
+    title: 'Sobre mim',
     bullets: [
       'Construo de APIs e painéis internos a sites públicos: plataformas que atendem várias empresas numa mesma instalação, emissão de NFS-e, um CRM de vendas B2G e sites para negócios locais.',
       'Trabalho em toda a stack: APIs em Ruby on Rails, serviços em Elixir/OTP, microsserviços em Python e frontends em Vue 3 / React com TypeScript.',
