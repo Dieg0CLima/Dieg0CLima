@@ -1,6 +1,6 @@
 ---
 // Separate products side by side, not a chain: an unordered list, no step numbers, every card styled alike.
-interface Step { n: string; stage: string; title: string; detail: string }
+interface Step { stage: string; title: string; detail: string }
 interface Props { steps: Step[] }
 const { steps } = Astro.props;
 ---
