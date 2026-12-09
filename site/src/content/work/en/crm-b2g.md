@@ -24,9 +24,9 @@ Selling to the government follows Brazil's public procurement law, not an ordina
 ## What I did
 I worked on the project alone, from the planning to the server. Before choosing any technology, I broke the original requirements list into about 160 small, testable requirements.
 
-- The planning: detailed requirements, data model, who can do what and approve up to how much, a phased roadmap, acceptance criteria, and launch and rollback runbooks.
-- The Ruby on Rails server, covering agencies and contacts, leads, qualification scores, opportunities, pricing scenarios, proposals and bidding sessions with bids.
-- The stages after bidding: ranking, award follow-up (price registration records and purchase orders), contracts and amendments, and dashboards that export to spreadsheet and PDF.
+- The planning: detailed requirements, data model, who can do what and approve up to how much, a phased roadmap, acceptance criteria, and step-by-step guides for putting the system live and for going back to the previous version if something goes wrong.
+- The Ruby on Rails server, covering agencies and contacts, potential deals with a score showing which are worth pursuing, opportunities, pricing scenarios, proposals and bidding sessions with bids.
+- The stages after bidding: ranking, award follow-up (price registration records, the documents in which the agency records the winning prices for future purchases, and purchase orders), contracts and amendments, and dashboards that export to spreadsheet and PDF.
 - Pricing: cost breakdown, taxes, markup (the amount added on top of cost), working back from a target price, minimum price, a warning for prices below cost and a projection of contract price adjustments.
 - Login security: lockout after repeated errors, attempt limits and an authenticator app code for anyone who approves amounts.
 - Automatic deadline alerts and data lookups in PNCP, Compras.gov.br, the Transparency Portal and TCU, the public sources for tenders and contracts. Each lookup stays off until someone turns it on.
@@ -41,7 +41,7 @@ I worked on the project alone, from the planning to the server. Before choosing 
 
 **The government portals come last.** The roadmap makes the whole system usable with hand-entered data before any government portal is switched on. Those sources were checked by hand and turned out to be unstable or incomplete.
 
-**A built-in e-signature, with the legal limit in plain view.** Each signature stores a fingerprint of the document, who signed, the server time and the version of the consent text, and anyone can check it on a public page. The screen states the legal limit: it is a simple signature, not the qualified kind backed by a digital certificate.
+**A built-in e-signature, with the legal limit in plain view.** Each signature stores a code computed from the document's content, which changes if the document is altered, who signed, the server time and the version of the consent text, and anyone can check it on a public page. The screen states the legal limit: it is a simple signature, not the qualified kind backed by a digital certificate.
 
 ## Where it stands
 In development.

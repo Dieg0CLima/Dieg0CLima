@@ -37,7 +37,7 @@ Reorganicé el servicio y construí lo que faltaba, del servidor a las pantallas
 
 **Un tipo nuevo de factura no toca las integraciones.** El sistema primero determina qué tipo de documento está emitiendo y recién entonces elige a qué sistema fiscal va. En la práctica, aceptar un tipo nuevo de factura no obliga a modificar las integraciones con los sistemas fiscales.
 
-El operador registra en pantalla de dónde vienen los datos. Las bases de datos, las planillas y el sistema de gestión se registran como fuentes, con una prueba de conexión. Las credenciales se guardan cifradas: se aceptan al registrarlas y nunca se vuelven a mostrar.
+**Fuentes de datos registradas en pantalla.** El operador elige de dónde vienen los datos. Las bases de datos, las planillas y el sistema de gestión se registran como fuentes, con una prueba de conexión. Las credenciales se guardan cifradas: se aceptan al registrarlas y nunca se vuelven a mostrar.
 
 **Una clave propia para cada integración.** La clave que usa el sistema de gestión vale solo para una empresa y un entorno. El sistema guarda solo una versión codificada de la clave, que no se puede revertir, así que ni quien acceda a la base de datos puede leerla. La clave limita los intentos fallidos y, cuando se reemplaza, la anterior sigue funcionando 7 días para que la integración no se corte en medio del cambio.
 

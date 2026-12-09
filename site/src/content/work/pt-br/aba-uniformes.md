@@ -46,7 +46,7 @@ Fiz o site sozinho, em Astro.
 
 **Testes antes do código.** Escrevi os testes no navegador, incluindo os de acessibilidade, a partir de cada requisito e antes da implementação.
 
-As fontes vão junto com o site, e a página não busca nada em servidores de outras empresas. A hospedagem também aplica as instruções de segurança que o navegador segue ao abrir o site.
+**Tudo servido pelo próprio site.** As fontes vão junto com o site, e a página não busca nada em servidores de outras empresas. A hospedagem também aplica as instruções de segurança que o navegador segue ao abrir o site.
 
 ## Onde está hoje
 Está em desenvolvimento.

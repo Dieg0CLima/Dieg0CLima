@@ -41,4 +41,4 @@ Fiz o site e o contador de cliques sozinho.
 ## Decisões
 **Venda pelo WhatsApp, sem loja online.** Num catálogo pequeno, carrinho, checkout e pagamento dariam muito trabalho para pouco uso. O site mostra os produtos e leva o cliente para a conversa com a loja, que fecha a venda por lá.
 
-Para saber quais produtos são vistos e quais levam a um clique no WhatsApp, preferi um contador próprio a uma ferramenta de análise de outra empresa. Ele responde a essas duas perguntas, e a página não carrega nenhum código de terceiros.
+**Um contador de cliques próprio.** Para saber quais produtos são vistos e quais levam a um clique no WhatsApp, preferi um contador próprio a uma ferramenta de análise de outra empresa. Ele responde a essas duas perguntas, e a página não carrega nenhum código de terceiros.

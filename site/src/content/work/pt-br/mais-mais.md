@@ -26,23 +26,23 @@ screens:
     mobile: true
 ---
 ## Contexto
-A Mais Mais é uma marca de provedor de internet que atende algumas cidades de uma mesma região. A marca mistura internet com estilo de vida, e o texto vende um Wi-Fi rápido e estável com personalidade. A página apresenta a marca, lista os planos (básico, turbo e empresarial) e leva o visitante ao contato, à área do cliente e à contratação.
+A Mais Mais é uma marca de provedor de internet que atende algumas cidades de uma mesma região. A marca mistura internet com estilo de vida, e o texto promete Wi-Fi rápido e estável. A página apresenta a marca, lista os planos (básico, turbo e empresarial) e leva o visitante ao contato, à área do cliente e à contratação.
 
 ## O que eu fiz
 Fiz o protótipo sozinho, em Nuxt 3.
 
 - Uma página única com menu e seções de abertura, produtos, sobre e contato.
 - O carrossel da abertura, feito do zero: troca de slides com transição suave, marcadores, botões de anterior e próximo, e um botão de pausa com um anel que avança a cada sete segundos e para quando o mouse passa por cima.
-- A escolha de cidade no menu, guardada num lugar comum para que outras seções possam usá-la.
+- A escolha de cidade no menu.
 - Uma seção animada que acompanha a rolagem.
-- As cores da marca e as fontes junto com o site.
+- As cores da marca, e as fontes incluídas no próprio site, sem buscá-las em outro servidor.
 
 ## Decisões
 **Um carrossel próprio.** Optei por um componente pequeno em vez de uma biblioteca de carrossel, para que o anel de progresso, a pausa com o mouse e o recomeço ao navegar manualmente funcionassem juntos.
 
-**A cidade num lugar comum.** A cidade escolhida não fica presa ao menu. Fica guardada onde as outras seções conseguem ler, para que a página possa mostrar planos e ofertas por cidade.
+**A cidade escolhida fica disponível para a página toda.** Ela não fica presa ao menu: as outras seções também conseguem lê-la, para que a página possa mostrar planos e ofertas de cada cidade.
 
-**Animação carregada só no navegador.** A página é montada no servidor sem a biblioteca de animação, que só é carregada quando a página chega ao navegador do visitante.
+**A página não depende da animação para aparecer.** A página chega pronta ao navegador, e a biblioteca de animação só é carregada depois, já no navegador do visitante.
 
 ## Onde está hoje
 É um protótipo.

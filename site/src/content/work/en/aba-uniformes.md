@@ -46,7 +46,7 @@ I built the site on my own, in Astro.
 
 **Tests before code.** I wrote the browser tests, accessibility checks included, from each requirement and before the implementation.
 
-Fonts ship with the site, and the page fetches nothing from other companies' servers. The hosting also applies the security instructions the browser follows when it opens the site.
+**Everything served by the site itself.** Fonts ship with the site, and the page fetches nothing from other companies' servers. The hosting also applies the security instructions the browser follows when it opens the site.
 
 ## Where it stands
 In development.

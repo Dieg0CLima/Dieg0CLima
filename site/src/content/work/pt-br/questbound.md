@@ -63,7 +63,7 @@ Faço tudo sozinho: o núcleo em Rust, a interface em Vue 3 e o app de computado
 
 **O que está escondido não chega aos jogadores.** Antes de mandar a imagem de uma cena para os jogadores, o computador do mestre pinta de preto o que ainda está escondido. Se por algum motivo não conseguir pintar, ele não manda a imagem. Mandar o mapa original revelaria tudo.
 
-As duas partes do app, o núcleo em Rust e a interface em TypeScript, são escritas em linguagens diferentes. As mensagens que elas trocam seguem um formato descrito num arquivo só, e uma verificação automática avisa quando um dos lados sai desse formato. Assim, uma mudança de um lado não quebra o outro sem que alguém perceba.
+**As duas metades do app não se desencontram.** As duas partes do app, o núcleo em Rust e a interface em TypeScript, são escritas em linguagens diferentes. As mensagens que elas trocam seguem um formato descrito num arquivo só, e uma verificação automática avisa quando um dos lados sai desse formato. Assim, uma mudança de um lado não quebra o outro sem que alguém perceba.
 
 **Convites que expiram.** O link de convite para uma sessão expira e pode ser revogado. Revogar um convite desconecta quem entrou com ele.
 

@@ -63,7 +63,7 @@ Hago todo yo: el núcleo en Rust, la interfaz en Vue 3 y la aplicación de escri
 
 **Lo que está oculto no llega a los jugadores.** Antes de enviar la imagen de una escena a los jugadores, la computadora del director pinta de negro lo que todavía está oculto. Si por algún motivo no puede pintarla, no envía la imagen. Enviar el mapa original revelaría todo.
 
-Las dos partes de la aplicación, el núcleo en Rust y la interfaz en TypeScript, están escritas en lenguajes distintos. Los mensajes que intercambian siguen un formato descrito en un único archivo, y una verificación automática avisa cuando alguno de los lados se aparta de él. Así, un cambio de un lado no rompe el otro sin que nadie lo note.
+**Las dos mitades de la aplicación no se desencuentran.** Las dos partes de la aplicación, el núcleo en Rust y la interfaz en TypeScript, están escritas en lenguajes distintos. Los mensajes que intercambian siguen un formato descrito en un único archivo, y una verificación automática avisa cuando alguno de los lados se aparta de él. Así, un cambio de un lado no rompe el otro sin que nadie lo note.
 
 **Invitaciones que vencen.** El enlace de invitación a una sesión vence y se puede revocar. Revocar una invitación desconecta a quien entró con ella.
 

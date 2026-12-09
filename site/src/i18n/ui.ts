@@ -54,7 +54,7 @@ const en = {
   },
   selected: {
     title: 'Selected work',
-    lead: (n: number) => `${n} case ${n === 1 ? 'study' : 'studies'} picked from the areas I work in.`,
+    lead: (_n: number) => 'A few highlights: software for internet providers, business systems, websites and a personal project.',
     all: (n: number) => `All case studies (${n})`,
   },
   about: {
@@ -82,10 +82,10 @@ const en = {
     title: 'Software for internet providers',
     lead: 'Four separate products I built, each for a different part of running a provider.',
     steps: [
-      { stage: 'ACTIVATION', title: 'OLT System', detail: 'Elixir · fiber' },
-      { stage: 'MONITORING', title: 'NOC map', detail: 'Rails · Zabbix' },
-      { stage: 'DNS', title: 'Managed DNS', detail: 'Rails · Knot' },
-      { stage: 'ACCESS', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
+      { stage: 'ACTIVATION', title: 'OLT System', detail: "switches on each customer's fiber" },
+      { stage: 'MONITORING', title: 'NOC map', detail: 'the network on a map, live' },
+      { stage: 'DNS', title: 'Managed DNS', detail: 'ready-made DNS for providers' },
+      { stage: 'ACCESS', title: 'RadiusHub', detail: 'who gets into the network' },
     ],
   },
   principles: {
@@ -105,7 +105,7 @@ const en = {
     title: 'How I use AI',
     lead: 'What AI does in my work and what stays with me.',
     body: [
-      'At work I use Claude Code and Maestri, mostly to generate code and documentation. GPT only comes in to make images for personal projects.',
+      'At work I use Claude Code and Maestri, where I coordinate several AI agents, mostly to generate code and documentation. GPT only comes in to make images for personal projects.',
       'I review everything the AI delivers. Since I write the tests before the code, the tests are what help me check what it did. Decisions, deployment and talking to clients stay with me.',
       'Once I gave the AI access to the same branch that was going to production, and I had to debug and fix the errors by hand. Since then, I keep what the AI touches separate from what is in production.',
       'I tell clients that I use AI. The reason is simple: I would rather spend my time studying architecture, design patterns and requirements gathering than syntax.',
@@ -217,7 +217,7 @@ const ptBr: Dict = {
   },
   selected: {
     title: 'Trabalhos selecionados',
-    lead: (n) => `${n} ${n === 1 ? 'estudo de caso escolhido' : 'estudos de caso escolhidos'} entre as áreas em que trabalho.`,
+    lead: (_n) => 'Alguns destaques: software para provedores de internet, sistemas de negócio, sites e um projeto pessoal.',
     all: (n) => `Todos os estudos de caso (${n})`,
   },
   about: {
@@ -245,10 +245,10 @@ const ptBr: Dict = {
     title: 'Software para provedores',
     lead: 'Quatro produtos separados que construí, cada um para uma parte diferente da operação de um provedor.',
     steps: [
-      { stage: 'ATIVAÇÃO', title: 'OLT System', detail: 'Elixir · fibra' },
-      { stage: 'MONITORAMENTO', title: 'Mapa do NOC', detail: 'Rails · Zabbix' },
-      { stage: 'DNS', title: 'DNS gerenciado', detail: 'Rails · Knot' },
-      { stage: 'ACESSO', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
+      { stage: 'ATIVAÇÃO', title: 'OLT System', detail: 'liga a fibra de cada cliente' },
+      { stage: 'MONITORAMENTO', title: 'Mapa do NOC', detail: 'a rede num mapa, ao vivo' },
+      { stage: 'DNS', title: 'DNS gerenciado', detail: 'DNS pronto para provedores' },
+      { stage: 'ACESSO', title: 'RadiusHub', detail: 'quem entra na rede' },
     ],
   },
   principles: {
@@ -268,7 +268,7 @@ const ptBr: Dict = {
     title: 'Como eu uso IA',
     lead: 'O que a IA faz no meu trabalho e o que fica comigo.',
     body: [
-      'No trabalho, uso o Claude Code e o Maestri, principalmente para gerar código e documentação. O GPT entra só para fazer imagens em projetos pessoais.',
+      'No trabalho, uso o Claude Code e o Maestri, onde coordeno vários agentes de IA, principalmente para gerar código e documentação. O GPT entra só para fazer imagens em projetos pessoais.',
       'Reviso tudo o que a IA entrega. Como escrevo os testes antes do código, são eles que me ajudam a conferir o que ela fez. Decisões, deploy e conversa com cliente ficam comigo.',
       'Uma vez deixei a IA com acesso à mesma branch que ia para produção e tive de depurar e corrigir os erros à mão. Desde então, mantenho o que a IA mexe separado do que está em produção.',
       'Aviso aos clientes que uso IA. O motivo é simples: prefiro gastar meu tempo estudando arquitetura, padrões de projeto e levantamento de requisitos a estudar sintaxe.',
@@ -375,7 +375,7 @@ const es: Dict = {
   },
   selected: {
     title: 'Trabajos destacados',
-    lead: (n) => `${n} ${n === 1 ? 'caso de estudio elegido' : 'casos de estudio elegidos'} entre las áreas en las que trabajo.`,
+    lead: (_n) => 'Algunos destacados: software para proveedores de internet, sistemas de negocio, sitios web y un proyecto personal.',
     all: (n) => `Todos los casos de estudio (${n})`,
   },
   about: {
@@ -403,10 +403,10 @@ const es: Dict = {
     title: 'Software para proveedores',
     lead: 'Cuatro productos separados que construí, cada uno para una parte distinta de la operación de un proveedor.',
     steps: [
-      { stage: 'ACTIVACIÓN', title: 'OLT System', detail: 'Elixir · fibra' },
-      { stage: 'MONITOREO', title: 'Mapa del NOC', detail: 'Rails · Zabbix' },
-      { stage: 'DNS', title: 'DNS gestionado', detail: 'Rails · Knot' },
-      { stage: 'ACCESO', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
+      { stage: 'ACTIVACIÓN', title: 'OLT System', detail: 'activa la fibra de cada cliente' },
+      { stage: 'MONITOREO', title: 'Mapa del NOC', detail: 'la red en un mapa, en vivo' },
+      { stage: 'DNS', title: 'DNS gestionado', detail: 'DNS listo para proveedores' },
+      { stage: 'ACCESO', title: 'RadiusHub', detail: 'quién entra a la red' },
     ],
   },
   principles: {
@@ -426,7 +426,7 @@ const es: Dict = {
     title: 'Cómo uso la IA',
     lead: 'Lo que la IA hace en mi trabajo y lo que no delego.',
     body: [
-      'En el trabajo uso Claude Code y Maestri, sobre todo para generar código y documentación. GPT solo entra para hacer imágenes en proyectos personales.',
+      'En el trabajo uso Claude Code y Maestri, donde coordino varios agentes de IA, sobre todo para generar código y documentación. GPT solo entra para hacer imágenes en proyectos personales.',
       'Reviso todo lo que entrega la IA. Como escribo las pruebas antes del código, son ellas las que me ayudan a verificar lo que hizo. Las decisiones, el deploy y la conversación con el cliente quedan en mis manos.',
       'Una vez le di a la IA acceso a la misma rama que iba a producción y tuve que depurar y corregir los errores a mano. Desde entonces, mantengo lo que toca la IA separado de lo que está en producción.',
       'Les aviso a los clientes que uso IA. El motivo es simple: prefiero dedicar mi tiempo a estudiar arquitectura, patrones de diseño y levantamiento de requisitos antes que sintaxis.',

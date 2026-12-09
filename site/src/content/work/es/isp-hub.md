@@ -26,12 +26,12 @@ Construí el prototipo solo: el servidor en Ruby on Rails, el panel en Vue 3 y l
 
 - Un motor que ejecuta las secuencias, como "alta completa", "análisis de crédito" o "llegada del técnico", en el momento o en segundo plano.
 - El reintento de un proceso que falló: retoma desde la primera etapa que no terminó, sin repetir las que salieron bien.
-- El seguimiento de la instalación: llegada y salida del técnico, confirmación del cliente, un botón de pánico para el cliente durante la visita, una nota para el técnico según el plazo acordado, fotos, prueba de velocidad, calificación del cliente y una serie de encuestas de satisfacción programadas.
-- Avisos firmados a otros sistemas, para que quien los recibe sepa que vienen del Hub.
+- El seguimiento de la instalación: llegada y salida del técnico, confirmación del cliente, un botón de pánico para que el cliente pida ayuda durante la visita, una nota de evaluación del técnico calculada según el cumplimiento del plazo acordado, fotos, prueba de velocidad, calificación del cliente y una serie de encuestas de satisfacción programadas.
+- Avisos automáticos a otros sistemas cuando un proceso avanza. Cada aviso va firmado con una clave acordada entre los dos sistemas, para que quien lo recibe sepa que viene realmente del Hub.
 - Secuencias de etapas que cada proveedor puede armar a su manera, a partir de una lista de etapas conocidas.
 - El panel, con cada secuencia dibujada como diagrama.
 - Un modo de simulación y un motor de conversación por chat, para mostrar cómo se atiende a un cliente nuevo de principio a fin.
-- Un sitio de documentación en portugués, con las decisiones de arquitectura y la referencia de la API. Cuando el código cambia, un proceso automático propone la actualización de la documentación.
+- Un sitio de documentación en portugués, con las decisiones de arquitectura y la referencia de la API. Cuando el código cambia, un proceso automático redacta una propuesta de actualización de la documentación, que queda esperando revisión antes de entrar.
 
 ## Decisiones
 **Un solo sistema, dividido en partes.** Elegí un único sistema organizado en partes separadas en lugar de varios servicios independientes. En esta etapa, varios servicios habrían salido demasiado caros de mantener.

@@ -26,12 +26,12 @@ Construí o protótipo sozinho: o servidor em Ruby on Rails, o painel em Vue 3 e
 
 - Um motor que executa as sequências, como "cadastro completo", "análise de crédito" ou "chegada do técnico", na hora ou em segundo plano.
 - A nova tentativa de um processo que falhou: ela retoma da primeira etapa que não terminou, sem repetir as que já deram certo.
-- O acompanhamento da instalação: chegada e saída do técnico, confirmação do cliente, um botão de pânico para o cliente durante a visita, uma nota para o técnico conforme o prazo combinado, fotos, teste de velocidade, avaliação do cliente e uma sequência de pesquisas de satisfação agendadas.
-- Avisos assinados para outros sistemas, para que o destino saiba que vieram mesmo do Hub.
+- O acompanhamento da instalação: chegada e saída do técnico, confirmação do cliente, um botão de pânico para o cliente pedir ajuda durante a visita, uma nota de avaliação do técnico calculada pelo cumprimento do prazo combinado, fotos, teste de velocidade, avaliação do cliente e uma sequência de pesquisas de satisfação agendadas.
+- Avisos automáticos para outros sistemas quando um processo avança. Cada aviso vai assinado com uma chave combinada entre os dois sistemas, para que quem recebe saiba que ele veio mesmo do Hub.
 - Sequências de etapas que cada provedor pode montar do seu jeito, a partir de uma lista de etapas conhecidas.
 - O painel, com o desenho de cada sequência em forma de diagrama.
 - Um modo de simulação e um motor de conversa por chat, para demonstrar o atendimento de um cliente novo do começo ao fim.
-- Um site de documentação em português, com as decisões de arquitetura e a referência da API. Quando o código muda, um processo automático propõe a atualização da documentação.
+- Um site de documentação em português, com as decisões de arquitetura e a referência da API. Quando o código muda, um processo automático escreve uma proposta de atualização da documentação, que fica esperando revisão antes de entrar.
 
 ## Decisões
 **Um sistema só, dividido em partes.** Optei por um único sistema organizado em partes separadas, em vez de vários serviços independentes. Nesse estágio, vários serviços sairiam caros demais para manter.

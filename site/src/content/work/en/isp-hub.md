@@ -26,12 +26,12 @@ I built the prototype alone: the Ruby on Rails server, the Vue 3 dashboard and t
 
 - An engine that runs the sequences, such as "full sign-up", "credit check" or "technician arrival", right away or in the background.
 - Retrying a failed process: it resumes from the first step that did not finish, without repeating the ones that worked.
-- Installation tracking: technician arrival and departure, customer confirmation, a panic button for the customer during the visit, a score for the technician based on the agreed deadline, photos, a speed test, the customer's rating and a series of scheduled satisfaction surveys.
-- Signed notifications to other systems, so the receiver knows they really came from the Hub.
+- Installation tracking: technician arrival and departure, customer confirmation, a panic button the customer can use to call for help during the visit, a rating for the technician worked out from whether the agreed deadline was met, photos, a speed test, the customer's rating and a series of scheduled satisfaction surveys.
+- Automatic notifications to other systems when a process moves forward. Each one is signed with a key shared by the two systems, so the receiver knows it really came from the Hub.
 - Step sequences each provider can put together its own way, from a list of known steps.
 - The dashboard, with each sequence drawn as a diagram.
 - A simulation mode and a chat engine, to demo how a new customer is served from start to finish.
-- A documentation site in Portuguese, with the architecture decisions and the API reference. When the code changes, an automated process proposes the documentation update.
+- A documentation site in Portuguese, with the architecture decisions and the API reference. When the code changes, an automated process drafts an update to the documentation, which waits for review before it goes in.
 
 ## Decisions
 **One system, split into parts.** I chose a single system split into separate parts over several independent services. At this stage, several services would have cost too much to run and maintain.

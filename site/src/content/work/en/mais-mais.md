@@ -26,23 +26,23 @@ screens:
     mobile: true
 ---
 ## Context
-Mais Mais is an internet provider brand that serves a few cities in one region. The brand blends internet with lifestyle, and its copy sells fast, stable Wi-Fi with personality. The page introduces the brand, lists its plans (basic, turbo and business) and leads visitors to contact, the customer area and sign-up.
+Mais Mais is an internet provider brand that serves a few cities in one region. The brand blends internet with lifestyle, and its copy promises fast, stable Wi-Fi. The page introduces the brand, lists its plans (basic, turbo and business) and leads visitors to contact, the customer area and sign-up.
 
 ## What I did
 I built the prototype on my own, in Nuxt 3.
 
 - A single page with a menu and opening, products, about and contact sections.
 - The opening carousel, built from scratch: slides that fade from one to the next, dots, previous and next buttons, and a pause button with a ring that moves on every seven seconds and stops when the mouse is over it.
-- The city picker in the menu, kept in a shared place so other sections can use it.
+- The city picker in the menu.
 - A section animated along with the scroll.
-- The brand colors, with the fonts shipped alongside the site.
+- The brand colors, and the fonts included in the site itself instead of fetched from another server.
 
 ## Decisions
 **A carousel of my own.** I chose a small component of my own over a carousel library, so the progress ring, pausing on hover and restarting after manual navigation would work together.
 
-**The city in a shared place.** The chosen city is not locked inside the menu. It is kept where other sections can read it, so the page can show plans and offers by city.
+**The chosen city is available to the whole page.** It is not locked inside the menu: the other sections can read it too, so the page can show the plans and offers for each city.
 
-**Animation loaded only in the browser.** The page is built on the server without the animation library, which only loads once the page reaches the visitor's browser.
+**The page does not need the animation to show up.** The page reaches the browser ready-made, and the animation library only loads afterwards, in the visitor's browser.
 
 ## Where it stands
 It is a prototype.

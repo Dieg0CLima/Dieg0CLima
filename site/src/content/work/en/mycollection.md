@@ -41,4 +41,4 @@ I built the site and the click counter on my own.
 ## Decisions
 **Selling through WhatsApp, with no online store.** For a small catalog, a cart, a checkout and payments would be a lot of work for little use. The site shows the products and takes the customer to a chat with the shop, which closes the sale there.
 
-To find out which products get viewed and which lead to a WhatsApp click, I chose a counter of my own over another company's analytics tool. It answers those two questions, and the page loads no third-party code.
+**A click counter of its own.** To find out which products get viewed and which lead to a WhatsApp click, I chose a counter of my own over another company's analytics tool. It answers those two questions, and the page loads no third-party code.

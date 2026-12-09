@@ -41,4 +41,4 @@ Hice el sitio y el contador de clics solo.
 ## Decisiones
 **Venta por WhatsApp, sin tienda en línea.** En un catálogo chico, un carrito, un checkout y los pagos serían mucho trabajo para poco uso. El sitio muestra los productos y lleva al cliente a la conversación con la tienda, que cierra la venta ahí.
 
-Para saber qué productos se ven y cuáles llevan a un clic en WhatsApp, preferí un contador propio antes que una herramienta de análisis de otra empresa. Responde esas dos preguntas, y la página no carga ningún código de terceros.
+**Un contador de clics propio.** Para saber qué productos se ven y cuáles llevan a un clic en WhatsApp, preferí un contador propio antes que una herramienta de análisis de otra empresa. Responde esas dos preguntas, y la página no carga ningún código de terceros.

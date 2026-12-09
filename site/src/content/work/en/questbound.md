@@ -63,7 +63,7 @@ I do all of it myself: the core in Rust, the interface in Vue 3 and the desktop 
 
 **What is hidden never reaches the players.** Before the game master's computer sends a scene image to the players, it paints the hidden parts black. If for some reason it cannot, it does not send the image at all. Sending the original would give everything away.
 
-The two parts of the app, the Rust core and the TypeScript interface, are written in different languages. The messages they exchange follow a format described in a single file, and an automated check warns when either side drifts from it. That way, a change on one side cannot break the other without anyone noticing.
+**The two halves of the app stay in step.** The two parts of the app, the Rust core and the TypeScript interface, are written in different languages. The messages they exchange follow a format described in a single file, and an automated check warns when either side drifts from it. That way, a change on one side cannot break the other without anyone noticing.
 
 **Invites that expire.** A session invite link expires and can be revoked. Revoking an invite disconnects whoever joined with it.
 

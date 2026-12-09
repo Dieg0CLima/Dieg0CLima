@@ -37,7 +37,7 @@ I restructured the service and built what was missing, from the server to the sc
 
 **A new invoice type leaves the integrations alone.** The system first works out what kind of document it is issuing and only then picks which tax system it goes to. In practice, supporting a new type of invoice does not force changes to the tax-system integrations.
 
-Operators register on screen where the data comes from. Databases, spreadsheets and the management system are registered as sources, with a connection test. Credentials are stored encrypted: accepted when saved and never shown again.
+**Data sources set up on screen.** Operators choose where the data comes from. Databases, spreadsheets and the management system are registered as sources, with a connection test. Credentials are stored encrypted: accepted when saved and never shown again.
 
 **A separate key for each integration.** The key the management system uses is valid for one company and one environment only. The system keeps only a scrambled version of the key that cannot be reversed, so not even someone with access to the database can read it. Failed attempts are rate-limited, and when it is replaced the old one keeps working for 7 days so the integration does not drop mid-change.
 

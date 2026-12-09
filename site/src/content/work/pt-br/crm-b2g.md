@@ -24,9 +24,9 @@ Vender para o governo segue a lei de licitações, não um funil de vendas comum
 ## O que eu fiz
 Trabalhei sozinho no projeto, do planejamento ao servidor. Antes de escolher qualquer tecnologia, quebrei a lista de requisitos original em cerca de 160 requisitos pequenos e testáveis.
 
-- O planejamento: requisitos detalhados, modelo de dados, quem pode fazer o quê e aprovar até quanto, um roteiro em fases, critérios de aceite e roteiros de lançamento e de volta atrás.
-- O servidor em Ruby on Rails, cobrindo órgãos e contatos, interessados, pontuação de qualificação, oportunidades, cenários de preço, propostas e sessões de disputa com lances.
-- As etapas depois da disputa: classificação, acompanhamento da adjudicação (atas de registro de preços e ordens de compra), contratos e aditivos, e painéis com exportação para planilha e PDF.
+- O planejamento: requisitos detalhados, modelo de dados, quem pode fazer o quê e aprovar até quanto, um roteiro em fases, critérios de aceite e roteiros passo a passo para pôr o sistema no ar e para voltar à versão anterior se algo der errado.
+- O servidor em Ruby on Rails, cobrindo órgãos e contatos, possíveis negócios com uma pontuação que indica quais valem o esforço, oportunidades, cenários de preço, propostas e sessões de disputa com lances.
+- As etapas depois da disputa: classificação, acompanhamento da adjudicação (as atas de registro de preços, documentos em que o órgão registra os preços vencedores para compras futuras, e as ordens de compra), contratos e aditivos, e painéis com exportação para planilha e PDF.
 - O cálculo de preço: composição de custos, impostos, markup (o acréscimo sobre o custo), cálculo a partir do preço desejado, preço mínimo, aviso de preço abaixo do custo e projeção de reajuste do contrato.
 - Segurança no login: bloqueio depois de erros repetidos, limite de tentativas e código de autenticador no celular para quem aprova valores.
 - Alertas automáticos de prazo e a busca de dados no PNCP, no Compras.gov.br, no Portal da Transparência e no TCU, as fontes públicas de licitações e contratos. Cada busca fica desligada até alguém ativar.
@@ -41,7 +41,7 @@ Trabalhei sozinho no projeto, do planejamento ao servidor. Antes de escolher qua
 
 **Os portais do governo entram por último.** O roteiro deixa o sistema inteiro utilizável com dados digitados à mão antes de ligar qualquer portal do governo. Essas fontes foram conferidas manualmente e se mostraram instáveis ou incompletas.
 
-**Assinatura eletrônica própria, com o limite legal à vista.** Cada assinatura guarda uma impressão digital do documento, quem assinou, a hora do servidor e a versão do texto de consentimento, e qualquer pessoa pode conferir numa página pública. A tela deixa claro o limite legal: é uma assinatura simples, não a qualificada com certificado digital.
+**Assinatura eletrônica própria, com o limite legal à vista.** Cada assinatura guarda um código calculado a partir do conteúdo do documento, que muda se o documento for alterado, quem assinou, a hora do servidor e a versão do texto de consentimento, e qualquer pessoa pode conferir numa página pública. A tela deixa claro o limite legal: é uma assinatura simples, não a qualificada com certificado digital.
 
 ## Onde está hoje
 Está em desenvolvimento.
