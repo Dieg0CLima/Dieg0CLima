@@ -185,9 +185,10 @@ const band = (n: 0 | 1) => `band band--${aiReady ? n : 1 - n}`;
   .ai__example p{margin:0;font-size:15px;line-height:1.6;color:var(--text2)}
   .ai__example .ai__k{font-family:var(--font-mono);font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
 
-  /* e-mail takes the first row; the other channels and the public repositories share the rows below */
-  .contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
-  .contact .contact__main{grid-column:1/-1}
+  /* e-mail takes the first row; the other channels and the public repositories share the rows below,
+     at most two to a row (a track is never narrower than half), and an odd last card takes the whole row */
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(280px,calc(50% - 6px))),1fr));gap:12px}
+  .contact .contact__main,.contact > a:last-child:nth-child(even){grid-column:1/-1}
   /* :where keeps this at low specificity so the global .card hover/focus can change background and border */
   :where(.contact) a{display:flex;flex-direction:column;text-decoration:none;background:var(--layer);border:1px solid var(--border)}
   /* .contact prefix: must beat the base link rule above for the 4px left border (hover keeps it, its colour is primary too) */
