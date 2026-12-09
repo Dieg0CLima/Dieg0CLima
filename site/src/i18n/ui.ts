@@ -82,10 +82,10 @@ const en = {
     title: 'Software for internet providers',
     lead: 'Four separate products I built, each for a different part of running a provider.',
     steps: [
-      { n: '01', stage: 'ACTIVATION', title: 'OLT System', detail: 'Elixir · fiber' },
-      { n: '02', stage: 'MONITORING', title: 'NOC map', detail: 'Rails · Zabbix' },
-      { n: '03', stage: 'DNS', title: 'Managed DNS', detail: 'Rails · Knot' },
-      { n: '04', stage: 'ACCESS', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
+      { stage: 'ACTIVATION', title: 'OLT System', detail: 'Elixir · fiber' },
+      { stage: 'MONITORING', title: 'NOC map', detail: 'Rails · Zabbix' },
+      { stage: 'DNS', title: 'Managed DNS', detail: 'Rails · Knot' },
+      { stage: 'ACCESS', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
     ],
   },
   principles: {
@@ -94,14 +94,24 @@ const en = {
     window: 'principles',
     command: 'cat principles.txt',
     lines: [
-      'Never make up data: when a value does not exist, the screen says so.',
-      'Risky changes go in small steps, with a simulation first and a way back.',
+      'Specification and tests before the code.',
       'Architecture decisions are written down, along with the reason.',
-      'Test against real equipment as well as with automated tests.',
+      'Documentation from start to finish: from the requirements conversation to the API docs.',
+      'Never make up data: when a value does not exist, the screen says so.',
     ],
   },
   // 'How I use AI' section; renders only when title and body are filled in all three locales
-  ai: { title: '', lead: '', body: [] as string[], example: { label: '', text: '' } },
+  ai: {
+    title: 'How I use AI',
+    lead: 'What AI does in my work and what stays with me.',
+    body: [
+      'At work I use Claude Code and Maestri, mostly to generate code and documentation. GPT only comes in to make images for personal projects.',
+      'I review everything the AI delivers. Since I write the tests before the code, the tests are what help me check what it did. Decisions, deployment and talking to clients stay with me.',
+      'Once I gave the AI access to the same branch that was going to production, and I had to debug and fix the errors by hand. Since then, I keep what the AI touches separate from what is in production.',
+      'I tell clients that I use AI. The reason is simple: I would rather spend my time studying architecture, design patterns and requirements gathering than syntax.',
+    ] as string[],
+    example: { label: '', text: '' },
+  },
   stack: {
     title: 'Tech stack',
     rows: { languages: 'Languages', frameworks: 'Frameworks', data: 'Data & infra', network: 'Network' },
@@ -235,10 +245,10 @@ const ptBr: Dict = {
     title: 'Software para provedores',
     lead: 'Quatro produtos separados que construí, cada um para uma parte diferente da operação de um provedor.',
     steps: [
-      { n: '01', stage: 'ATIVAÇÃO', title: 'OLT System', detail: 'Elixir · fibra' },
-      { n: '02', stage: 'MONITORAMENTO', title: 'Mapa do NOC', detail: 'Rails · Zabbix' },
-      { n: '03', stage: 'DNS', title: 'DNS gerenciado', detail: 'Rails · Knot' },
-      { n: '04', stage: 'ACESSO', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
+      { stage: 'ATIVAÇÃO', title: 'OLT System', detail: 'Elixir · fibra' },
+      { stage: 'MONITORAMENTO', title: 'Mapa do NOC', detail: 'Rails · Zabbix' },
+      { stage: 'DNS', title: 'DNS gerenciado', detail: 'Rails · Knot' },
+      { stage: 'ACESSO', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
     ],
   },
   principles: {
@@ -247,14 +257,24 @@ const ptBr: Dict = {
     window: 'princípios',
     command: 'cat principios.txt',
     lines: [
+      'Especificação e testes antes do código.',
+      'Decisões de arquitetura ficam por escrito, junto com o motivo.',
+      'Documentação do começo ao fim: da conversa sobre requisitos à documentação da API.',
       'Nunca inventar dados: quando um valor não existe, a tela diz isso.',
-      'Mudança arriscada entra aos poucos, com simulação antes e caminho de volta.',
-      'Decisões de arquitetura ficam escritas, junto com o motivo.',
-      'Testar no equipamento real, além dos testes automáticos.',
     ],
   },
   // 'How I use AI' section; renders only when title and body are filled in all three locales
-  ai: { title: '', lead: '', body: [], example: { label: '', text: '' } },
+  ai: {
+    title: 'Como eu uso IA',
+    lead: 'O que a IA faz no meu trabalho e o que fica comigo.',
+    body: [
+      'No trabalho, uso o Claude Code e o Maestri, principalmente para gerar código e documentação. O GPT entra só para fazer imagens em projetos pessoais.',
+      'Reviso tudo o que a IA entrega. Como escrevo os testes antes do código, são eles que me ajudam a conferir o que ela fez. Decisões, deploy e conversa com cliente ficam comigo.',
+      'Uma vez deixei a IA com acesso à mesma branch que ia para produção e tive de depurar e corrigir os erros à mão. Desde então, mantenho o que a IA mexe separado do que está em produção.',
+      'Aviso aos clientes que uso IA. O motivo é simples: prefiro gastar meu tempo estudando arquitetura, padrões de projeto e levantamento de requisitos do que sintaxe.',
+    ],
+    example: { label: '', text: '' },
+  },
   stack: {
     title: 'Stack técnica',
     rows: { languages: 'Linguagens', frameworks: 'Frameworks', data: 'Dados e infra', network: 'Redes' },
@@ -383,10 +403,10 @@ const es: Dict = {
     title: 'Software para proveedores',
     lead: 'Cuatro productos separados que construí, cada uno para una parte distinta de la operación de un proveedor.',
     steps: [
-      { n: '01', stage: 'ACTIVACIÓN', title: 'OLT System', detail: 'Elixir · fibra' },
-      { n: '02', stage: 'MONITOREO', title: 'Mapa del NOC', detail: 'Rails · Zabbix' },
-      { n: '03', stage: 'DNS', title: 'DNS gestionado', detail: 'Rails · Knot' },
-      { n: '04', stage: 'ACCESO', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
+      { stage: 'ACTIVACIÓN', title: 'OLT System', detail: 'Elixir · fibra' },
+      { stage: 'MONITOREO', title: 'Mapa del NOC', detail: 'Rails · Zabbix' },
+      { stage: 'DNS', title: 'DNS gestionado', detail: 'Rails · Knot' },
+      { stage: 'ACCESO', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
     ],
   },
   principles: {
@@ -395,14 +415,24 @@ const es: Dict = {
     window: 'principios',
     command: 'cat principios.txt',
     lines: [
-      'Nunca inventar datos: cuando un valor no existe, la pantalla lo dice.',
-      'Los cambios riesgosos entran de a poco, con una simulación antes y un camino de vuelta.',
+      'Especificación y pruebas antes del código.',
       'Las decisiones de arquitectura quedan por escrito, junto con el motivo.',
-      'Probar en equipos reales, además de las pruebas automáticas.',
+      'Documentación de principio a fin: de la conversación sobre requisitos a la documentación de la API.',
+      'Nunca inventar datos: cuando un valor no existe, la pantalla lo dice.',
     ],
   },
   // 'How I use AI' section; renders only when title and body are filled in all three locales
-  ai: { title: '', lead: '', body: [], example: { label: '', text: '' } },
+  ai: {
+    title: 'Cómo uso la IA',
+    lead: 'Lo que la IA hace en mi trabajo y lo que no delego.',
+    body: [
+      'En el trabajo uso Claude Code y Maestri, sobre todo para generar código y documentación. GPT solo entra para hacer imágenes en proyectos personales.',
+      'Reviso todo lo que entrega la IA. Como escribo las pruebas antes del código, son ellas las que me ayudan a verificar lo que hizo. Las decisiones, el deploy y la conversación con el cliente quedan en mis manos.',
+      'Una vez le di a la IA acceso a la misma rama que iba a producción y tuve que depurar y corregir los errores a mano. Desde entonces, mantengo lo que toca la IA separado de lo que está en producción.',
+      'Les aviso a los clientes que uso IA. El motivo es simple: prefiero dedicar mi tiempo a estudiar arquitectura, patrones de diseño y levantamiento de requisitos antes que sintaxis.',
+    ],
+    example: { label: '', text: '' },
+  },
   stack: {
     title: 'Stack técnico',
     rows: { languages: 'Lenguajes', frameworks: 'Frameworks', data: 'Datos e infra', network: 'Redes' },
