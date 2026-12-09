@@ -9,7 +9,7 @@ export const CONTACT = {
   email: 'diegocliimaa4@gmail.com',
   github: 'https://github.com/Dieg0CLima',
   /** full profile URL, e.g. https://www.linkedin.com/in/<handle>/ */
-  linkedin: null as string | null,
+  linkedin: 'https://www.linkedin.com/in/dieg0clima/' as string | null,
   /** international number, digits only (country code first), e.g. 55 + area code + number */
   whatsapp: null as string | null,
 } as const;
