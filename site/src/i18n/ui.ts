@@ -67,7 +67,7 @@ const en = {
       'I ship things people can install: Docker images on GHCR, one-command production installers and CI on GitHub Actions.',
       'In my spare time I build Questbound, an offline-first virtual tabletop for RPGs in Rust + Tauri + Vue.',
     ],
-    education: 'Technologist degree in Systems Analysis and Development (ADS)',
+    education: 'Systems Analysis and Development (ADS)',
     // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
     body: [
       "I'm a full stack developer based in Brasília. I grew up in front of a computer. I studied Graphic Design first, then Systems Analysis and Development. My first job was as a NOC assistant at an internet provider, where I put what I was learning in class to work. After a few months in IT, I moved into development.",
@@ -234,7 +234,7 @@ const ptBr: Dict = {
       'Entrego coisas que dá para instalar: imagens Docker no GHCR, instaladores de produção com um só comando e CI no GitHub Actions.',
       'No tempo livre, construo o Questbound, uma mesa virtual offline-first para RPG em Rust + Tauri + Vue.',
     ],
-    education: 'Tecnólogo em Análise e Desenvolvimento de Sistemas (ADS)',
+    education: 'Análise e Desenvolvimento de Sistemas (ADS)',
     // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
     body: [
       'Sou desenvolvedor full stack em Brasília. Cresci na frente do computador. Fiz Design Gráfico e depois Análise e Desenvolvimento de Sistemas. Meu primeiro emprego foi como assistente de NOC num provedor, e aplicava ali o que aprendia no curso. Depois de alguns meses no TI, fui para o desenvolvimento.',
@@ -378,7 +378,7 @@ const es: Dict = {
   hero: {
     tagline: 'Desarrollador Full Stack · Especialista en software para proveedores',
     lead: 'Construyo plataformas web, sistemas de negocio y sitios web, desde APIs en Ruby on Rails y Elixir hasta interfaces en Vue 3 y TypeScript. Mi especialidad es el software para proveedores de internet: sistemas que activan y monitorean la fibra de cada cliente y muestran la red en un mapa al equipo que la cuida.',
-    meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brasil',
+    meta: 'Elixir · Ruby · TypeScript · Vue | Brasilia, DF, Brasil',
     cta: 'Ver mis trabajos',
   },
   selected: {
@@ -396,7 +396,7 @@ const es: Dict = {
       'Entrego cosas que se pueden instalar: imágenes Docker en GHCR, instaladores de producción con un solo comando y CI en GitHub Actions.',
       'En mi tiempo libre construyo Questbound, una mesa virtual offline-first para juegos de rol en Rust + Tauri + Vue.',
     ],
-    education: 'Tecnólogo en Análisis y Desarrollo de Sistemas (ADS)',
+    education: 'Análisis y Desarrollo de Sistemas (ADS)',
     // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
     body: [
       'Soy desarrollador full stack en Brasilia. Crecí frente a la computadora. Estudié Diseño Gráfico y después Análisis y Desarrollo de Sistemas. Mi primer trabajo fue como asistente de NOC en un proveedor de internet, donde aplicaba lo que iba aprendiendo en la carrera. Después de unos meses en el área de TI, pasé al desarrollo.',
@@ -462,7 +462,7 @@ const es: Dict = {
   footer: {
     quote: 'Si la ONT está en línea y las pruebas están en verde, el café está bien merecido.',
     lights: ['ONT en línea', 'pruebas pasando', 'café merecido'],
-    place: 'Diego Costa Lima · Brasília, DF, Brasil',
+    place: 'Diego Costa Lima · Brasilia, DF, Brasil',
   },
   work: {
     home: 'Inicio',
