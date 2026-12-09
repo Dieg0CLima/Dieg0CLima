@@ -48,7 +48,7 @@ const en = {
   } as Record<string, string>,
   hero: {
     tagline: 'Full Stack Developer · Specialist in software for ISPs',
-    lead: 'I build web platforms, business systems and websites, from Ruby on Rails and Elixir APIs to Vue 3 and TypeScript interfaces. My specialty is software for internet service providers: from SNMP on the OLT to the screen in the NOC.',
+    lead: "I build web platforms, business systems and websites, from Ruby on Rails and Elixir APIs to Vue 3 and TypeScript interfaces. My specialty is software for internet service providers: systems that switch on and monitor every customer's fiber and show the network on a map to the team that looks after it.",
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brazil',
     cta: 'See my work',
   },
@@ -60,12 +60,11 @@ const en = {
   about: {
     title: 'About',
     bullets: [
-      'I build everything from APIs and internal dashboards to public websites: multi-tenant platforms, NFS-e invoice issuing, a B2G sales CRM and websites for local businesses.',
+      'I build everything from APIs and internal dashboards to public websites: platforms that serve several companies from one installation, NFS-e invoice issuing, a B2G sales CRM and websites for local businesses.',
       'I work across the stack: Ruby on Rails APIs, Elixir/OTP services, Python microservices and Vue 3 / React frontends in TypeScript.',
       'My specialty is software for ISPs: GPON provisioning and OLT/ONT telemetry, fiber plant topology, a NOC network map integrated with Zabbix, DNS and RADIUS.',
       'I integrate with systems that are hard to talk to: network equipment over SNMP and SSH, Zabbix, the municipal and national NFS-e systems and public procurement APIs.',
       'I ship things people can install: Docker images on GHCR, one-command production installers and CI on GitHub Actions.',
-      "I care about honest data: if a value doesn't exist, the screen says so instead of making up a number.",
       'In my spare time I build Questbound, an offline-first virtual tabletop for RPGs in Rust + Tauri + Vue.',
     ],
     education: 'Technologist degree in Systems Analysis and Development (ADS)',
@@ -81,12 +80,12 @@ const en = {
   },
   pipeline: {
     title: 'From the OLT to the NOC',
-    lead: "The path most of my work lives on: from the fiber to the operator's screen.",
+    lead: 'Where the software I build for internet providers does its work: from the fiber equipment to the screen of the team that watches the network.',
     steps: [
       { n: '01', stage: 'SOURCE', title: 'OLT / ONT', detail: 'GPON · SNMP' },
       { n: '02', stage: 'COLLECT', title: 'Elixir/OTP + Oban', detail: 'provisioning · telemetry' },
       { n: '03', stage: 'MONITOR', title: 'Zabbix', detail: 'live status · traffic' },
-      { n: '04', stage: 'SERVE', title: 'Rails', detail: 'APIs · multi-tenant' },
+      { n: '04', stage: 'SERVE', title: 'Rails', detail: 'APIs · real time' },
       { n: '05', stage: 'OPERATE', title: 'NOC map', detail: 'Vue 3 + TypeScript' },
     ],
   },
@@ -96,10 +95,10 @@ const en = {
     window: 'principles',
     command: 'cat principles.txt',
     lines: [
-      'Never fabricate data: an honest empty state beats a fake number.',
-      'Scalable by default: pagination, queues and indexes from day one.',
-      'Architecture decisions become ADRs, not hallway memory.',
-      'Validate against real equipment, not just a green test.',
+      'Never make up data: when a value does not exist, the screen says so.',
+      'Risky changes go in small steps, with a simulation first and a way back.',
+      'Architecture decisions are written down, along with the reason.',
+      'Test against real equipment as well as with automated tests.',
     ],
   },
   // 'How I use AI' section; renders only when title and body are filled in all three locales
@@ -149,7 +148,7 @@ const en = {
   notFound: {
     prompt: '$ ping /this-page',
     title: 'ONT not found.',
-    lead: 'This page is not on the network. Honest empty state: nothing here, and nothing made up to fill the space.',
+    lead: 'This page is not on the network. Head back home or take a look at the work.',
     home: 'Back to home',
     work: 'Browse the work',
   },
@@ -203,7 +202,7 @@ const ptBr: Dict = {
   },
   hero: {
     tagline: 'Desenvolvedor Full Stack · Especialista em software para provedores',
-    lead: 'Construo plataformas web, sistemas de negócio e sites, de APIs em Ruby on Rails e Elixir a interfaces em Vue 3 e TypeScript. Minha especialidade é software para provedores de internet: do SNMP na OLT até a tela do NOC.',
+    lead: 'Construo plataformas web, sistemas de negócio e sites, de APIs em Ruby on Rails e Elixir a interfaces em Vue 3 e TypeScript. Minha especialidade é software para provedores de internet: sistemas que ativam e monitoram a fibra de cada cliente e mostram a rede num mapa para a equipe que cuida dela.',
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brasil',
     cta: 'Ver meus trabalhos',
   },
@@ -215,12 +214,11 @@ const ptBr: Dict = {
   about: {
     title: 'Sobre',
     bullets: [
-      'Construo de APIs e painéis internos a sites públicos: plataformas multi-tenant, emissão de NFS-e, um CRM de vendas B2G e sites para negócios locais.',
+      'Construo de APIs e painéis internos a sites públicos: plataformas que atendem várias empresas numa mesma instalação, emissão de NFS-e, um CRM de vendas B2G e sites para negócios locais.',
       'Trabalho em toda a stack: APIs em Ruby on Rails, serviços em Elixir/OTP, microsserviços em Python e frontends em Vue 3 / React com TypeScript.',
       'Minha especialidade é software para provedores de internet: provisionamento GPON e telemetria de OLT/ONT, topologia da rede de fibra, mapa de rede do NOC integrado ao Zabbix, DNS e RADIUS.',
       'Integro com sistemas difíceis: equipamentos de rede via SNMP e SSH, o Zabbix, os sistemas de NFS-e municipais e nacional e APIs de compras públicas.',
       'Entrego coisas que dá para instalar: imagens Docker no GHCR, instaladores de produção com um só comando e CI no GitHub Actions.',
-      'Me importo com dados honestos: se um valor não existe, a tela diz isso em vez de inventar um número.',
       'No tempo livre, construo o Questbound, uma mesa virtual offline-first para RPG em Rust + Tauri + Vue.',
     ],
     education: 'Tecnólogo em Análise e Desenvolvimento de Sistemas (ADS)',
@@ -236,12 +234,12 @@ const ptBr: Dict = {
   },
   pipeline: {
     title: 'Da OLT ao NOC',
-    lead: 'O caminho onde vive a maior parte do meu trabalho: da fibra até a tela do operador.',
+    lead: 'Onde atua o software que faço para provedores de internet: do equipamento de fibra até a tela da equipe que vigia a rede.',
     steps: [
       { n: '01', stage: 'ORIGEM', title: 'OLT / ONT', detail: 'GPON · SNMP' },
       { n: '02', stage: 'COLETA', title: 'Elixir/OTP + Oban', detail: 'provisionamento · telemetria' },
       { n: '03', stage: 'MONITORA', title: 'Zabbix', detail: 'status ao vivo · tráfego' },
-      { n: '04', stage: 'SERVE', title: 'Rails', detail: 'APIs · multi-tenant' },
+      { n: '04', stage: 'SERVE', title: 'Rails', detail: 'APIs · tempo real' },
       { n: '05', stage: 'OPERA', title: 'Mapa do NOC', detail: 'Vue 3 + TypeScript' },
     ],
   },
@@ -251,10 +249,10 @@ const ptBr: Dict = {
     window: 'princípios',
     command: 'cat principios.txt',
     lines: [
-      'Nunca inventar dados: um estado vazio honesto vale mais que um número falso.',
-      'Escalável por padrão: paginação, filas e índices desde o primeiro dia.',
-      'Decisões de arquitetura viram ADRs, não memória de corredor.',
-      'Validar contra equipamento real, não só um teste verde.',
+      'Nunca inventar dados: quando um valor não existe, a tela diz isso.',
+      'Mudança arriscada entra aos poucos, com simulação antes e caminho de volta.',
+      'Decisões de arquitetura ficam escritas, junto com o motivo.',
+      'Testar no equipamento real, além dos testes automáticos.',
     ],
   },
   // 'How I use AI' section; renders only when title and body are filled in all three locales
@@ -301,7 +299,7 @@ const ptBr: Dict = {
   notFound: {
     prompt: '$ ping /esta-pagina',
     title: 'ONT não encontrada.',
-    lead: 'Esta página não está na rede. Estado vazio honesto: nada aqui, e nada inventado para preencher o espaço.',
+    lead: 'Esta página não está na rede. Volte ao início ou veja os trabalhos.',
     home: 'Voltar ao início',
     work: 'Ver os trabalhos',
   },
@@ -353,7 +351,7 @@ const es: Dict = {
   },
   hero: {
     tagline: 'Desarrollador Full Stack · Especialista en software para proveedores',
-    lead: 'Construyo plataformas web, sistemas de negocio y sitios web, desde APIs en Ruby on Rails y Elixir hasta interfaces en Vue 3 y TypeScript. Mi especialidad es el software para proveedores de internet: desde el SNMP en la OLT hasta la pantalla del NOC.',
+    lead: 'Construyo plataformas web, sistemas de negocio y sitios web, desde APIs en Ruby on Rails y Elixir hasta interfaces en Vue 3 y TypeScript. Mi especialidad es el software para proveedores de internet: sistemas que activan y monitorean la fibra de cada cliente y muestran la red en un mapa al equipo que la cuida.',
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brasil',
     cta: 'Ver mis trabajos',
   },
@@ -365,12 +363,11 @@ const es: Dict = {
   about: {
     title: 'Sobre mí',
     bullets: [
-      'Construyo desde APIs y paneles internos hasta sitios públicos: plataformas multi-tenant, emisión de NFS-e, un CRM de ventas B2G y sitios web para negocios locales.',
+      'Construyo desde APIs y paneles internos hasta sitios públicos: plataformas que atienden a varias empresas en una misma instalación, emisión de NFS-e, un CRM de ventas B2G y sitios web para negocios locales.',
       'Trabajo en todo el stack: APIs en Ruby on Rails, servicios en Elixir/OTP, microservicios en Python y frontends en Vue 3 / React con TypeScript.',
       'Mi especialidad es el software para proveedores de internet: aprovisionamiento GPON y telemetría de OLT/ONT, topología de la red de fibra, mapa de red del NOC integrado con Zabbix, DNS y RADIUS.',
       'Integro con sistemas difíciles: equipos de red vía SNMP y SSH, Zabbix, los sistemas de NFS-e municipales y nacional y APIs de compras públicas.',
       'Entrego cosas que se pueden instalar: imágenes Docker en GHCR, instaladores de producción con un solo comando y CI en GitHub Actions.',
-      'Me importan los datos honestos: si un valor no existe, la pantalla lo dice en lugar de inventar un número.',
       'En mi tiempo libre construyo Questbound, una mesa virtual offline-first para juegos de rol en Rust + Tauri + Vue.',
     ],
     education: 'Tecnólogo en Análisis y Desarrollo de Sistemas (ADS)',
@@ -386,12 +383,12 @@ const es: Dict = {
   },
   pipeline: {
     title: 'De la OLT al NOC',
-    lead: 'El camino donde vive la mayor parte de mi trabajo: de la fibra a la pantalla del operador.',
+    lead: 'Dónde actúa el software que hago para proveedores de internet: del equipo de fibra a la pantalla del equipo que vigila la red.',
     steps: [
       { n: '01', stage: 'ORIGEN', title: 'OLT / ONT', detail: 'GPON · SNMP' },
       { n: '02', stage: 'RECOLECTA', title: 'Elixir/OTP + Oban', detail: 'aprovisionamiento · telemetría' },
       { n: '03', stage: 'MONITOREA', title: 'Zabbix', detail: 'estado en vivo · tráfico' },
-      { n: '04', stage: 'SIRVE', title: 'Rails', detail: 'APIs · multi-tenant' },
+      { n: '04', stage: 'SIRVE', title: 'Rails', detail: 'APIs · tiempo real' },
       { n: '05', stage: 'OPERA', title: 'Mapa del NOC', detail: 'Vue 3 + TypeScript' },
     ],
   },
@@ -401,10 +398,10 @@ const es: Dict = {
     window: 'principios',
     command: 'cat principios.txt',
     lines: [
-      'Nunca inventar datos: un estado vacío honesto vale más que un número falso.',
-      'Escalable por defecto: paginación, colas e índices desde el primer día.',
-      'Las decisiones de arquitectura se vuelven ADRs, no memoria de pasillo.',
-      'Validar contra equipos reales, no solo con una prueba en verde.',
+      'Nunca inventar datos: cuando un valor no existe, la pantalla lo dice.',
+      'Los cambios riesgosos entran de a poco, con una simulación antes y un camino de vuelta.',
+      'Las decisiones de arquitectura quedan por escrito, junto con el motivo.',
+      'Probar en equipos reales, además de las pruebas automáticas.',
     ],
   },
   // 'How I use AI' section; renders only when title and body are filled in all three locales
@@ -451,7 +448,7 @@ const es: Dict = {
   notFound: {
     prompt: '$ ping /esta-pagina',
     title: 'ONT no encontrada.',
-    lead: 'Esta página no está en la red. Estado vacío honesto: nada aquí, y nada inventado para llenar el espacio.',
+    lead: 'Esta página no está en la red. Vuelve al inicio o mira los trabajos.',
     home: 'Volver al inicio',
     work: 'Ver los trabajos',
   },
