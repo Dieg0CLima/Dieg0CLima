@@ -45,4 +45,4 @@ Construí el prototipo solo: el servidor en Ruby on Rails, el panel en Vue 3 y l
 **La simulación usa el camino real.** La demo recorre el mismo camino que el uso real y solo reemplaza los servicios externos por simuladores. Genera las mismas etapas, los mismos eventos y el mismo registro que un proceso real.
 
 ## Dónde está hoy
-Es un prototipo. La mayor parte de las conexiones con servicios externos todavía es simulada; la calificación de clientes ya puede leer planillas CSV o XLSX.
+Es un prototipo. La mayor parte de las conexiones con servicios externos todavía es simulada; la calificación de clientes ya puede leer hojas de cálculo CSV o XLSX.
