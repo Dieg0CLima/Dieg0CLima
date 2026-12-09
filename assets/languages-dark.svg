@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" role="img" aria-labelledby="languages-title languages-desc">
   <title id="languages-title">Most used languages</title>
-  <desc id="languages-desc">Most used languages across public repositories, by code size: Ruby 63%, C++ 15%, Shell 11%, Astro 4%, JavaScript 3%, Other 4%.</desc>
+  <desc id="languages-desc">Most used languages across public repositories, by code size: Ruby 62%, C++ 15%, Shell 10%, Astro 5%, TypeScript 4%, Other 4%.</desc>
   <defs>
     <linearGradient id="languages-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#000000"/>
@@ -22,28 +22,28 @@
     <text class="s" x="42" y="44" fill="#ffffff" font-size="22" font-weight="600">Languages</text>
     <clipPath id="languages-bar"><rect x="42" y="66" width="396" height="10" rx="5"/></clipPath>
     <g clip-path="url(#languages-bar)">
-      <rect x="42.00" y="66" width="251.75" height="10" fill="#0f62fe"/>
-      <rect x="293.25" y="66" width="60.41" height="10" fill="#4589ff"/>
-      <rect x="353.16" y="66" width="42.57" height="10" fill="#78a9ff"/>
-      <rect x="395.23" y="66" width="16.75" height="10" fill="#a6c8ff"/>
-      <rect x="411.48" y="66" width="12.83" height="10" fill="#d0e2ff"/>
-      <rect x="423.81" y="66" width="14.69" height="10" fill="#6f6f6f"/>
+      <rect x="42.00" y="66" width="245.35" height="10" fill="#0f62fe"/>
+      <rect x="286.85" y="66" width="58.88" height="10" fill="#4589ff"/>
+      <rect x="345.23" y="66" width="41.49" height="10" fill="#78a9ff"/>
+      <rect x="386.22" y="66" width="20.33" height="10" fill="#a6c8ff"/>
+      <rect x="406.05" y="66" width="14.72" height="10" fill="#d0e2ff"/>
+      <rect x="420.27" y="66" width="18.23" height="10" fill="#6f6f6f"/>
     </g>
     <circle cx="47" cy="105" r="5" fill="#0f62fe"/>
     <text class="s" x="60" y="110" fill="#c6c6c6" font-size="14">Ruby</text>
-    <text class="m" x="228" y="110" fill="#ffffff" font-size="13" text-anchor="end">63%</text>
+    <text class="m" x="228" y="110" fill="#ffffff" font-size="13" text-anchor="end">62%</text>
     <circle cx="257" cy="105" r="5" fill="#4589ff"/>
     <text class="s" x="270" y="110" fill="#c6c6c6" font-size="14">C++</text>
     <text class="m" x="438" y="110" fill="#ffffff" font-size="13" text-anchor="end">15%</text>
     <circle cx="47" cy="135" r="5" fill="#78a9ff"/>
     <text class="s" x="60" y="140" fill="#c6c6c6" font-size="14">Shell</text>
-    <text class="m" x="228" y="140" fill="#ffffff" font-size="13" text-anchor="end">11%</text>
+    <text class="m" x="228" y="140" fill="#ffffff" font-size="13" text-anchor="end">10%</text>
     <circle cx="257" cy="135" r="5" fill="#a6c8ff"/>
     <text class="s" x="270" y="140" fill="#c6c6c6" font-size="14">Astro</text>
-    <text class="m" x="438" y="140" fill="#ffffff" font-size="13" text-anchor="end">4%</text>
+    <text class="m" x="438" y="140" fill="#ffffff" font-size="13" text-anchor="end">5%</text>
     <circle cx="47" cy="165" r="5" fill="#d0e2ff"/>
-    <text class="s" x="60" y="170" fill="#c6c6c6" font-size="14">JavaScript</text>
-    <text class="m" x="228" y="170" fill="#ffffff" font-size="13" text-anchor="end">3%</text>
+    <text class="s" x="60" y="170" fill="#c6c6c6" font-size="14">TypeScript</text>
+    <text class="m" x="228" y="170" fill="#ffffff" font-size="13" text-anchor="end">4%</text>
     <circle cx="257" cy="165" r="5" fill="#6f6f6f"/>
     <text class="s" x="270" y="170" fill="#c6c6c6" font-size="14">Other</text>
     <text class="m" x="438" y="170" fill="#ffffff" font-size="13" text-anchor="end">4%</text>
