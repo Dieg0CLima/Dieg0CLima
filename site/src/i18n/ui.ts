@@ -69,7 +69,11 @@ const en = {
     ],
     education: 'Technologist degree in Systems Analysis and Development (ADS)',
     // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
-    body: [] as string[],
+    body: [
+      "I'm a full stack developer based in Brasília. I grew up in front of a computer. I studied Graphic Design first, then Systems Analysis and Development. My first job was as a NOC assistant at an internet provider, where I put what I was learning in class to work. After a few months in IT, I moved into development.",
+      'At MCD Telecom, I designed and built systems on my own. At a consultancy, I learned to ship software faster and with fewer mistakes. In my current job, I learned to develop with several AI agents.',
+      "I like network problems that make me study a protocol and read the manufacturer's documentation. I write the specification and the tests before the code, and I document the whole way through. Outside work, I read, listen to music and build Questbound, a friend's idea.",
+    ],
     focus: [
       ['Network & Telecom', 'GPON/OLT provisioning over SNMP, Zabbix integration, DNS (Knot, BIND, RPZ) and FreeRADIUS'],
       ['Backend', 'Ruby on Rails APIs, Elixir/OTP services with Oban, FastAPI/Flask microservices, PostgreSQL'],
@@ -232,7 +236,11 @@ const ptBr: Dict = {
     ],
     education: 'Tecnólogo em Análise e Desenvolvimento de Sistemas (ADS)',
     // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
-    body: [],
+    body: [
+      'Sou desenvolvedor full stack em Brasília. Cresci na frente do computador. Fiz Design Gráfico e depois Análise e Desenvolvimento de Sistemas. Meu primeiro emprego foi como assistente de NOC num provedor, e aplicava ali o que aprendia no curso. Depois de alguns meses no TI, fui para o desenvolvimento.',
+      'Na MCD Telecom, projetei e construí sistemas sozinho. Numa consultoria, aprendi a colocar software no ar com mais rapidez e menos erro. No trabalho atual, aprendi a desenvolver com vários agentes de IA.',
+      'Gosto de problemas de rede que me fazem estudar um protocolo e ler a documentação do fabricante. Escrevo a especificação e os testes antes do código e documento o caminho todo. Fora do trabalho, leio, ouço música e desenvolvo o Questbound, ideia de um amigo.',
+    ],
     focus: [
       ['Redes e Telecom', 'Provisionamento GPON/OLT via SNMP, integração com Zabbix, DNS (Knot, BIND, RPZ) e FreeRADIUS'],
       ['Backend', 'APIs em Ruby on Rails, serviços Elixir/OTP com Oban, microsserviços FastAPI/Flask, PostgreSQL'],
@@ -390,7 +398,11 @@ const es: Dict = {
     ],
     education: 'Tecnólogo en Análisis y Desarrollo de Sistemas (ADS)',
     // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
-    body: [],
+    body: [
+      'Soy desarrollador full stack en Brasilia. Crecí frente a la computadora. Estudié Diseño Gráfico y después Análisis y Desarrollo de Sistemas. Mi primer trabajo fue como asistente de NOC en un proveedor de internet, donde aplicaba lo que iba aprendiendo en la carrera. Después de unos meses en el área de TI, pasé al desarrollo.',
+      'En MCD Telecom, diseñé y construí sistemas por mi cuenta. En una consultora, aprendí a poner software en producción más rápido y con menos errores. En mi trabajo actual, aprendí a desarrollar con varios agentes de IA.',
+      'Me gustan los problemas de red que me obligan a estudiar un protocolo y leer la documentación del fabricante. Escribo la especificación y las pruebas antes del código, y documento todo el camino. Fuera del trabajo, leo, escucho música y desarrollo Questbound, una idea de un amigo.',
+    ],
     focus: [
       ['Redes y Telecom', 'Aprovisionamiento GPON/OLT vía SNMP, integración con Zabbix, DNS (Knot, BIND, RPZ) y FreeRADIUS'],
       ['Backend', 'APIs en Ruby on Rails, servicios Elixir/OTP con Oban, microservicios FastAPI/Flask, PostgreSQL'],
