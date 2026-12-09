@@ -70,9 +70,9 @@ const en = {
     education: 'Systems Analysis and Development (ADS)',
     // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
     body: [
-      "I'm a full stack developer based in Brasília. I grew up in front of a computer. I studied Graphic Design first, then Systems Analysis and Development. My first job was as a NOC assistant at an internet provider, where I put what I was learning in class to work. After a few months in IT, I moved into development.",
-      'At MCD Telecom, I designed and built systems on my own. At a consultancy, I learned to ship software faster and with fewer mistakes. In my current job, I learned to develop with several AI agents.',
-      "I like network problems that make me study a protocol and read the manufacturer's documentation. I write the specification and the tests before the code, and I document the whole way through. Outside work, I read, listen to music and build Questbound, a friend's idea.",
+      "I'm a full stack developer based in Brasília. I grew up in front of a computer, studied Graphic Design and then Systems Analysis and Development. My first job was as a NOC assistant at an internet provider, where I put what I was learning in class to work, and after a few months in IT I moved into development.",
+      'At one company I designed and built systems on my own, at a consultancy I learned to ship software faster and with fewer mistakes, and in my current job I develop with several AI agents.',
+      "I like network problems, the kind that make me study a protocol and read the manufacturer's documentation. Before I code, I write the specification and the tests, and I document the whole way through. Outside work, I read, listen to music and build Questbound, a friend's idea.",
     ],
     focus: [
       ['Network & Telecom', 'GPON/OLT provisioning over SNMP, Zabbix integration, DNS (Knot, BIND, RPZ) and FreeRADIUS'],
@@ -237,9 +237,9 @@ const ptBr: Dict = {
     education: 'Análise e Desenvolvimento de Sistemas (ADS)',
     // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
     body: [
-      'Sou desenvolvedor full stack em Brasília. Cresci na frente do computador. Fiz Design Gráfico e depois Análise e Desenvolvimento de Sistemas. Meu primeiro emprego foi como assistente de NOC num provedor, e aplicava ali o que aprendia no curso. Depois de alguns meses no TI, fui para o desenvolvimento.',
-      'Na MCD Telecom, projetei e construí sistemas sozinho. Numa consultoria, aprendi a colocar software no ar com mais rapidez e menos erro. No trabalho atual, aprendi a desenvolver com vários agentes de IA.',
-      'Gosto de problemas de rede que me fazem estudar um protocolo e ler a documentação do fabricante. Escrevo a especificação e os testes antes do código e documento o caminho todo. Fora do trabalho, leio, ouço música e desenvolvo o Questbound, ideia de um amigo.',
+      'Sou desenvolvedor full stack em Brasília. Cresci na frente do computador, estudei Design Gráfico e depois Análise e Desenvolvimento de Sistemas. Meu primeiro emprego foi como assistente de NOC num provedor, onde eu aplicava o que aprendia no curso, e depois de alguns meses no TI passei para o desenvolvimento.',
+      'Numa empresa, projetei e construí sistemas sozinho; numa consultoria, aprendi a colocar software no ar com mais rapidez e menos erro; e no trabalho atual desenvolvo com vários agentes de IA.',
+      'Gosto de problemas de rede, daqueles que me fazem estudar um protocolo e ler a documentação do fabricante. Antes de programar, escrevo a especificação e os testes, e documento o caminho todo. Fora do trabalho, leio, ouço música e desenvolvo o Questbound, ideia de um amigo.',
     ],
     focus: [
       ['Redes e Telecom', 'Provisionamento GPON/OLT via SNMP, integração com Zabbix, DNS (Knot, BIND, RPZ) e FreeRADIUS'],
@@ -399,9 +399,9 @@ const es: Dict = {
     education: 'Análisis y Desarrollo de Sistemas (ADS)',
     // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
     body: [
-      'Soy desarrollador full stack en Brasilia. Crecí frente a la computadora. Estudié Diseño Gráfico y después Análisis y Desarrollo de Sistemas. Mi primer trabajo fue como asistente de NOC en un proveedor de internet, donde aplicaba lo que iba aprendiendo en la carrera. Después de unos meses en el área de TI, pasé al desarrollo.',
-      'En MCD Telecom, diseñé y construí sistemas por mi cuenta. En una consultora, aprendí a poner software en producción más rápido y con menos errores. En mi trabajo actual, aprendí a desarrollar con varios agentes de IA.',
-      'Me gustan los problemas de red que me obligan a estudiar un protocolo y leer la documentación del fabricante. Escribo la especificación y las pruebas antes del código, y documento todo el camino. Fuera del trabajo, leo, escucho música y desarrollo Questbound, una idea de un amigo.',
+      'Soy desarrollador full stack en Brasilia. Crecí frente a la computadora, estudié Diseño Gráfico y después Análisis y Desarrollo de Sistemas. Mi primer trabajo fue como asistente de NOC en un proveedor de internet, donde aplicaba lo que iba aprendiendo en la carrera, y después de unos meses en el área de TI pasé al desarrollo.',
+      'En una empresa diseñé y construí sistemas por mi cuenta, en una consultora aprendí a poner software en producción más rápido y con menos errores, y en mi trabajo actual desarrollo con varios agentes de IA.',
+      'Me gustan los problemas de red, de los que me obligan a estudiar un protocolo y leer la documentación del fabricante. Antes de programar, escribo la especificación y las pruebas, y documento todo el camino. Fuera del trabajo, leo, escucho música y desarrollo Questbound, una idea de un amigo.',
     ],
     focus: [
       ['Redes y Telecom', 'Aprovisionamiento GPON/OLT vía SNMP, integración con Zabbix, DNS (Knot, BIND, RPZ) y FreeRADIUS'],
