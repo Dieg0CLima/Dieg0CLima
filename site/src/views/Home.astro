@@ -103,7 +103,7 @@ const band = (n: 0 | 1) => `band band--${aiReady ? n : 1 - n}`;
       <div class="wrap col g40">
         <SectionHead id="ai-title" title={ui.ai.title} lead={ui.ai.lead || undefined} />
         <div class="ai">
-          <div class="ai__prose">{ui.ai.body.map((p) => <p>{p}</p>)}</div>
+          <div class:list={['ai__prose', { 'ai__prose--cols': !aiExample }]}>{ui.ai.body.map((p) => <p>{p}</p>)}</div>
           {aiExample && (
             <aside class="ai__example" aria-labelledby="ai-example">
               <p id="ai-example" class="ai__k">{ui.ai.example.label}</p>
@@ -180,6 +180,12 @@ const band = (n: 0 | 1) => `band band--${aiReady ? n : 1 - n}`;
 
   .ai{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
   .ai__prose{flex:1 1 420px}
+  /* without the aside the prose would leave the right half empty: on wide screens it flows in two
+     newspaper columns (top to bottom, then the next column), so the reading order stays the text's own */
+  @media (min-width:1000px){
+    .ai__prose--cols{display:block;columns:2;column-gap:48px}
+    .ai__prose--cols p{max-width:none;break-inside:avoid;margin-bottom:16px}
+  }
   /* not a .card: it has no link, so it must not take the card hover */
   .ai__example{flex:1 1 280px;background:var(--layer);border:1px solid var(--border);border-left:4px solid var(--primary);padding:20px 24px;display:flex;flex-direction:column;gap:8px}
   .ai__example p{margin:0;font-size:15px;line-height:1.6;color:var(--text2)}
