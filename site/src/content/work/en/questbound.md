@@ -5,7 +5,7 @@ locale: "en"
 category: "Side projects"
 summary: "A desktop virtual tabletop for role-playing games that works without internet, where every game system is an extension."
 role: "Sole developer"
-period: "2026-06 – 2026-10"
+period: "2026-06 – present"
 status: "In development"
 stack: ["Rust", "Tauri 2", "Vue 3", "TypeScript", "SQLite", "QuickJS (rquickjs)", "PixiJS", "Tokio / WebSockets", "JSON Schema", "Vitest"]
 featured: true
@@ -42,9 +42,9 @@ screens:
     mobile: true
 ---
 ## Context
-Questbound is a personal project: a virtual table for playing tabletop role-playing games on the computer. The game master opens a session, the players join, and everyone shares the scenes with their map and tokens, the character sheets, the campaign notes and the chat.
+Questbound is a personal project: a virtual table for playing tabletop role-playing games on the computer. The idea came from a friend, and I build it. The game master opens a session, the players join, and everyone shares the scenes with their map and tokens, the character sheets, the campaign notes and the chat.
 
-Existing virtual tabletops tend to lean one of two ways. Either they hand almost everything to community extensions, which run with little control over what they can do, or they hard-code a single game system. I wanted something in between: a small, stable core where each game system is just a module, and where a third-party extension cannot read or change anything it was not given access to. I also set a few rules from day one. The app has to work without internet and with no extensions installed, campaign data belongs to the user and leaves with them, and it has to run well on a modest computer.
+Existing virtual tabletops tend to lean one of two ways. Either they hand almost everything to community extensions, which run with little control over what they can do, or they hard-code a single game system. The aim is something in between: a small, stable core where each game system is just a module, and where a third-party extension cannot read or change anything it was not given access to. There are also a few rules from day one. The app has to work without internet and with no extensions installed, campaign data belongs to the user and leaves with them, and it has to run well on a modest computer.
 
 ## What I did
 I do all of it myself: the core in Rust, the interface in Vue 3 and the desktop app in Tauri.
@@ -68,4 +68,4 @@ I do all of it myself: the core in Rust, the interface in Vue 3 and the desktop 
 **Invites that expire.** A session invite link expires and can be revoked. Revoking an invite disconnects whoever joined with it.
 
 ## Where it stands
-In development. Both game systems already work as modules, and local network play already runs with invites.
+In development, and so far only tested internally. Both game systems already work as modules, and local network play already runs with invites. The plan is to release it.

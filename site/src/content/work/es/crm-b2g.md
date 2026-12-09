@@ -4,8 +4,8 @@ slug: "crm-b2g"
 locale: "es"
 category: "Business platforms"
 summary: "Sistema de ventas para una empresa que vende software al gobierno de Brasil, que sigue cada negocio desde el primer contacto hasta la licitación, el contrato y la posventa, y reemplaza las planillas de precios."
-role: "Desarrollador backend y responsable de planificación"
-period: "2026-08 – 2026-11"
+role: "Desarrollador único"
+period: "2026-08 – present"
 status: "En desarrollo"
 stack: ["Ruby on Rails 8 (API-only)", "PostgreSQL", "Devise + JWT", "Pundit", "AASM", "GoodJob", "rswag / OpenAPI", "Active Storage (S3)", "Kamal"]
 featured: false
@@ -22,7 +22,7 @@ Esta empresa vende software a organismos públicos de Brasil, y quienes usan el 
 Venderle al gobierno sigue la ley de contrataciones públicas, no un embudo de ventas común. Un negocio pasa por la calificación, la decisión de competir o no, el precio, la propuesta, la sesión de puja, la clasificación, la adjudicación (cuando el organismo declara oficialmente al ganador y le asigna el objeto de la licitación) y el contrato. Cada etapa tiene sus propios documentos, plazos y aprobaciones, y el cálculo de precios se hacía en planillas.
 
 ## Lo que hice
-Me encargué de la planificación y del servidor. Antes de elegir cualquier tecnología, dividí la lista de requisitos original en unos 160 requisitos pequeños y verificables.
+Trabajé solo en el proyecto, de la planificación al servidor. Antes de elegir cualquier tecnología, dividí la lista de requisitos original en unos 160 requisitos pequeños y verificables.
 
 - La planificación: requisitos detallados, modelo de datos, quién puede hacer qué y aprobar hasta cuánto, una hoja de ruta por fases, criterios de aceptación y guías de lanzamiento y de vuelta atrás.
 - El servidor en Ruby on Rails, que cubre organismos y contactos, interesados, puntaje de calificación, oportunidades, escenarios de precio, propuestas y sesiones de puja con ofertas.

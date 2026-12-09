@@ -4,8 +4,8 @@ slug: "crm-b2g"
 locale: "en"
 category: "Business platforms"
 summary: "Sales system for a company that sells software to the Brazilian government, tracking every deal from first contact through the tender, the contract and after-sales, and replacing the pricing spreadsheets."
-role: "Back-end developer and planning lead"
-period: "2026-08 – 2026-11"
+role: "Sole developer"
+period: "2026-08 – present"
 status: "In development"
 stack: ["Ruby on Rails 8 (API-only)", "PostgreSQL", "Devise + JWT", "Pundit", "AASM", "GoodJob", "rswag / OpenAPI", "Active Storage (S3)", "Kamal"]
 featured: false
@@ -22,7 +22,7 @@ This company sells software to public bodies in Brazil, and the people who use t
 Selling to the government follows Brazil's public procurement law, not an ordinary sales funnel. A deal goes through qualification, the decision to bid or not, pricing, proposal, bidding session, ranking, award (when the agency officially names the winner and assigns it the object of the tender) and contract. Each stage has its own documents, deadlines and approvals, and pricing was done in spreadsheets.
 
 ## What I did
-I was responsible for the planning and for the server. Before choosing any technology, I broke the original requirements list into about 160 small, testable requirements.
+I worked on the project alone, from the planning to the server. Before choosing any technology, I broke the original requirements list into about 160 small, testable requirements.
 
 - The planning: detailed requirements, data model, who can do what and approve up to how much, a phased roadmap, acceptance criteria, and launch and rollback runbooks.
 - The Ruby on Rails server, covering agencies and contacts, leads, qualification scores, opportunities, pricing scenarios, proposals and bidding sessions with bids.

@@ -5,7 +5,7 @@ locale: "en"
 category: "Websites"
 summary: "Catalog website for a uniform maker, built to replace an old landing page and lead visitors to ask for a quote on WhatsApp."
 role: "Sole developer"
-period: "2026-10 – 2026-10"
+period: "2026-10 – present"
 client: "ABA Uniformes"
 status: "In development"
 stack: ["Astro", "TypeScript", "Tailwind CSS 4", "React (islands)", "Playwright", "axe-core", "Vitest", "Vercel"]

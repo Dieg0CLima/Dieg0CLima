@@ -5,7 +5,7 @@ locale: "pt-br"
 category: "Business platforms"
 summary: "Emite as notas fiscais de serviço de uma empresa a partir dos dados que ela já tem, como o sistema de gestão ou planilhas, e confere cada nota antes de mandar para o sistema fiscal."
 role: "Desenvolvedor único"
-period: "2026-06 – 2026-11"
+period: "2026-06 – present"
 client: "MCD Telecom"
 status: "Em desenvolvimento"
 stack: ["Ruby on Rails", "PostgreSQL", "Solid Queue", "Savon (SOAP)", "Nokogiri / XSD validation", "Vue 3", "TypeScript", "Pinia", "Docker", "Caddy"]

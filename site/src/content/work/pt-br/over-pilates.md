@@ -4,13 +4,13 @@ slug: "over-pilates"
 locale: "pt-br"
 category: "Websites"
 summary: "O site de um estúdio de Pilates, fisioterapia, massoterapia e nutrição, que explica cada serviço e leva o visitante a marcar pelo WhatsApp."
-role: "Desenvolvedor front-end"
+role: "Desenvolvedor único"
 period: "2026-04 – 2026-06"
 client: "Over Pilates"
 status: "Em produção"
 live: "https://www.overpilates.com.br"
 stack: ["Nuxt 4", "Vue 3", "Nuxt UI", "Tailwind CSS 4", "TypeScript", "Node.js hosting"]
-featured: false
+featured: true
 order: 11
 cover: "../../../assets/work/over-pilates/01-hero.webp"
 highlights:
@@ -34,7 +34,7 @@ screens:
 Um estúdio que oferece Pilates, fisioterapia, massoterapia e nutrição precisava de um site que explicasse cada serviço e levasse o visitante a uma conversa no WhatsApp. O site é em português e fala com quem procura um estúdio perto de casa.
 
 ## O que eu fiz
-Fiz o front-end do site, em Nuxt 4.
+Fiz o site sozinho, em Nuxt 4.
 
 - A estrutura inicial: o layout, o menu, o cabeçalho, o rodapé, a abertura da página e as seções da página inicial (serviços, diferenciais, a história da marca e a localização).
 - As páginas de cada serviço, além das páginas sobre e de contato, todas com a mesma abertura reaproveitada.

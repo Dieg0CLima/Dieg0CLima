@@ -1,12 +1,12 @@
 ---
-title: "FB DNS"
+title: "DNS gerenciado para provedores"
 slug: "dns-for-isps"
 locale: "pt-br"
 category: "Network & Telecom"
 summary: "DNS vendido como produto pronto a provedores de internet: cada provedor roda o próprio servidor, e uma central cuida das licenças e das listas de bloqueio de todos eles."
-role: "Desenvolvedor full stack (camada de gestão central e local)"
+role: "Desenvolvedor único"
 period: "2025-11 – 2026-10"
-client: "FB Consultoria"
+client: "Uma consultoria de redes"
 stack: ["Ruby on Rails", "FastAPI", "Vue 3", "PrimeVue", "Go", "Knot Resolver", "Knot DNS", "PostgreSQL", "Sidekiq", "Docker"]
 featured: false
 order: 3
@@ -21,8 +21,8 @@ O DNS é o catálogo da internet: traduz um nome, como um endereço de site, no 
 
 Uma consultoria de redes vende esse DNS a provedores regionais como um produto pronto. Cada provedor roda um ou mais servidores na própria rede, e a consultoria administra de um lugar só as licenças, as regras dos servidores e as listas de bloqueio de domínios de todos os clientes. Essas listas são aplicadas no próprio DNS, num formato chamado RPZ.
 
-## Como foi construído
-Trabalhei como desenvolvedor full stack nas duas camadas de gestão: a central, que a consultoria usa, e a local, que roda em cada provedor. O produto tem estas partes:
+## O que eu fiz
+Construí sozinho as duas camadas de gestão: a central, que a consultoria usa, e a local, que roda em cada provedor. Quem responde às consultas de DNS é o Knot, um software livre; o resto é meu:
 
 - A central, em Ruby on Rails: clientes, usuários, licenças, instalações, configurações dos servidores e catálogo de listas de bloqueio, com tarefas automáticas que sincronizam essas listas.
 - O licenciamento: quando uma instalação se conecta, a central confere se a licença está ativa, em carência, suspensa, revogada ou vencida, se o limite de instalações foi respeitado e se a máquina é a mesma, por uma comparação com pontuação que tolera pequenas diferenças. Cada decisão fica registrada.

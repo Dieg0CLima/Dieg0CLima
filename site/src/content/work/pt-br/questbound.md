@@ -5,7 +5,7 @@ locale: "pt-br"
 category: "Side projects"
 summary: "Uma mesa virtual de RPG para computador, que funciona sem internet e em que cada sistema de jogo é uma extensão."
 role: "Desenvolvedor único"
-period: "2026-06 – 2026-10"
+period: "2026-06 – present"
 status: "Em desenvolvimento"
 stack: ["Rust", "Tauri 2", "Vue 3", "TypeScript", "SQLite", "QuickJS (rquickjs)", "PixiJS", "Tokio / WebSockets", "JSON Schema", "Vitest"]
 featured: true
@@ -42,9 +42,9 @@ screens:
     mobile: true
 ---
 ## Contexto
-O Questbound é um projeto pessoal: uma mesa virtual para jogar RPG de mesa pelo computador. O mestre abre uma sessão, os jogadores entram, e todos compartilham as cenas com o mapa e as peças, as fichas de personagem, as anotações da campanha e o chat.
+O Questbound é um projeto pessoal: uma mesa virtual para jogar RPG de mesa pelo computador. A ideia veio de um amigo, e o desenvolvimento é meu. O mestre abre uma sessão, os jogadores entram, e todos compartilham as cenas com o mapa e as peças, as fichas de personagem, as anotações da campanha e o chat.
 
-As mesas virtuais que existem costumam ir para um de dois lados. Ou deixam quase tudo para extensões da comunidade, que rodam com pouco controle sobre o que podem fazer, ou trazem um único sistema de jogo preso no código. Eu queria um meio-termo: um núcleo pequeno e estável, em que cada sistema de jogo é só um módulo, e em que uma extensão de terceiros não consegue ler nem mudar o que não recebeu permissão para ver. Também defini algumas regras desde o começo. O app tem que funcionar sem internet e sem nenhuma extensão instalada, os dados da campanha são do usuário e saem com ele, e o programa precisa rodar bem em computador modesto.
+As mesas virtuais que existem costumam ir para um de dois lados. Ou deixam quase tudo para extensões da comunidade, que rodam com pouco controle sobre o que podem fazer, ou trazem um único sistema de jogo preso no código. A proposta é um meio-termo: um núcleo pequeno e estável, em que cada sistema de jogo é só um módulo, e em que uma extensão de terceiros não consegue ler nem mudar o que não recebeu permissão para ver. O projeto também tem algumas regras desde o começo. O app tem que funcionar sem internet e sem nenhuma extensão instalada, os dados da campanha são do usuário e saem com ele, e o programa precisa rodar bem em computador modesto.
 
 ## O que eu fiz
 Faço tudo sozinho: o núcleo em Rust, a interface em Vue 3 e o app de computador em Tauri.
@@ -68,4 +68,4 @@ Faço tudo sozinho: o núcleo em Rust, a interface em Vue 3 e o app de computado
 **Convites que expiram.** O link de convite para uma sessão expira e pode ser revogado. Revogar um convite desconecta quem entrou com ele.
 
 ## Onde está hoje
-Está em desenvolvimento. Os dois sistemas de jogo já funcionam como módulos, e o jogo em rede local já roda com convites.
+Está em desenvolvimento e, por enquanto, só passou por testes internos. Os dois sistemas de jogo já funcionam como módulos, e o jogo em rede local já roda com convites. O plano é lançar.

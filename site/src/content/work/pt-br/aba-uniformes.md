@@ -5,7 +5,7 @@ locale: "pt-br"
 category: "Websites"
 summary: "O site-catálogo de um fabricante de uniformes, feito para trocar uma landing page antiga e levar o visitante a pedir orçamento pelo WhatsApp."
 role: "Desenvolvedor único"
-period: "2026-10 – 2026-10"
+period: "2026-10 – present"
 client: "ABA Uniformes"
 status: "Em desenvolvimento"
 stack: ["Astro", "TypeScript", "Tailwind CSS 4", "React (islands)", "Playwright", "axe-core", "Vitest", "Vercel"]

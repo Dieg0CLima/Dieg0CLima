@@ -1,12 +1,12 @@
 ---
-title: "FB DNS"
+title: "Managed DNS for ISPs"
 slug: "dns-for-isps"
 locale: "en"
 category: "Network & Telecom"
 summary: "DNS sold to internet providers as a ready-made product: each provider runs its own server, and a central system handles licenses and blocklists for all of them."
-role: "Full-stack developer (central and local management layer)"
+role: "Sole developer"
 period: "2025-11 – 2026-10"
-client: "FB Consultoria"
+client: "A network consultancy"
 stack: ["Ruby on Rails", "FastAPI", "Vue 3", "PrimeVue", "Go", "Knot Resolver", "Knot DNS", "PostgreSQL", "Sidekiq", "Docker"]
 featured: false
 order: 3
@@ -21,8 +21,8 @@ DNS is the internet's directory: it turns a name, such as a website address, int
 
 A network consultancy sells this DNS to regional providers as a ready-made product. Each provider runs one or more servers on its own network, and the consultancy manages everyone's licenses, server rules and domain blocklists from one place. The blocklists are applied in the DNS itself, in a format called RPZ.
 
-## How it was built
-I worked as a full-stack developer on both management layers: the central one the consultancy uses, and the local one that runs at each provider. The product has these parts:
+## What I did
+I built both management layers on my own: the central one the consultancy uses, and the local one that runs at each provider. The DNS lookups themselves are answered by Knot, an open source server; the rest is mine:
 
 - The central system, in Ruby on Rails: customers, users, licenses, installations, server settings and the blocklist catalog, with automatic tasks that keep those lists in sync.
 - Licensing: when an installation connects, the central system checks whether the license is active, in its grace period, suspended, revoked or expired, whether the installation limit is respected and whether it is the same machine, through a scored comparison that tolerates small differences. Every decision is recorded.

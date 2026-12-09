@@ -1,12 +1,12 @@
 ---
-title: "FB DNS"
+title: "DNS gestionado para proveedores"
 slug: "dns-for-isps"
 locale: "es"
 category: "Network & Telecom"
 summary: "DNS vendido a proveedores de internet como un producto listo: cada proveedor corre su propio servidor, y una central se encarga de las licencias y las listas de bloqueo de todos."
-role: "Desarrollador full stack (capa de gestión central y local)"
+role: "Desarrollador único"
 period: "2025-11 – 2026-10"
-client: "FB Consultoria"
+client: "Una consultora de redes"
 stack: ["Ruby on Rails", "FastAPI", "Vue 3", "PrimeVue", "Go", "Knot Resolver", "Knot DNS", "PostgreSQL", "Sidekiq", "Docker"]
 featured: false
 order: 3
@@ -21,8 +21,8 @@ El DNS es el directorio de internet: traduce un nombre, como la dirección de un
 
 Una consultora de redes vende este DNS a proveedores regionales como un producto listo. Cada proveedor corre uno o más servidores en su propia red, y la consultora administra desde un solo lugar las licencias, las reglas de los servidores y las listas de bloqueo de dominios de todos sus clientes. Esas listas se aplican en el propio DNS, en un formato llamado RPZ.
 
-## Cómo se construyó
-Trabajé como desarrollador full stack en las dos capas de gestión: la central, que usa la consultora, y la local, que corre en cada proveedor. El producto tiene estas partes:
+## Lo que hice
+Construí solo las dos capas de gestión: la central, que usa la consultora, y la local, que corre en cada proveedor. Las consultas de DNS las responde Knot, un software libre; el resto es mío:
 
 - La central, en Ruby on Rails: clientes, usuarios, licencias, instalaciones, configuración de los servidores y catálogo de listas de bloqueo, con tareas automáticas que sincronizan esas listas.
 - El licenciamiento: cuando una instalación se conecta, la central revisa si la licencia está activa, en período de gracia, suspendida, revocada o vencida, si se respeta el límite de instalaciones y si la máquina es la misma, con una comparación por puntaje que tolera pequeñas diferencias. Cada decisión queda registrada.

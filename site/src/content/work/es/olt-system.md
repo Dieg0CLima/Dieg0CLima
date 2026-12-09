@@ -3,10 +3,11 @@ title: "OLT System"
 slug: "olt-system"
 locale: "es"
 category: "Network & Telecom"
-summary: "Sistema con el que un proveedor de internet activa y monitorea la fibra de cada cliente, y que reemplaza de a poco una versión anterior que ya estaba en uso."
+summary: "Producto con el que los proveedores de internet activan y monitorean la fibra de cada cliente. Reemplaza de a poco la primera versión, que también hice yo."
 role: "Desarrollador único"
-period: "2026-08 – 2026-11"
-status: "En desarrollo"
+period: "2026-08 – present"
+client: "MCD Telecom"
+status: "En producción parcial"
 stack: ["Elixir/OTP", "Phoenix", "PostgreSQL", "Oban", "SNMP", "Vue 3", "TypeScript", "IBM Carbon", "Docker"]
 featured: true
 order: 1
@@ -42,9 +43,9 @@ screens:
     caption: "Inicio de sesión."
 ---
 ## Contexto
-Un proveedor de internet por fibra conecta a cada cliente con un equipo central, la OLT. En la casa del cliente está la ONT, el pequeño equipo de fibra. Para que el cliente pueda navegar, alguien tiene que autorizar esa ONT en la OLT. Después, el equipo de trabajo sigue la señal, el tráfico y el recorrido físico de la fibra hasta la casa. OLT System es el sistema web para esa tarea, que usan el centro de operaciones de red (el NOC) y los técnicos de campo. Cada proveedor tiene su propia instalación, con su propia marca.
+Un proveedor de internet por fibra conecta a cada cliente con un equipo central, la OLT. En la casa del cliente está la ONT, el pequeño equipo de fibra. Para que el cliente pueda navegar, alguien tiene que autorizar esa ONT en la OLT. Después, el equipo de trabajo sigue la señal, el tráfico y el recorrido físico de la fibra hasta la casa. OLT System es el sistema web para esa tarea, que usan el centro de operaciones de red (el NOC) y los técnicos de campo. Es un producto para vender a proveedores, y cada uno tiene su propia instalación, con su propia marca. Hoy atiende a MCD Telecom.
 
-Ya había una primera versión en uso, hecha en Ruby on Rails. Funcionaba, pero tenía problemas de estructura: dos formas paralelas de representar lo mismo, permisos revisados solo en parte del sistema y comandos al equipo mezclados con escrituras en la base de datos. Cambiar todo de una vez era riesgoso: este código envía comandos a equipos reales, y un error deja clientes sin servicio.
+La primera versión, que también hice yo en Ruby on Rails, ya estaba en uso. Funcionaba, pero tenía problemas de estructura: dos formas paralelas de representar lo mismo, permisos revisados solo en parte del sistema y comandos al equipo mezclados con escrituras en la base de datos. Cambiar todo de una vez era riesgoso: este código envía comandos a equipos reales, y un error deja clientes sin servicio.
 
 ## Lo que hice
 Escribí toda la versión nueva, del servidor a las pantallas. El servidor está en Elixir, un lenguaje pensado para sistemas que hacen muchas cosas al mismo tiempo y aíslan las fallas, de modo que el problema de una OLT no tumba a las demás.
@@ -65,4 +66,4 @@ Escribí toda la versión nueva, del servidor a las pantallas. El servidor está
 **Separar las reglas del equipo.** La parte que habla con las OLTs está separada de las reglas de negocio. En lugar de un código para cada marca hay uno solo, y lo que cambia de una marca a otra son los comandos guardados. Cada conversación con una OLT tiene su propio tiempo límite. Si una OLT se cuelga, solo falla esa operación.
 
 ## Dónde está hoy
-En desarrollo. La versión nueva ya lee los datos de la anterior sin modificarlos, y cuál de las dos responde se decide función por función.
+Ya está en producción en MCD Telecom para la activación de clientes y el mapeo de las cajas de empalme y de distribución. El resto sigue en desarrollo, migrando función por función desde la primera versión.

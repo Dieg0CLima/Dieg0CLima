@@ -4,13 +4,13 @@ slug: "over-pilates"
 locale: "en"
 category: "Websites"
 summary: "Website for a Pilates, physiotherapy, massage and nutrition studio that explains each service and leads visitors to book on WhatsApp."
-role: "Front-end developer"
+role: "Sole developer"
 period: "2026-04 – 2026-06"
 client: "Over Pilates"
 status: "In production"
 live: "https://www.overpilates.com.br"
 stack: ["Nuxt 4", "Vue 3", "Nuxt UI", "Tailwind CSS 4", "TypeScript", "Node.js hosting"]
-featured: false
+featured: true
 order: 11
 cover: "../../../assets/work/over-pilates/01-hero.webp"
 highlights:
@@ -34,7 +34,7 @@ screens:
 A studio offering Pilates, physiotherapy, massage therapy and nutrition needed a website that explained each service and led visitors to a WhatsApp conversation. The site is in Portuguese and speaks to people looking for a studio near home.
 
 ## What I did
-I built the site's front end, in Nuxt 4.
+I built the site on my own, in Nuxt 4.
 
 - The initial structure: layout, menu, header, footer, the page opening and the home page sections (services, what sets the studio apart, the brand's story and the location).
 - A page for each service, plus the about and contact pages, all reusing the same opening.

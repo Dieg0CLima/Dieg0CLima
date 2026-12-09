@@ -5,7 +5,7 @@ locale: "es"
 category: "Business platforms"
 summary: "Emite las facturas de servicios de una empresa brasileña a partir de los datos que ya tiene, como su sistema de gestión o planillas, y revisa cada una antes de enviarla al sistema fiscal."
 role: "Desarrollador único"
-period: "2026-06 – 2026-11"
+period: "2026-06 – present"
 client: "MCD Telecom"
 status: "En desarrollo"
 stack: ["Ruby on Rails", "PostgreSQL", "Solid Queue", "Savon (SOAP)", "Nokogiri / XSD validation", "Vue 3", "TypeScript", "Pinia", "Docker", "Caddy"]

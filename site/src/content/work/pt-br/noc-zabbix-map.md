@@ -5,7 +5,7 @@ locale: "pt-br"
 category: "Network & Telecom"
 summary: "Um mapa para a equipe que monitora a rede de um provedor ver, num só lugar, por onde passa cada fibra e qual enlace está lotado ou caído."
 role: "Desenvolvedor único"
-period: "2026-02 – 2026-10"
+period: "2026-02 – present"
 client: "MCD Telecom"
 status: "Em produção"
 stack: ["Ruby on Rails", "Vue 3", "TypeScript", "PostgreSQL", "Zabbix API", "Action Cable", "IBM Carbon", "Leaflet", "Playwright", "Docker"]
@@ -61,4 +61,4 @@ Junto com o mapa, fiz um serviço de relatórios: ele liga cada cliente do siste
 **Fontes e bibliotecas dentro do pacote.** A produção roda numa rede interna, então tudo o que a tela usa, inclusive as fontes, vai junto na instalação. A troca da biblioteca de componentes visuais, do PrimeVue para o IBM Carbon, foi feita em etapas.
 
 ## Onde está hoje
-Está em produção no NOC do provedor. O sistema nasceu para atender várias empresas numa mesma instalação e está sendo ajustado para uma instalação por cliente, sem quebrar o modo antigo durante a transição.
+Está em uso no NOC da MCD Telecom desde o início de 2026, e os relatórios em PDF também estão em uso lá. O sistema nasceu para atender várias empresas numa mesma instalação e está sendo ajustado para uma instalação por cliente, sem quebrar o modo antigo durante a transição.

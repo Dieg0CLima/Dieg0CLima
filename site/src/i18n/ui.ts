@@ -79,14 +79,13 @@ const en = {
     ] as [string, string][],
   },
   pipeline: {
-    title: 'From the OLT to the NOC',
-    lead: 'Where the software I build for internet providers does its work: from the fiber equipment to the screen of the team that watches the network.',
+    title: 'Software for internet providers',
+    lead: 'Four separate products I built, each for a different part of running a provider.',
     steps: [
-      { n: '01', stage: 'SOURCE', title: 'OLT / ONT', detail: 'GPON · SNMP' },
-      { n: '02', stage: 'COLLECT', title: 'Elixir/OTP + Oban', detail: 'provisioning · telemetry' },
-      { n: '03', stage: 'MONITOR', title: 'Zabbix', detail: 'live status · traffic' },
-      { n: '04', stage: 'SERVE', title: 'Rails', detail: 'APIs · real time' },
-      { n: '05', stage: 'OPERATE', title: 'NOC map', detail: 'Vue 3 + TypeScript' },
+      { n: '01', stage: 'ACTIVATION', title: 'OLT System', detail: 'Elixir · fiber' },
+      { n: '02', stage: 'MONITORING', title: 'NOC map', detail: 'Rails · Zabbix' },
+      { n: '03', stage: 'DNS', title: 'Managed DNS', detail: 'Rails · Knot' },
+      { n: '04', stage: 'ACCESS', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
     ],
   },
   principles: {
@@ -136,7 +135,7 @@ const en = {
       category ? `Showing ${n} case ${n === 1 ? 'study' : 'studies'} in ${category}` : `Showing all ${n} case studies`,
   },
   case: {
-    facts: { role: 'Role', period: 'Period', client: 'Client', status: 'Status', live: 'Live' },
+    facts: { role: 'Role', period: 'Period', client: 'Client', status: 'Status', live: 'Live', present: 'present' },
     highlights: 'Highlights',
     screens: 'Screens',
     fictitious: 'Captured locally with fictitious data.',
@@ -233,14 +232,13 @@ const ptBr: Dict = {
     ],
   },
   pipeline: {
-    title: 'Da OLT ao NOC',
-    lead: 'Onde atua o software que faço para provedores de internet: do equipamento de fibra até a tela da equipe que vigia a rede.',
+    title: 'Software para provedores',
+    lead: 'Quatro produtos separados que construí, cada um para uma parte diferente da operação de um provedor.',
     steps: [
-      { n: '01', stage: 'ORIGEM', title: 'OLT / ONT', detail: 'GPON · SNMP' },
-      { n: '02', stage: 'COLETA', title: 'Elixir/OTP + Oban', detail: 'provisionamento · telemetria' },
-      { n: '03', stage: 'MONITORA', title: 'Zabbix', detail: 'status ao vivo · tráfego' },
-      { n: '04', stage: 'SERVE', title: 'Rails', detail: 'APIs · tempo real' },
-      { n: '05', stage: 'OPERA', title: 'Mapa do NOC', detail: 'Vue 3 + TypeScript' },
+      { n: '01', stage: 'ATIVAÇÃO', title: 'OLT System', detail: 'Elixir · fibra' },
+      { n: '02', stage: 'MONITORAMENTO', title: 'Mapa do NOC', detail: 'Rails · Zabbix' },
+      { n: '03', stage: 'DNS', title: 'DNS gerenciado', detail: 'Rails · Knot' },
+      { n: '04', stage: 'ACESSO', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
     ],
   },
   principles: {
@@ -287,7 +285,7 @@ const ptBr: Dict = {
       category ? `Mostrando ${n} ${n === 1 ? 'estudo de caso' : 'estudos de caso'} em ${category}` : `Mostrando todos os ${n} estudos de caso`,
   },
   case: {
-    facts: { role: 'Papel', period: 'Período', client: 'Cliente', status: 'Status', live: 'No ar' },
+    facts: { role: 'Papel', period: 'Período', client: 'Cliente', status: 'Status', live: 'No ar', present: 'até hoje' },
     highlights: 'Destaques',
     screens: 'Telas',
     fictitious: 'Capturadas localmente com dados fictícios.',
@@ -382,14 +380,13 @@ const es: Dict = {
     ],
   },
   pipeline: {
-    title: 'De la OLT al NOC',
-    lead: 'Dónde actúa el software que hago para proveedores de internet: del equipo de fibra a la pantalla del equipo que vigila la red.',
+    title: 'Software para proveedores',
+    lead: 'Cuatro productos separados que construí, cada uno para una parte distinta de la operación de un proveedor.',
     steps: [
-      { n: '01', stage: 'ORIGEN', title: 'OLT / ONT', detail: 'GPON · SNMP' },
-      { n: '02', stage: 'RECOLECTA', title: 'Elixir/OTP + Oban', detail: 'aprovisionamiento · telemetría' },
-      { n: '03', stage: 'MONITOREA', title: 'Zabbix', detail: 'estado en vivo · tráfico' },
-      { n: '04', stage: 'SIRVE', title: 'Rails', detail: 'APIs · tiempo real' },
-      { n: '05', stage: 'OPERA', title: 'Mapa del NOC', detail: 'Vue 3 + TypeScript' },
+      { n: '01', stage: 'ACTIVACIÓN', title: 'OLT System', detail: 'Elixir · fibra' },
+      { n: '02', stage: 'MONITOREO', title: 'Mapa del NOC', detail: 'Rails · Zabbix' },
+      { n: '03', stage: 'DNS', title: 'DNS gestionado', detail: 'Rails · Knot' },
+      { n: '04', stage: 'ACCESO', title: 'RadiusHub', detail: 'RADIUS · TACACS+' },
     ],
   },
   principles: {
@@ -436,7 +433,7 @@ const es: Dict = {
       category ? `Mostrando ${n} ${n === 1 ? 'caso de estudio' : 'casos de estudio'} en ${category}` : `Mostrando los ${n} casos de estudio`,
   },
   case: {
-    facts: { role: 'Rol', period: 'Período', client: 'Cliente', status: 'Estado', live: 'En línea' },
+    facts: { role: 'Rol', period: 'Período', client: 'Cliente', status: 'Estado', live: 'En línea', present: 'actualidad' },
     highlights: 'Destacados',
     screens: 'Pantallas',
     fictitious: 'Capturadas localmente con datos ficticios.',

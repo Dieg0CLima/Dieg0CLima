@@ -4,9 +4,9 @@ slug: "radiushub"
 locale: "pt-br"
 category: "Network & Telecom"
 summary: "Controla quem entra na rede de um provedor e quem administra os equipamentos dela, e junta num só lugar os registros que esses equipamentos geram, para a equipe investigar um incidente."
-role: "Desenvolvedor full stack"
-period: "2026-06 – 2026-10"
-client: "FB Consultoria"
+role: "Desenvolvedor único"
+period: "2026-06 – present"
+client: "Uma consultoria de redes"
 status: "Em desenvolvimento"
 stack: ["Ruby on Rails", "Vue 3", "PrimeVue", "FreeRADIUS", "tac_plus-ng (TACACS+)", "PostgreSQL", "OpenSearch", "Vector", "Sidekiq", "Docker Compose"]
 featured: false
@@ -20,8 +20,8 @@ screens: []
 ## Contexto
 Um provedor de rede precisa controlar dois tipos de acesso. Um é o de assinantes e funcionários que entram na rede por roteadores, switches e pontos de Wi-Fi; o padrão para isso se chama RADIUS. O outro é o de administradores que entram nesses próprios equipamentos para configurá-los, controlado pelo padrão TACACS+. O RadiusHub cuida dos dois. Ele é feito para as equipes de operação de rede (o NOC) e de segurança e atende vários clientes isolados entre si. Além do controle de acesso, junta os registros que os equipamentos emitem, para que a equipe possa investigar o que aconteceu.
 
-## Como foi construído
-Trabalhei como desenvolvedor full stack no produto. O servidor é em Ruby on Rails e o painel em Vue 3, e o trabalho incluiu:
+## O que eu fiz
+Construí o produto sozinho. O servidor é em Ruby on Rails e o painel em Vue 3. O trabalho incluiu:
 
 - A especificação do produto: os requisitos e as primeiras decisões de arquitetura.
 - A ligação com o FreeRADIUS, o servidor de RADIUS, e com o tac_plus-ng, o de TACACS+. Os dois leem usuários, grupos e equipamentos do mesmo banco de dados do painel.

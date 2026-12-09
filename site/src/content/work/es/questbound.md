@@ -5,7 +5,7 @@ locale: "es"
 category: "Side projects"
 summary: "Una mesa virtual de rol para computadora que funciona sin internet y en la que cada sistema de juego es una extensión."
 role: "Desarrollador único"
-period: "2026-06 – 2026-10"
+period: "2026-06 – present"
 status: "En desarrollo"
 stack: ["Rust", "Tauri 2", "Vue 3", "TypeScript", "SQLite", "QuickJS (rquickjs)", "PixiJS", "Tokio / WebSockets", "JSON Schema", "Vitest"]
 featured: true
@@ -42,9 +42,9 @@ screens:
     mobile: true
 ---
 ## Contexto
-Questbound es un proyecto personal: una mesa virtual para jugar rol de mesa en la computadora. El director de juego abre una sesión, los jugadores se unen y todos comparten las escenas con su mapa y sus fichas, las hojas de personaje, las notas de la campaña y el chat.
+Questbound es un proyecto personal: una mesa virtual para jugar rol de mesa en la computadora. La idea vino de un amigo, y el desarrollo es mío. El director de juego abre una sesión, los jugadores se unen y todos comparten las escenas con su mapa y sus fichas, las hojas de personaje, las notas de la campaña y el chat.
 
-Las mesas virtuales que existen suelen ir hacia uno de dos lados. O dejan casi todo en manos de extensiones de la comunidad, que corren con poco control sobre lo que pueden hacer, o traen un único sistema de juego fijo en el código. Yo quería un punto intermedio: un núcleo pequeño y estable donde cada sistema de juego sea solo un módulo, y donde una extensión de terceros no pueda leer ni cambiar nada a lo que no se le dio acceso. También fijé algunas reglas desde el principio. La aplicación tiene que funcionar sin internet y sin ninguna extensión instalada, los datos de la campaña son del usuario y se van con él, y tiene que andar bien en una computadora modesta.
+Las mesas virtuales que existen suelen ir hacia uno de dos lados. O dejan casi todo en manos de extensiones de la comunidad, que corren con poco control sobre lo que pueden hacer, o traen un único sistema de juego fijo en el código. La propuesta es un punto intermedio: un núcleo pequeño y estable donde cada sistema de juego sea solo un módulo, y donde una extensión de terceros no pueda leer ni cambiar nada a lo que no se le dio acceso. También hay algunas reglas desde el principio. La aplicación tiene que funcionar sin internet y sin ninguna extensión instalada, los datos de la campaña son del usuario y se van con él, y tiene que andar bien en una computadora modesta.
 
 ## Lo que hice
 Hago todo yo: el núcleo en Rust, la interfaz en Vue 3 y la aplicación de escritorio en Tauri.
@@ -68,4 +68,4 @@ Hago todo yo: el núcleo en Rust, la interfaz en Vue 3 y la aplicación de escri
 **Invitaciones que vencen.** El enlace de invitación a una sesión vence y se puede revocar. Revocar una invitación desconecta a quien entró con ella.
 
 ## Dónde está hoy
-En desarrollo. Los dos sistemas de juego ya funcionan como módulos, y el juego en red local ya corre con invitaciones.
+En desarrollo y, por ahora, solo con pruebas internas. Los dos sistemas de juego ya funcionan como módulos, y el juego en red local ya corre con invitaciones. El plan es lanzarlo.

@@ -5,7 +5,7 @@ locale: "en"
 category: "Network & Telecom"
 summary: "A map that lets an internet provider's network operations team see, in one place, where each fiber runs and which link is saturated or down."
 role: "Sole developer"
-period: "2026-02 – 2026-10"
+period: "2026-02 – present"
 client: "MCD Telecom"
 status: "In production"
 stack: ["Ruby on Rails", "Vue 3", "TypeScript", "PostgreSQL", "Zabbix API", "Action Cable", "IBM Carbon", "Leaflet", "Playwright", "Docker"]
@@ -61,4 +61,4 @@ Alongside the map, I built a reporting service: it matches each customer in the 
 **Everything ships in the package.** Production runs on an internal network, so everything the interface uses, fonts included, goes into the installation. The move of the component library from PrimeVue to IBM Carbon happened in stages.
 
 ## Where it stands
-In production at the provider's NOC. The system started out serving several companies from one installation and is being adjusted to one installation per customer, keeping the old mode working during the transition.
+In use at MCD Telecom's NOC since early 2026, and the PDF reports are in use there too. The system started out serving several companies from one installation and is being adjusted to one installation per customer, keeping the old mode working during the transition.
