@@ -271,7 +271,7 @@ const ptBr: Dict = {
       'No trabalho, uso o Claude Code e o Maestri, principalmente para gerar código e documentação. O GPT entra só para fazer imagens em projetos pessoais.',
       'Reviso tudo o que a IA entrega. Como escrevo os testes antes do código, são eles que me ajudam a conferir o que ela fez. Decisões, deploy e conversa com cliente ficam comigo.',
       'Uma vez deixei a IA com acesso à mesma branch que ia para produção e tive de depurar e corrigir os erros à mão. Desde então, mantenho o que a IA mexe separado do que está em produção.',
-      'Aviso aos clientes que uso IA. O motivo é simples: prefiro gastar meu tempo estudando arquitetura, padrões de projeto e levantamento de requisitos do que sintaxe.',
+      'Aviso aos clientes que uso IA. O motivo é simples: prefiro gastar meu tempo estudando arquitetura, padrões de projeto e levantamento de requisitos a estudar sintaxe.',
     ],
     example: { label: '', text: '' },
   },
