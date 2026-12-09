@@ -3,7 +3,7 @@ title: "NOC Network Map"
 slug: "noc-zabbix-map"
 locale: "en"
 category: "Network & Telecom"
-summary: "Network map and inventory for an ISP's NOC: fiber routes, sites and devices drawn on a map, with live Zabbix status on every link."
+summary: "A map that lets an internet provider's network operations team see, in one place, where each fiber runs and which link is saturated or down."
 role: "Sole developer"
 period: "2026-02 – 2026-10"
 client: "MCD Telecom"
@@ -13,63 +13,52 @@ featured: true
 order: 2
 cover: "../../../assets/work/noc-zabbix-map/03-map-editor.webp"
 highlights:
-  - "Map editor for sites, devices and fiber cables, with live Zabbix metrics on each link"
-  - "Link classification from Zabbix items: traffic level, port down, CRC/error alerts"
-  - "Fiber splice (fusion) diagrams per cable with draft, validation, publish and snapshots"
-  - "KMZ/KML import through a provider pipeline with preview before apply"
-  - "Multiple Zabbix connections via JSON-RPC API or direct read on its database"
+  - "The state of each fiber cable on the map (traffic, outage, errors) comes from Zabbix readings"
+  - "Imports the network the provider already had in KMZ files, the Google Earth format, with a preview before applying"
+  - "Runs inside the provider's internal network without fetching anything from the internet"
 screens:
   - file: "../../../assets/work/noc-zabbix-map/03-map-editor.webp"
-    caption: "Map editor: POPs and fiber cables of a fictitious metro backbone."
+    caption: "Map editor: points of presence and fiber cables of a fictitious metro network."
   - file: "../../../assets/work/noc-zabbix-map/03b-site-inspector.webp"
-    caption: "Selecting a POP opens an inspector with its devices and live ICMP status."
+    caption: "Clicking a point of presence shows its equipment and whether each device answers on the network right now."
   - file: "../../../assets/work/noc-zabbix-map/02-network-maps.webp"
-    caption: "Maps are visual workspaces, with KMZ import."
+    caption: "Working maps, with import of Google Earth files (KMZ)."
   - file: "../../../assets/work/noc-zabbix-map/04-sites.webp"
-    caption: "Sites inventory, the source of truth for the map."
+    caption: "The list of network sites that feeds the map."
   - file: "../../../assets/work/noc-zabbix-map/06-devices.webp"
-    caption: "Devices inventory linked to sites and Zabbix hosts."
+    caption: "Equipment at each site, linked to what Zabbix monitors."
   - file: "../../../assets/work/noc-zabbix-map/07-device-detail.webp"
-    caption: "Device detail with interfaces and Zabbix monitoring tabs."
+    caption: "Device detail, with its ports and Zabbix monitoring."
   - file: "../../../assets/work/noc-zabbix-map/08-zabbix-connections.webp"
-    caption: "Zabbix connections (API or database)."
+    caption: "Connections to Zabbix, through its API or straight from its database."
   - file: "../../../assets/work/noc-zabbix-map/05-site-detail.webp"
     caption: "Site detail."
 ---
 ## Context
-A regional ISP's network operations center watches its backbone in Zabbix, but Zabbix does not know where the fiber physically runs or which cable connects which site. This project gives the NOC a single map of the network: points of presence, devices and fiber routes on a geographic map, each one tied to the Zabbix hosts and items that describe its health.
+The NOC is the team that watches over an internet provider's network. At this regional provider, the NOC followed the network in Zabbix, a monitoring tool that measures traffic and raises an alarm when a device goes down. But Zabbix has no idea where the fiber runs down the street, or which cable connects one building to another. That lived somewhere else. When a link went down or filled up, there was no single screen that answered both questions: what is wrong, and where is it.
 
-## The problem
-The operational picture was split between the monitoring system and whatever documented the physical plant. Operators had no view that answered "which link is saturated or down, and where is it" in one place. The map also had to accept existing outside-plant drawings (KMZ files), authenticate against the company's Active Directory, and keep working on an internal network without external CDNs for fonts and assets.
+There were three requirements. The map had to accept the network drawings the provider already kept in KMZ files, the Google Earth format, use the company's existing login, and work inside the internal network without fetching anything from the internet.
 
-## What I built
-- A Rails 8 API (`/api/v1`) with JWT auth, LDAP/Active Directory login with local fallback, and admin/editor/viewer roles.
-- A network model of maps, sites (POPs), nodes, cables with polyline points, devices and device interfaces.
-- Zabbix connections per organization in API, database or hybrid mode, with a local cache of hosts and items and direct reads on PostgreSQL or MySQL Zabbix databases.
-- Cable monitoring: Zabbix items bound to a cable by role (bandwidth in/out, status, errors, CRC) and turned into an operational state, traffic level and alert level.
-- Real-time map updates over Action Cable: a channel per map, with payload builders for node metrics, cable metrics and recent events.
-- Fiber splice diagrams per cable, edited as a draft, validated, published and versioned with snapshots.
-- KMZ/KML import with a provider registry, archive/KML parsing, input guards and a choice of new or existing map as destination.
-- A Vue 3 + TypeScript front with a Leaflet map editor, inventory pages, device dashboards and a custom fusion-diagram layout and routing engine, migrated to IBM Carbon web components, with Playwright end-to-end tests for the main flows.
+## What I did
+I built the whole system: the Ruby on Rails server and the Vue 3 interface.
 
-Alongside the map, I also built a companion **report service** (Rails, with Python/pandas/matplotlib/fpdf2 called through PyCall) and a small Nuxt front for it: it links customers from the ISP's ERP systems to Zabbix interfaces and generates PDF traffic, equipment and DDoS reports from Zabbix trends.
+- The network inventory: points of presence (the buildings or shelters that hold the provider's equipment), devices, ports and fiber cables, all drawn on a map.
+- The link to Zabbix: each cable is tied to the Zabbix readings that say how it is doing (traffic in and out, port down, transmission errors). The map updates itself without a page reload.
+- Splice diagrams, which show which fiber in one cable is joined to which fiber in the next. They are edited as drafts, checked, published and kept as versions. I wrote the drawing of these diagrams from scratch.
+- Import of Google Earth files, with a preview of what will change before it is applied.
+- Login through the company's Active Directory, with a local fallback, and three permission levels: admin, edit and view only.
+- Automated tests that open the system in a real browser and walk through the main flows.
 
-## Architecture
-The API keeps controllers thin and puts logic in service objects grouped by domain, with a `Zabbix::` layer for the JSON-RPC client and the database fetchers. The front is organized by domain (maps, inventory, monitoring, Zabbix) with services injected through a plugin rather than created ad hoc.
+Alongside the map, I built a reporting service: it matches each customer in the provider's management system to the ports that serve them in Zabbix, and produces PDF reports on traffic, equipment and denial-of-service (DDoS) attacks.
 
-- `zabbix-map-front` (Vue 3, Pinia, Carbon, Leaflet) -> REST `/api/v1` + Action Cable `MapChannel`
-- `zabbix-map-api` (Rails 8, Devise-JWT, Solid Queue/Cable) -> PostgreSQL
-- `Zabbix::*` fetchers -> Zabbix JSON-RPC API or Zabbix database (read-only)
-- `MapMetricsBroadcastJob` -> pushes node/cable metrics and events to subscribed maps
-- Deploy: Docker images on GHCR, composed with PostgreSQL
+## Decisions
+**Two ways into Zabbix.** Each connection can use the official Zabbix API, read its database directly, or both. A local copy of the device and reading lists keeps the map from overloading Zabbix every time someone opens it.
 
-## Key decisions
-**Two ways to reach Zabbix.** Each connection can use the JSON-RPC API, read the Zabbix database directly, or both, with a local host/item cache so map rendering does not hammer Zabbix.
+**Work out cable health on the server.** The server decides whether each cable is fine, busy or in trouble and sends the answer ready to draw. The screen only paints it, so the rule lives in one place.
 
-**Link health derived on the server.** The API classifies each cable from its bound items (traffic level, port down, physical alert) and sends a normalized payload, so the front only renders state.
+**Import through an in-between format.** A Google Earth file is translated into the system's own format before it reaches the map. If another file type shows up later, it only needs a new translator; nothing else changes.
 
-**Import through a canonical format.** Providers (KMZ first) translate to an internal versioned contract; the import engine never knows the source format, and every run supports preview before apply and produces a report.
+**Everything ships in the package.** Production runs on an internal network, so everything the interface uses, fonts included, goes into the installation. The move of the component library from PrimeVue to IBM Carbon happened in stages.
 
-**Single tenant per installation.** The API was built multi-organization, and is being moved behind a tenancy resolver (`TENANCY_MODE`) toward one customer per deploy, keeping the multi mode compatible during the transition.
-
-**Carbon web components, self-hosted fonts.** The front moved from PrimeVue to IBM Carbon in phases, with IBM Plex bundled locally because production runs on an internal network.
+## Where it stands
+In production at the provider's NOC. The system started out serving several companies from one installation and is being adjusted to one installation per customer, keeping the old mode working during the transition.

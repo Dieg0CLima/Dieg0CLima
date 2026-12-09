@@ -3,7 +3,7 @@ title: "OLT System"
 slug: "olt-system"
 locale: "en"
 category: "Network & Telecom"
-summary: "GPON management platform for ISPs: provisions and monitors ONTs across OLTs, replacing an earlier Rails service flow by flow."
+summary: "Software an internet provider uses to switch on and watch over each customer's fiber connection, replacing an older version that was already in use, one piece at a time."
 role: "Sole developer"
 period: "2026-08 – 2026-11"
 status: "In development"
@@ -12,69 +12,57 @@ featured: true
 order: 1
 cover: "../../../assets/work/olt-system/06-ont-detail.webp"
 highlights:
-  - "ONT provisioning on OLTs via CLI templates stored as validated YAML, with dry-run"
-  - "Native SNMP telemetry, ONT discovery and drift reconciliation against real equipment"
-  - "Strangler-fig migration from the v1 service, routed per business flow (v1/shadow/v2)"
-  - "Neutral-network model: partners, scoped RBAC with fine-grained actions, audit log"
-  - "Self-contained production installer with doctor, upgrade, backup and restore"
+  - "Every change to the stored commands runs through a simulation, which never touches a production OLT"
+  - "The old version is retired one function at a time, with both running side by side before each switch"
+  - "Commands for each OLT brand and model live in the system and can change without a new release"
 screens:
   - file: "../../../assets/work/olt-system/06-ont-detail.webp"
-    caption: "ONT detail: optical power, optical distance and traffic, with history per metric. Without a live reading from the OLT, the status fields say so instead of being made up."
+    caption: "ONT detail: optical signal, distance and traffic, with the history of each reading. When there is no live reading from the OLT, the field says so instead of showing a made-up value."
   - file: "../../../assets/work/olt-system/05-topology-map.webp"
-    caption: "Topology map: POPs, CEOs and CTOs of one locality, with alert legend."
+    caption: "Fiber network map for one area: points of presence, splice boxes and distribution boxes, with alerts."
   - file: "../../../assets/work/olt-system/02-olts.webp"
-    caption: "OLT inventory (fictitious OLTs on documentation IPs)."
+    caption: "OLT list, with fictitious equipment and addresses."
   - file: "../../../assets/work/olt-system/03-olt-detail.webp"
-    caption: "OLT detail: ONT totals, telemetry cards and history. Empty values stay empty instead of being made up."
+    caption: "OLT detail: ONT totals, readings and history."
   - file: "../../../assets/work/olt-system/04-onts.webp"
-    caption: "Provisioned ONTs with their state machine status."
+    caption: "Activated ONTs, each showing the stage it is in."
   - file: "../../../assets/work/olt-system/07-ctos.webp"
-    caption: "CTOs of a locality with splitter and port occupancy."
+    caption: "Distribution boxes in one area, with free and used ports."
   - file: "../../../assets/work/olt-system/08-ceos.webp"
-    caption: "Splice closures (CEOs) linked to OLT slot/PON."
+    caption: "Splice boxes linked to the OLT port their fiber comes from."
   - file: "../../../assets/work/olt-system/13-alerts.webp"
-    caption: "Network alerts with acknowledge and silence flows."
+    caption: "Network alerts, with acknowledge and silence."
   - file: "../../../assets/work/olt-system/14-access-profiles.webp"
-    caption: "Fine-grained access profiles (RBAC)."
+    caption: "Access profiles: who can see and do what."
   - file: "../../../assets/work/olt-system/15-audit.webp"
-    caption: "Audit trail of every change."
+    caption: "A record of every change and who made it."
   - file: "../../../assets/work/olt-system/16-branding.webp"
-    caption: "White-label branding per installation."
+    caption: "Each installation carries the provider's brand."
   - file: "../../../assets/work/olt-system/00-login.webp"
     caption: "Login."
 ---
 ## Context
-ISPs running GPON networks manage optical line terminals (OLTs) and the customer ONTs attached to them: authorizing ONTs, reading optical levels, tracking where each fiber goes. OLT System is a platform for that work, with a web console for NOC operators and field teams. It is single-tenant (one installation per provider) and white-label (each installation carries the provider's own branding).
+A fiber internet provider connects every customer to a central piece of equipment called an OLT. At the customer's home sits the ONT, the small fiber box. Before the customer can get online, someone has to authorize that ONT on the OLT. After that, the team keeps an eye on signal, traffic and the physical path the fiber takes to the house. OLT System is the web application for that work, used by the network operations team (the NOC) and by field technicians. Each provider gets its own installation, under its own brand.
 
-## The problem
-An earlier Rails service already provisioned and monitored ONTs in production, but its own design review lists the debts: two parallel domain models, three different ways of deciding an OLT's vendor, authorization applied to only a few endpoints, database transactions wrapped around Telnet commands, and SNMP done by shelling out to CLI tools. Replacing it in one cutover was risky: the code controls physical equipment, so a regression disconnects customers in the field.
+A first version was already in use, written in Ruby on Rails. It worked, but its structure had problems: two parallel ways of representing the same thing, permissions checked in only part of the system, and equipment commands tangled up with database writes. Replacing it in one go was risky: this code sends commands to real equipment, and a bug knocks customers offline.
 
-## What I built
-- An Elixir umbrella API (10 OTP apps) with a pure domain core, an ONT state machine and use cases behind ports.
-- A generic CLI driver that runs vendor/model-specific command sets and templates (YAML, database as source of truth) over SSH/Telnet, with a per-OLT lock and declarative output parsing.
-- An SNMP adapter on OTP's native `:snmp` for telemetry, ONT discovery and position lookup, driven by a per-vendor OID catalog.
-- Background jobs on Oban: periodic telemetry collection, drift reconciliation between the database and the real OLT, VLAN import; all automations start disabled and are toggled, rescheduled or triggered from the UI.
-- A migration app that reads the v1 database by polling and routes each business flow as `:v1`, `:shadow` (v2 runs alongside v1) or `:v2`.
-- Own authentication (Bcrypt, opaque tokens stored only as SHA-256 hashes), LDAP login, roles with geographic/partner scopes, fine-grained access profiles and audited denials.
-- A Vue 3 + IBM Carbon console: OLT and ONT screens, ONT authorization flow, outside-plant topology on a Leaflet map (closures, splitters, terminal boxes), alerts with silences and history, automation and queue panels, partner and user admin, white-label branding.
-- Docker dev environment, `mix release` production images and a single-file installer with doctor, upgrade/rollback, backup and restore.
+## What I did
+I wrote the whole new version, from the server to the screens. The server is in Elixir, a language built for systems that do many things at once and keep failures isolated, so a problem with one OLT does not take the others down.
 
-## Architecture
-The backend follows a hexagonal layout enforced by the umbrella: `core` holds entities, use cases and ports and depends on nothing else; adapters (`persistence`, `auth`, `queue`, `snmp_adapter`, `device_drivers`, `web`) implement those ports and are wired by configuration. Phoenix runs API-only: REST/JSON plus Channels for live alerts, PON diagnostics and telemetry.
+- Talking to the OLTs in two ways: terminal commands (SSH or Telnet) to configure them, and SNMP, the standard protocol for reading network equipment, to measure signal and traffic.
+- Background tasks: regular collection of readings, a check that what the system has on record matches what is actually on the OLT, and import of the virtual networks (VLANs) configured on it. They all start switched off, and operators turn them on, reschedule or trigger them from the screen.
+- Its own login or the company directory (LDAP), profiles that limit each user to a region or a partner, and a log of every denied action.
+- The Vue 3 dashboard: OLT and ONT screens, the authorization flow, the fiber network map, alerts and user management.
+- A single-file installer that also checks the installation, upgrades, rolls back, and takes and restores backups.
 
-- `web` (Phoenix/Bandit) -> `core` use cases -> ports
-- `device_drivers` (SSH/Telnet CLI) and `snmp_adapter` (SNMP v2c) talk to the OLTs
-- `persistence`, `auth`, `queue` each use their own Ecto repo on a dedicated PostgreSQL
-- `migration` reads the v1 PostgreSQL read-only and syncs OLTs by their v1 id
-- `olt_web` (Vue 3, Pinia, Carbon, Leaflet) consumes the API and channels
+## Decisions
+**Replace the old system gradually.** I chose to migrate one function at a time instead of switching everything over in a day. Each function goes through three stages: the old version answers; both run together so the results can be compared; the new one takes over. Reads such as readings and maps move before actions that change the equipment, and every switch is a manual decision recorded in the configuration.
 
-## Key decisions
-**Strangler fig instead of a rewrite cutover.** The old system is replaced gradually, and each business flow migrates on its own: read flows (telemetry, topology) before writes to equipment, a shadow period running alongside v1, and promotion only by a manual decision recorded in config (ADR 0012).
+**Simulate before touching the equipment.** The commands for each OLT brand and model are stored in the system, and the provider can adjust them. That is why every change to those commands first goes through a three-level simulation: the structure of the command, the filled-in values and, when one exists, a lab OLT. The simulation never runs against a production OLT.
 
-**Hexagonal umbrella on Elixir/OTP.** Ports in a pure core and one OTP app per adapter make the dependency rule a compile-time boundary, and OTP supervision gives per-operation timeouts and fault isolation when talking to OLTs (ADRs 0001-0003, 0013).
+**Hand it to a person when in doubt.** Activating an ONT takes several commands in a row, and sometimes one fails halfway. The system records exactly which steps finished. It only undoes them on its own when it knows what was applied; otherwise it flags the operation for someone to review.
 
-**Command sets as configuration, with a mandatory dry-run.** Vendor commands live as versioned YAML in the database, editable per installation; a three-level dry-run, that is, a simulation (structure, variable substitution, lab OLT when available), must pass before a change applies, and never runs against production OLTs (ADRs 0014, 0016, 0017).
+**Keep the rules apart from the hardware.** The part that talks to the OLTs is kept apart from the business rules. Instead of separate code for each brand there is a single piece, and what changes between brands is the stored commands. Every conversation with an OLT has its own time limit. If one OLT hangs, only that operation fails.
 
-**Partial failures classified, not guessed.** Drivers return exactly which steps completed; the core compensates automatically only when every executed step had a deterministic answer, otherwise it flags the operation for a human (ADRs 0013, 0018).
-
-**One generic driver, templates carry the vendor difference.** Instead of a driver per vendor, templates are keyed by vendor, OLT model and action, with a compatibility guard between template and OLT (ADR 0028).
+## Where it stands
+In development. The new version already reads the old one's data without changing it, and which of the two answers is decided function by function.

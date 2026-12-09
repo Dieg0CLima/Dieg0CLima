@@ -3,7 +3,7 @@ title: "Mapa de rede para NOC"
 slug: "noc-zabbix-map"
 locale: "pt-br"
 category: "Network & Telecom"
-summary: "Mapa e inventário de rede para o NOC de um provedor de internet: rotas de fibra, sites e dispositivos desenhados em um mapa, com status ao vivo do Zabbix em cada enlace."
+summary: "Um mapa para a equipe que monitora a rede de um provedor ver, num só lugar, por onde passa cada fibra e qual enlace está lotado ou caído."
 role: "Desenvolvedor único"
 period: "2026-02 – 2026-10"
 client: "MCD Telecom"
@@ -13,63 +13,52 @@ featured: true
 order: 2
 cover: "../../../assets/work/noc-zabbix-map/03-map-editor.webp"
 highlights:
-  - "Editor de mapa para sites, dispositivos e cabos de fibra, com métricas ao vivo do Zabbix em cada enlace"
-  - "Classificação de enlaces a partir de itens do Zabbix: nível de tráfego, porta down, alertas de CRC/erros"
-  - "Diagramas de fusão de fibra por cabo com rascunho, validação, publicação e snapshots"
-  - "Importação de KMZ/KML por um pipeline de provedores com pré-visualização antes de aplicar"
-  - "Múltiplas conexões Zabbix via API JSON-RPC ou leitura direta no banco de dados dele"
+  - "O estado de cada cabo de fibra no mapa (tráfego, queda, erros) vem das medições do Zabbix"
+  - "Importa a rede que o provedor já tinha desenhada em arquivos KMZ, o formato do Google Earth, com prévia antes de aplicar"
+  - "Roda dentro da rede interna do provedor, sem buscar nada na internet"
 screens:
   - file: "../../../assets/work/noc-zabbix-map/03-map-editor.webp"
-    caption: "Editor de mapa: POPs e cabos de fibra de um backbone metropolitano fictício."
+    caption: "Editor do mapa: pontos de presença e cabos de fibra de uma rede metropolitana fictícia."
   - file: "../../../assets/work/noc-zabbix-map/03b-site-inspector.webp"
-    caption: "Selecionar um POP abre um inspetor com seus dispositivos e o status ICMP ao vivo."
+    caption: "Ao clicar num ponto de presença, aparecem os equipamentos dele e se cada um responde na rede agora."
   - file: "../../../assets/work/noc-zabbix-map/02-network-maps.webp"
-    caption: "Os mapas são espaços de trabalho visuais, com importação de KMZ."
+    caption: "Os mapas de trabalho, com importação de arquivos do Google Earth (KMZ)."
   - file: "../../../assets/work/noc-zabbix-map/04-sites.webp"
-    caption: "Inventário de sites, a fonte da verdade do mapa."
+    caption: "Cadastro dos locais da rede, que alimenta o mapa."
   - file: "../../../assets/work/noc-zabbix-map/06-devices.webp"
-    caption: "Inventário de dispositivos vinculados a sites e hosts do Zabbix."
+    caption: "Equipamentos de cada local, ligados ao que o Zabbix monitora."
   - file: "../../../assets/work/noc-zabbix-map/07-device-detail.webp"
-    caption: "Detalhe do dispositivo com abas de interfaces e monitoramento Zabbix."
+    caption: "Detalhe do equipamento, com as portas e o monitoramento do Zabbix."
   - file: "../../../assets/work/noc-zabbix-map/08-zabbix-connections.webp"
-    caption: "Conexões Zabbix (API ou banco de dados)."
+    caption: "Conexões com o Zabbix, pela API ou direto pelo banco de dados."
   - file: "../../../assets/work/noc-zabbix-map/05-site-detail.webp"
-    caption: "Detalhe do site."
+    caption: "Detalhe de um local."
 ---
 ## Contexto
-O centro de operações de rede de um provedor de internet regional acompanha seu backbone no Zabbix, mas o Zabbix não sabe por onde a fibra passa fisicamente nem qual cabo conecta qual site. Este projeto dá ao NOC um único mapa da rede: pontos de presença, dispositivos e rotas de fibra em um mapa geográfico, cada um vinculado aos hosts e itens do Zabbix que descrevem sua saúde.
+O NOC é a equipe que vigia a rede de um provedor de internet. Neste provedor regional, o NOC acompanhava a rede no Zabbix, uma ferramenta de monitoramento que mede tráfego e avisa quando um equipamento cai. Só que o Zabbix não sabe por onde a fibra passa na rua nem qual cabo liga um prédio a outro. Essa parte ficava em outros lugares. Quando um enlace caía ou lotava, ninguém tinha uma tela que respondesse de uma vez: qual é o problema, e onde ele está.
 
-## O problema
-O panorama operacional estava dividido entre o sistema de monitoramento e o que quer que documentasse a planta física. Os operadores não tinham uma visão que respondesse "qual enlace está saturado ou caído, e onde ele está" em um só lugar. O mapa também precisava aceitar desenhos de rede externa já existentes (arquivos KMZ), autenticar no Active Directory da empresa e continuar funcionando em uma rede interna sem CDNs externas para fontes e assets.
+Havia três exigências. O mapa precisava aceitar os desenhos de rede que o provedor já tinha em arquivos KMZ, o formato do Google Earth, usar o mesmo login da empresa e funcionar dentro da rede interna, sem buscar nada na internet.
 
-## O que construí
-- Uma API em Rails 8 (`/api/v1`) com autenticação JWT, login LDAP/Active Directory com fallback local e papéis admin/editor/viewer.
-- Um modelo de rede com mapas, sites (POPs), nós, cabos com pontos de polilinha, dispositivos e interfaces de dispositivos.
-- Conexões Zabbix por organização em modo API, banco de dados ou híbrido, com cache local de hosts e itens e leitura direta em bancos Zabbix PostgreSQL ou MySQL.
-- Monitoramento de cabos: itens do Zabbix vinculados a um cabo por papel (banda de entrada/saída, status, erros, CRC) e convertidos em estado operacional, nível de tráfego e nível de alerta.
-- Atualizações do mapa em tempo real via Action Cable: um channel por mapa, com builders de payload para métricas de nós, métricas de cabos e eventos recentes.
-- Diagramas de fusão de fibra por cabo, editados como rascunho, validados, publicados e versionados com snapshots.
-- Importação de KMZ/KML com um registro de provedores, parsing de arquivo compactado/KML, proteções de entrada e escolha entre mapa novo ou existente como destino.
-- Um front em Vue 3 + TypeScript com editor de mapa em Leaflet, páginas de inventário, dashboards de dispositivos e um motor próprio de layout e roteamento de diagramas de fusão, migrado para web components do IBM Carbon, com testes end-to-end em Playwright para os fluxos principais.
+## O que eu fiz
+Construí o sistema inteiro: o servidor em Ruby on Rails e a tela em Vue 3.
 
-Junto com o mapa, também construí um **serviço de relatórios** complementar (Rails, com Python/pandas/matplotlib/fpdf2 chamados via PyCall) e um pequeno front em Nuxt para ele: ele vincula clientes dos sistemas ERP do provedor a interfaces do Zabbix e gera relatórios em PDF de tráfego, equipamentos e DDoS a partir dos trends do Zabbix.
+- O cadastro da rede: pontos de presença (os prédios ou abrigos com equipamento do provedor), equipamentos, portas e cabos de fibra, todos desenhados num mapa.
+- A ligação com o Zabbix: cada cabo é associado às medições do Zabbix que dizem como ele está (tráfego de entrada e saída, porta caída, erros de transmissão). O mapa se atualiza sozinho, sem recarregar a página.
+- Os diagramas de fusão, que mostram qual fibra de um cabo está emendada em qual fibra do outro. São editados como rascunho, conferidos, publicados e guardados por versão. Escrevi o desenho desses diagramas do zero.
+- A importação dos arquivos do Google Earth, com prévia do que vai mudar antes de aplicar.
+- Login pelo Active Directory da empresa, com acesso local de reserva, e três níveis de permissão: administrar, editar e só ver.
+- Testes automáticos que abrem o sistema num navegador de verdade e percorrem os fluxos principais.
 
-## Arquitetura
-A API mantém os controllers enxutos e coloca a lógica em service objects agrupados por domínio, com uma camada `Zabbix::` para o cliente JSON-RPC e os fetchers de banco de dados. O front é organizado por domínio (mapas, inventário, monitoramento, Zabbix), com serviços injetados por um plugin em vez de criados ad hoc.
+Junto com o mapa, fiz um serviço de relatórios: ele liga cada cliente do sistema de gestão do provedor às portas que o atendem no Zabbix e gera PDFs de tráfego, de equipamentos e de ataques de negação de serviço (DDoS).
 
-- `zabbix-map-front` (Vue 3, Pinia, Carbon, Leaflet) -> REST `/api/v1` + Action Cable `MapChannel`
-- `zabbix-map-api` (Rails 8, Devise-JWT, Solid Queue/Cable) -> PostgreSQL
-- Fetchers `Zabbix::*` -> API JSON-RPC do Zabbix ou banco de dados do Zabbix (somente leitura)
-- `MapMetricsBroadcastJob` -> envia métricas de nós/cabos e eventos para os mapas inscritos
-- Deploy: imagens Docker no GHCR, compostas com PostgreSQL
+## Decisões
+**Ler o Zabbix por dois caminhos.** Cada conexão pode usar a API oficial do Zabbix, ler direto o banco de dados dele, ou os dois. Uma cópia local da lista de equipamentos e medições evita que abrir o mapa sobrecarregue o Zabbix.
 
-## Decisões-chave
-**Duas formas de chegar ao Zabbix.** Cada conexão pode usar a API JSON-RPC, ler o banco de dados do Zabbix diretamente ou ambos, com um cache local de hosts/itens para que a renderização do mapa não sobrecarregue o Zabbix.
+**Calcular a saúde do cabo no servidor.** O servidor decide se cada cabo está bem, carregado ou com problema e manda o resultado pronto. A tela só pinta. Assim a regra fica num lugar só.
 
-**Saúde do enlace calculada no servidor.** A API classifica cada cabo a partir dos itens vinculados (nível de tráfego, porta down, alerta físico) e envia um payload normalizado, então o front apenas renderiza o estado.
+**Importar por um formato intermediário.** O arquivo do Google Earth é traduzido para um formato próprio antes de entrar no mapa. Se amanhã chegar outro tipo de arquivo, basta um tradutor novo; o resto não muda.
 
-**Importação por um formato canônico.** Os provedores (KMZ primeiro) traduzem para um contrato interno versionado; o motor de importação nunca conhece o formato de origem, e toda execução permite pré-visualização antes de aplicar e gera um relatório.
+**Fontes e bibliotecas dentro do pacote.** A produção roda numa rede interna, então tudo o que a tela usa, inclusive as fontes, vai junto na instalação. A troca da biblioteca de componentes visuais, do PrimeVue para o IBM Carbon, foi feita em etapas.
 
-**Single-tenant por instalação.** A API foi construída como multiorganização e está sendo colocada atrás de um resolvedor de tenancy (`TENANCY_MODE`) rumo a um cliente por deploy, mantendo o modo multi compatível durante a transição.
-
-**Web components do Carbon, fontes auto-hospedadas.** O front migrou do PrimeVue para o IBM Carbon em fases, com o IBM Plex empacotado localmente porque a produção roda em uma rede interna.
+## Onde está hoje
+Está em produção no NOC do provedor. O sistema nasceu para atender várias empresas numa mesma instalação e está sendo ajustado para uma instalação por cliente, sem quebrar o modo antigo durante a transição.

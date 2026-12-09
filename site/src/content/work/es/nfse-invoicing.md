@@ -3,7 +3,7 @@ title: "Plataforma de facturación NFS-e"
 slug: "nfse-invoicing"
 locale: "es"
 category: "Business platforms"
-summary: "Una plataforma multi-tenant que automatiza la emisión de facturas de servicios brasileñas (NFS-e) desde ERP y bases de datos hacia los sistemas fiscales municipales y nacional."
+summary: "Emite las facturas de servicios de una empresa brasileña a partir de los datos que ya tiene, como su sistema de gestión o planillas, y revisa cada una antes de enviarla al sistema fiscal."
 role: "Desarrollador único"
 period: "2026-06 – 2026-11"
 client: "MCD Telecom"
@@ -12,42 +12,34 @@ stack: ["Ruby on Rails", "PostgreSQL", "Solid Queue", "Savon (SOAP)", "Nokogiri 
 featured: true
 order: 8
 highlights:
-  - "Núcleo Rails hexagonal: dominio, casos de uso y adaptadores, con las decisiones registradas en 16 ADRs"
-  - "Enruta por tipo de nota y luego por proveedor: SOAP municipal (Ginfes) y API nacional de NFS-e"
-  - "Automatizaciones versionadas: fuente, mapeo, documento canónico, vista previa, envío"
-  - "API de entrada para el ERP con API keys con alcance, rotables y con límites de tasa"
-  - "Instalador de un solo archivo: TLS vía Caddy, backups de Postgres, upgrade y rollback"
+  - "Señala los campos obligatorios que faltan antes del envío, y no después del rechazo del sistema fiscal"
+  - "Se conecta con sistemas de facturación municipales y con el sistema nacional de NFS-e de Brasil"
+  - "El sistema de gestión del proveedor puede pedir facturas por su cuenta, con una clave de acceso propia y limitada"
 screens: []
 ---
 ## Contexto
-En Brasil, una empresa que vende servicios, como un proveedor de internet que factura planes mensuales, tiene que emitir una factura electrónica de servicios (NFS-e) por cada cobro. La factura va a un sistema fiscal municipal o al sistema nacional de NFS-e, y cada uno tiene su propio protocolo, esquema XML y reglas. Esta plataforma se ubica entre los datos de facturación de la empresa y esos sistemas, y permite a los operadores configurar y ejecutar la emisión de facturas para uno o más tenants.
+En Brasil, quien vende un servicio emite una factura electrónica de servicios, la NFS-e, por cada cobro. Un proveedor de internet, por ejemplo, emite una por cada mensualidad. La factura va al sistema del municipio o al sistema nacional de NFS-e, y cada uno tiene su propio formato y sus propias reglas. Esta plataforma está entre los datos de cobro de la empresa y esos sistemas: el operador configura de dónde vienen los datos, los revisa y manda emitir.
 
-## El problema
-El punto de partida era un servicio Rails en el que los controllers llamaban directamente a clases de integración concretas, con un proveedor municipal cableado en el flujo (ADR 0001). Agregar tenants, el sistema nacional y nuevos tipos de documento habría sumado más acoplamiento. Los datos de las facturas además viven en lugares distintos: un ERP, una base de datos SQL o planillas. Un campo obligatorio faltante solo aparecía cuando el proveedor rechazaba el documento, lo que era demasiado tarde para que el operador corrigiera el mapeo (ADR 0013).
+El punto de partida era un servicio en Ruby on Rails atado a un solo sistema de facturación municipal. Sumar otra empresa, el sistema nacional o un tipo nuevo de factura habría obligado a tocar varias partes del código. Y había un problema cotidiano: los datos de las facturas venían de lugares distintos (el sistema de gestión del proveedor, una base de datos, planillas), y un campo obligatorio vacío recién aparecía cuando el sistema fiscal rechazaba la factura. Para entonces ya era tarde para que el operador corrigiera la configuración.
 
-## Qué construí
-- **invoice_service**: una API en Rails para enviar, consultar y cancelar lotes de NFS-e, además de gestión de tenants con una configuración separada por tenant (proveedor, referencia del certificado, credenciales, reglas fiscales).
-- Adaptadores de proveedor para un web service SOAP municipal (Ginfes, vía Savon) y para el sistema nacional de NFS-e, con traductores de payload canónico y validación de XML contra esquemas XSD versionados.
-- Un motor de automatizaciones: definiciones de automatización versionadas, perfiles de fuentes de datos (consulta PostgreSQL, XLSX, CSV, lista manual, ERP), mapeo de campos hacia un documento fiscal canónico, una vista previa en dry-run y ciclos de ejecución corridos como jobs en segundo plano.
-- Un verificador de cobertura del mapeo que lista los campos obligatorios que el mapeo no completa antes de que se despache un ciclo.
-- Una API de integración de entrada para que el ERP del proveedor de internet (HubSoft) pueda solicitar facturas directamente, autenticada con API keys de máquina vinculadas a un tenant, una automatización y un entorno.
-- **invoice_front**: una SPA en Vue 3 + TypeScript para lotes, facturas, tenants, fuentes de datos, definiciones y ciclos de automatización, perfiles de proveedores e integraciones de entrada.
-- **invoice_platform** e **invoice_installer**: stacks de Docker Compose para desarrollo y producción, y un instalador Bash autocontenido con `install`, `doctor`, `upgrade`, `backup`, `restore` y `uninstall`.
+## Lo que hice
+Reorganicé el servicio y construí lo que faltaba, del servidor a las pantallas.
 
-## Arquitectura
-El backend sigue una disposición hexagonal: `app/domain` (entidades, políticas, puertos), `app/use_cases` (autenticación, lotes, facturas, tenants, automatizaciones, integraciones de entrada) y `app/adapters` (fuentes de entrada y middleware de la API, proveedores de salida, documentos, persistencia, autenticación). Los controllers de Rails se quedan donde Rails los espera y actúan como adaptadores de entrada delgados. Un ciclo de automatización se ejecuta como una cadena de jobs de Solid Queue: materializar los registros de la fuente, validarlos, procesar cada registro, despacharlo al proveedor, consultar su estado y finalizar.
+- La emisión, consulta y cancelación de facturas por lotes, con una configuración separada para cada empresa atendida: certificado digital, credenciales y reglas fiscales.
+- La conexión con Ginfes, un sistema de facturación que usan muchos municipios brasileños, y con el sistema nacional de NFS-e. Cada factura se valida contra el formato oficial antes del envío.
+- Las automatizaciones: el operador elige la fuente (una consulta a la base de datos, una planilla, una lista manual o el sistema de gestión), indica qué columna corresponde a cada campo de la factura y ve una vista previa antes de emitir. Después, el lote corre solo: busca los datos, los revisa, los envía y consulta el resultado.
+- Un verificador que lista, antes del envío, los campos obligatorios que la configuración deja vacíos.
+- Una entrada para que el sistema de gestión del proveedor, HubSoft, pida facturas por su cuenta.
+- El panel web en Vue 3 y un instalador de un solo archivo que instala, revisa, actualiza, vuelve a la versión anterior, hace y restaura respaldos y desinstala.
 
-- En producción, Caddy sirve el front-end compilado y hace proxy de `/api/*` hacia el backend Rails en el mismo dominio, así que no se necesita CORS.
-- Postgres aloja las bases de datos principal, de caché y de colas. Las imágenes se publican en GHCR.
-- El instalador embebe el archivo compose de producción y admite TLS con Let's Encrypt o un modo "edge" en el que un proxy externo termina el TLS.
+## Decisiones
+**Reorganizar de a poco.** El servicio ya estaba en uso, así que elegí no reescribirlo de una vez. Primero envolví el envío anterior en una estructura nueva; después reemplacé las partes una por una, empezando por el envío, la consulta y la cancelación.
 
-## Decisiones clave
-**Rebanadas hexagonales incrementales.** El primer puerto, caso de uso y adaptador envolvieron el despachador de lotes legado en lugar de hacer una reescritura big-bang (ADR 0001). Luego, registros explícitos reemplazaron al despachador para envío, consulta y cancelación (ADR 0007, 0008).
+**Decidir primero el tipo de factura y después el destino.** El sistema determina qué tipo de documento está emitiendo y recién entonces elige a qué sistema fiscal va. Así, un tipo nuevo de factura no obliga a modificar las integraciones con los sistemas fiscales.
 
-**Enrutar por tipo de documento y luego por proveedor.** `note_type` se almacena en los lotes y en los registros RPS, y una capa de documentos resuelve el tipo antes que el proveedor, así que los nuevos tipos de documento no requieren reescribir código de proveedores (ADR 0009, 0010).
+**Fuentes de datos registradas en pantalla.** Las bases de datos, las planillas y el sistema de gestión se registran como fuentes, con una prueba de conexión. Las credenciales se guardan cifradas: se aceptan al registrarlas y nunca se vuelven a mostrar.
 
-**Mantener los controllers en Rails.** Mover los controllers a una carpeta de adaptadores habría agregado costo estructural con poco beneficio, así que la frontera hexagonal cubre solo dominio, casos de uso y adaptadores (ADR 0011).
+**Una clave propia para cada integración.** La clave que usa el sistema de gestión vale solo para una empresa y un entorno. Se guarda de forma que ni la base de datos revela su valor, limita los intentos fallidos y, cuando se reemplaza, la anterior sigue funcionando 7 días para que la integración no se corte en medio del cambio.
 
-**Perfiles genéricos de fuentes de datos.** Las fuentes son `source_type` más configuración JSON más credenciales cifradas, con un endpoint de vista previa que prueba la conexión. Las credenciales se aceptan al escribir pero nunca se devuelven (ADR 0012).
-
-**Credenciales de máquina con alcance para las llamadas entrantes.** Las API keys del ERP tienen prefijo y se almacenan hasheadas, están vinculadas a un tenant y un entorno fijos, se rotan con un período de gracia de 7 días, solo los administradores de la plataforma pueden crearlas o modificarlas y se limitan ante fallas de autenticación (ADR 0015).
+## Dónde está hoy
+En desarrollo, hecho para MCD Telecom.
