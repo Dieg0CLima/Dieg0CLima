@@ -2,16 +2,14 @@
 // pt-BR and es are translations of it: same facts, nothing added.
 import type { Locale } from './config';
 
-type Tone = 'primary' | 'link' | 'accent' | 'ok';
-
 const en = {
   meta: {
-    homeTitle: 'Diego Costa Lima · Full Stack Developer, Network & Telecom Software',
+    homeTitle: 'Diego Costa Lima · Full Stack Developer, software for ISPs',
     homeDescription:
-      'I build software that runs internet service providers: from SNMP on the OLT to the screen in the NOC. Case studies in Elixir, Ruby, TypeScript and Vue.',
+      'Full stack developer: web platforms, business systems and websites in Ruby, Elixir, TypeScript and Vue, specializing in software for internet service providers.',
     workTitle: 'Work · Diego Costa Lima',
     workDescription: (n: number) =>
-      `${n} case studies across ISP software, business platforms, websites and side projects, with architecture, decisions and screens.`,
+      `${n} case studies across business platforms, websites, ISP software and side projects, with architecture, decisions and screens.`,
     caseTitle: (t: string) => `${t} · Diego Costa Lima`,
     notFoundTitle: 'Page not found · Diego Costa Lima',
     notFoundDescription: 'This page is not on the network.',
@@ -49,21 +47,23 @@ const en = {
     'Side projects': 'Side projects',
   } as Record<string, string>,
   hero: {
-    tagline: 'Full Stack Developer · Network & Telecom Software',
-    lead: 'I build software that runs internet service providers: from SNMP on the OLT to the screen in the NOC.',
+    tagline: 'Full Stack Developer · Specialist in software for ISPs',
+    lead: 'I build web platforms, business systems and websites, from Ruby on Rails and Elixir APIs to Vue 3 and TypeScript interfaces. My specialty is software for internet service providers: from SNMP on the OLT to the screen in the NOC.',
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brazil',
     cta: 'See my work',
   },
   selected: {
     title: 'Selected work',
-    lead: 'Six case studies, from the fiber to the browser.',
+    lead: (n: number) => `${n} case ${n === 1 ? 'study' : 'studies'} picked from the areas I work in.`,
     all: (n: number) => `All case studies (${n})`,
   },
   about: {
     title: 'About',
     bullets: [
-      'I build software for ISPs: GPON provisioning, OLT/ONT telemetry, fiber topology maps, DNS and RADIUS, all integrated with Zabbix.',
+      'I build everything from APIs and internal dashboards to public websites: multi-tenant platforms, NFS-e invoice issuing, a B2G sales CRM and websites for local businesses.',
       'I work across the stack: Ruby on Rails APIs, Elixir/OTP services, Python microservices and Vue 3 / React frontends in TypeScript.',
+      'My specialty is software for ISPs: GPON provisioning and OLT/ONT telemetry, fiber plant topology, a NOC network map integrated with Zabbix, DNS and RADIUS.',
+      'I integrate with systems that are hard to talk to: network equipment over SNMP and SSH, Zabbix, the municipal and national NFS-e systems and public procurement APIs.',
       'I ship things people can install: Docker images on GHCR, one-command production installers and CI on GitHub Actions.',
       "I care about honest data: if a value doesn't exist, the screen says so instead of making up a number.",
       'In my spare time I build Questbound, an offline-first virtual tabletop for RPGs in Rust + Tauri + Vue.',
@@ -73,6 +73,7 @@ const en = {
       ['Network & Telecom', 'GPON/OLT provisioning over SNMP, Zabbix integration, DNS (Knot, BIND, RPZ) and FreeRADIUS'],
       ['Backend', 'Ruby on Rails APIs, Elixir/OTP services with Oban, FastAPI/Flask microservices, PostgreSQL'],
       ['Frontend', 'Vue 3 + TypeScript, Nuxt, React, Astro and design systems (IBM Carbon)'],
+      ['Websites & product', 'Nuxt and Astro sites with Tailwind, accessibility tests with axe and Playwright, and conversion through WhatsApp'],
       ['Delivery', 'Docker, one-command production installers, GHCR images and GitHub Actions'],
     ] as [string, string][],
   },
@@ -105,8 +106,15 @@ const en = {
   },
   contact: {
     title: 'Contact',
-    lead: 'GitHub is the one channel. Most of my work is in private repositories, described in the case studies.',
+    lead: 'Email is the most direct way to reach me. Most of my work is in private repositories, described in the case studies; the public ones are on GitHub.',
+    /** name of the e-mail channel (the other channels are brand names, the same in every language) */
+    email: 'Email',
     publicRepo: 'PUBLIC REPOSITORY',
+    /** one line of context under each public repository card, keyed by repository name */
+    repoContext: {
+      olt_installer: 'OLT System installer',
+      'zabbix-map-api': 'NOC Network Map API',
+    } as Record<string, string>,
   },
   footer: {
     quote: 'If the ONT is online and the tests are green, the coffee is well deserved.',
@@ -117,9 +125,12 @@ const en = {
     home: 'Home',
     title: 'Work',
     lead: (n: number) =>
-      `${n} case studies across ISP software, business platforms, websites and side projects. Screens are captured locally with fictitious data.`,
+      `${n} case studies across business platforms, websites, ISP software and side projects. Screens are captured locally with fictitious data.`,
     count: (n: number) => `${n} case ${n === 1 ? 'study' : 'studies'}`,
     all: 'All',
+    /** announced to screen readers when the /work/ filter changes; no category = all */
+    showing: (n: number, category?: string) =>
+      category ? `Showing ${n} case ${n === 1 ? 'study' : 'studies'} in ${category}` : `Showing all ${n} case studies`,
   },
   case: {
     facts: { role: 'Role', period: 'Period', client: 'Client', status: 'Status', live: 'Live' },
@@ -144,12 +155,12 @@ export type Dict = typeof en;
 
 const ptBr: Dict = {
   meta: {
-    homeTitle: 'Diego Costa Lima · Desenvolvedor Full Stack, Software para Redes e Telecom',
+    homeTitle: 'Diego Costa Lima · Dev Full Stack, software para provedores',
     homeDescription:
-      'Construo software que faz provedores de internet funcionarem: do SNMP na OLT até a tela do NOC. Estudos de caso em Elixir, Ruby, TypeScript e Vue.',
+      'Desenvolvedor full stack: plataformas web, sistemas de negócio e sites em Ruby, Elixir, TypeScript e Vue, com especialidade em software para provedores de internet.',
     workTitle: 'Trabalhos · Diego Costa Lima',
     workDescription: (n) =>
-      `${n} estudos de caso entre software para provedores, plataformas de negócio, sites e projetos pessoais, com arquitetura, decisões e telas.`,
+      `${n} estudos de caso entre plataformas de negócio, sites, software para provedores e projetos pessoais, com arquitetura, decisões e telas.`,
     caseTitle: (t) => `${t} · Diego Costa Lima`,
     notFoundTitle: 'Página não encontrada · Diego Costa Lima',
     notFoundDescription: 'Esta página não está na rede.',
@@ -187,21 +198,23 @@ const ptBr: Dict = {
     'Side projects': 'Projetos pessoais',
   },
   hero: {
-    tagline: 'Desenvolvedor Full Stack · Software para Redes e Telecom',
-    lead: 'Construo software que faz provedores de internet funcionarem: do SNMP na OLT até a tela do NOC.',
+    tagline: 'Desenvolvedor Full Stack · Especialista em software para provedores',
+    lead: 'Construo plataformas web, sistemas de negócio e sites, de APIs em Ruby on Rails e Elixir a interfaces em Vue 3 e TypeScript. Minha especialidade é software para provedores de internet: do SNMP na OLT até a tela do NOC.',
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brasil',
     cta: 'Ver meus trabalhos',
   },
   selected: {
     title: 'Trabalhos selecionados',
-    lead: 'Seis estudos de caso, da fibra ao navegador.',
+    lead: (n) => `${n} ${n === 1 ? 'estudo de caso escolhido' : 'estudos de caso escolhidos'} entre as áreas em que trabalho.`,
     all: (n) => `Todos os estudos de caso (${n})`,
   },
   about: {
     title: 'Sobre',
     bullets: [
-      'Construo software para provedores de internet: provisionamento GPON, telemetria de OLT/ONT, mapas de topologia de fibra, DNS e RADIUS, tudo integrado ao Zabbix.',
+      'Construo de APIs e painéis internos a sites públicos: plataformas multi-tenant, emissão de NFS-e, um CRM de vendas B2G e sites para negócios locais.',
       'Trabalho em toda a stack: APIs em Ruby on Rails, serviços em Elixir/OTP, microsserviços em Python e frontends em Vue 3 / React com TypeScript.',
+      'Minha especialidade é software para provedores de internet: provisionamento GPON e telemetria de OLT/ONT, topologia da rede de fibra, mapa de rede do NOC integrado ao Zabbix, DNS e RADIUS.',
+      'Integro com sistemas difíceis: equipamentos de rede via SNMP e SSH, o Zabbix, os sistemas de NFS-e municipais e nacional e APIs de compras públicas.',
       'Entrego coisas que dá para instalar: imagens Docker no GHCR, instaladores de produção com um só comando e CI no GitHub Actions.',
       'Me importo com dados honestos: se um valor não existe, a tela diz isso em vez de inventar um número.',
       'No tempo livre, construo o Questbound, uma mesa virtual offline-first para RPG em Rust + Tauri + Vue.',
@@ -211,6 +224,7 @@ const ptBr: Dict = {
       ['Redes e Telecom', 'Provisionamento GPON/OLT via SNMP, integração com Zabbix, DNS (Knot, BIND, RPZ) e FreeRADIUS'],
       ['Backend', 'APIs em Ruby on Rails, serviços Elixir/OTP com Oban, microsserviços FastAPI/Flask, PostgreSQL'],
       ['Frontend', 'Vue 3 + TypeScript, Nuxt, React, Astro e design systems (IBM Carbon)'],
+      ['Sites e produto', 'Sites em Nuxt e Astro com Tailwind, testes de acessibilidade com axe e Playwright, e conversão pelo WhatsApp'],
       ['Entrega', 'Docker, instaladores de produção com um só comando, imagens no GHCR e GitHub Actions'],
     ],
   },
@@ -243,8 +257,13 @@ const ptBr: Dict = {
   },
   contact: {
     title: 'Contato',
-    lead: 'O GitHub é o único canal. A maior parte do meu trabalho está em repositórios privados, descritos nos estudos de caso.',
+    lead: 'O e-mail é o caminho mais direto para falar comigo. A maior parte do meu trabalho está em repositórios privados, descritos nos estudos de caso; os públicos estão no GitHub.',
+    email: 'E-mail',
     publicRepo: 'REPOSITÓRIO PÚBLICO',
+    repoContext: {
+      olt_installer: 'Instalador do OLT System',
+      'zabbix-map-api': 'API do Mapa de rede para NOC',
+    },
   },
   footer: {
     quote: 'Se a ONT está online e os testes estão verdes, o café está mais que merecido.',
@@ -255,9 +274,11 @@ const ptBr: Dict = {
     home: 'Início',
     title: 'Trabalhos',
     lead: (n) =>
-      `${n} estudos de caso entre software para provedores, plataformas de negócio, sites e projetos pessoais. As telas foram capturadas localmente com dados fictícios.`,
+      `${n} estudos de caso entre plataformas de negócio, sites, software para provedores e projetos pessoais. As telas foram capturadas localmente com dados fictícios.`,
     count: (n) => `${n} ${n === 1 ? 'estudo de caso' : 'estudos de caso'}`,
     all: 'Todos',
+    showing: (n, category) =>
+      category ? `Mostrando ${n} ${n === 1 ? 'estudo de caso' : 'estudos de caso'} em ${category}` : `Mostrando todos os ${n} estudos de caso`,
   },
   case: {
     facts: { role: 'Papel', period: 'Período', client: 'Cliente', status: 'Status', live: 'No ar' },
@@ -280,12 +301,12 @@ const ptBr: Dict = {
 
 const es: Dict = {
   meta: {
-    homeTitle: 'Diego Costa Lima · Desarrollador Full Stack, Software para Redes y Telecom',
+    homeTitle: 'Diego Costa Lima · Dev Full Stack, software para proveedores',
     homeDescription:
-      'Construyo software que hace funcionar a proveedores de internet: desde el SNMP en la OLT hasta la pantalla del NOC. Casos de estudio en Elixir, Ruby, TypeScript y Vue.',
+      'Desarrollador full stack: plataformas web, sistemas de negocio y sitios web en Ruby, Elixir, TypeScript y Vue, con especialidad en software para proveedores de internet.',
     workTitle: 'Trabajos · Diego Costa Lima',
     workDescription: (n) =>
-      `${n} casos de estudio de software para proveedores, plataformas de negocio, sitios web y proyectos personales, con arquitectura, decisiones y pantallas.`,
+      `${n} casos de estudio de plataformas de negocio, sitios web, software para proveedores y proyectos personales, con arquitectura, decisiones y pantallas.`,
     caseTitle: (t) => `${t} · Diego Costa Lima`,
     notFoundTitle: 'Página no encontrada · Diego Costa Lima',
     notFoundDescription: 'Esta página no está en la red.',
@@ -323,21 +344,23 @@ const es: Dict = {
     'Side projects': 'Proyectos personales',
   },
   hero: {
-    tagline: 'Desarrollador Full Stack · Software para Redes y Telecom',
-    lead: 'Construyo software que hace funcionar a proveedores de internet: desde el SNMP en la OLT hasta la pantalla del NOC.',
+    tagline: 'Desarrollador Full Stack · Especialista en software para proveedores',
+    lead: 'Construyo plataformas web, sistemas de negocio y sitios web, desde APIs en Ruby on Rails y Elixir hasta interfaces en Vue 3 y TypeScript. Mi especialidad es el software para proveedores de internet: desde el SNMP en la OLT hasta la pantalla del NOC.',
     meta: 'Elixir · Ruby · TypeScript · Vue | Brasília, DF, Brasil',
     cta: 'Ver mis trabajos',
   },
   selected: {
     title: 'Trabajos destacados',
-    lead: 'Seis casos de estudio, de la fibra al navegador.',
+    lead: (n) => `${n} ${n === 1 ? 'caso de estudio elegido' : 'casos de estudio elegidos'} entre las áreas en las que trabajo.`,
     all: (n) => `Todos los casos de estudio (${n})`,
   },
   about: {
     title: 'Sobre mí',
     bullets: [
-      'Construyo software para proveedores de internet: aprovisionamiento GPON, telemetría de OLT/ONT, mapas de topología de fibra, DNS y RADIUS, todo integrado con Zabbix.',
+      'Construyo desde APIs y paneles internos hasta sitios públicos: plataformas multi-tenant, emisión de NFS-e, un CRM de ventas B2G y sitios web para negocios locales.',
       'Trabajo en todo el stack: APIs en Ruby on Rails, servicios en Elixir/OTP, microservicios en Python y frontends en Vue 3 / React con TypeScript.',
+      'Mi especialidad es el software para proveedores de internet: aprovisionamiento GPON y telemetría de OLT/ONT, topología de la red de fibra, mapa de red del NOC integrado con Zabbix, DNS y RADIUS.',
+      'Integro con sistemas difíciles: equipos de red vía SNMP y SSH, Zabbix, los sistemas de NFS-e municipales y nacional y APIs de compras públicas.',
       'Entrego cosas que se pueden instalar: imágenes Docker en GHCR, instaladores de producción con un solo comando y CI en GitHub Actions.',
       'Me importan los datos honestos: si un valor no existe, la pantalla lo dice en lugar de inventar un número.',
       'En mi tiempo libre construyo Questbound, una mesa virtual offline-first para juegos de rol en Rust + Tauri + Vue.',
@@ -347,6 +370,7 @@ const es: Dict = {
       ['Redes y Telecom', 'Aprovisionamiento GPON/OLT vía SNMP, integración con Zabbix, DNS (Knot, BIND, RPZ) y FreeRADIUS'],
       ['Backend', 'APIs en Ruby on Rails, servicios Elixir/OTP con Oban, microservicios FastAPI/Flask, PostgreSQL'],
       ['Frontend', 'Vue 3 + TypeScript, Nuxt, React, Astro y design systems (IBM Carbon)'],
+      ['Sitios web y producto', 'Sitios en Nuxt y Astro con Tailwind, pruebas de accesibilidad con axe y Playwright, y conversión por WhatsApp'],
       ['Entrega', 'Docker, instaladores de producción con un solo comando, imágenes en GHCR y GitHub Actions'],
     ],
   },
@@ -379,8 +403,13 @@ const es: Dict = {
   },
   contact: {
     title: 'Contacto',
-    lead: 'GitHub es el único canal. La mayor parte de mi trabajo está en repositorios privados, descritos en los casos de estudio.',
+    lead: 'El correo es la vía más directa para contactarme. La mayor parte de mi trabajo está en repositorios privados, descritos en los casos de estudio; los públicos están en GitHub.',
+    email: 'Correo',
     publicRepo: 'REPOSITORIO PÚBLICO',
+    repoContext: {
+      olt_installer: 'Instalador de OLT System',
+      'zabbix-map-api': 'API del Mapa de red para NOC',
+    },
   },
   footer: {
     quote: 'Si la ONT está en línea y las pruebas están en verde, el café está bien merecido.',
@@ -391,9 +420,11 @@ const es: Dict = {
     home: 'Inicio',
     title: 'Trabajos',
     lead: (n) =>
-      `${n} casos de estudio de software para proveedores, plataformas de negocio, sitios web y proyectos personales. Las pantallas se capturaron localmente con datos ficticios.`,
+      `${n} casos de estudio de plataformas de negocio, sitios web, software para proveedores y proyectos personales. Las pantallas se capturaron localmente con datos ficticios.`,
     count: (n) => `${n} ${n === 1 ? 'caso de estudio' : 'casos de estudio'}`,
     all: 'Todos',
+    showing: (n, category) =>
+      category ? `Mostrando ${n} ${n === 1 ? 'caso de estudio' : 'casos de estudio'} en ${category}` : `Mostrando los ${n} casos de estudio`,
   },
   case: {
     facts: { role: 'Rol', period: 'Período', client: 'Cliente', status: 'Estado', live: 'En línea' },
@@ -417,10 +448,5 @@ const es: Dict = {
 const dicts: Record<Locale, Dict> = { 'pt-br': ptBr, en, es };
 export const t = (locale: Locale): Dict => dicts[locale];
 
-/** stack rows on the home page: items are technology names, the same in every language */
-export const STACK_ROWS: { key: keyof Dict['stack']['rows']; tone: Tone; items: readonly string[] }[] = [
-  { key: 'languages', tone: 'primary', items: ['Ruby', 'Elixir', 'TypeScript', 'JavaScript', 'Python', 'Rust', 'Shell'] },
-  { key: 'frameworks', tone: 'link', items: ['Ruby on Rails', 'Phoenix', 'FastAPI', 'Flask', 'Fastify', 'Vue.js', 'Nuxt', 'React', 'Astro', 'Vite', 'Tailwind CSS', 'IBM Carbon', 'Leaflet', 'Tauri', 'Godot', 'OpenCV'] },
-  { key: 'data', tone: 'accent', items: ['PostgreSQL', 'Redis', 'Sidekiq', 'Oban', 'Docker', 'Nginx', 'Caddy', 'GitHub Actions'] },
-  { key: 'network', tone: 'ok', items: ['GPON', 'OLT/ONT', 'SNMP', 'Zabbix', 'Knot DNS', 'Knot Resolver', 'BIND', 'RPZ', 'FreeRADIUS'] },
-];
+/** stack rows on the home page: curated in lib/stack.ts (names, official links, logos) */
+export { STACK_ROWS } from '../lib/stack';

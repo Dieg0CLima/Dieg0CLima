@@ -9,7 +9,7 @@ import Gallery from '../components/Gallery.astro';
 import Pager from '../components/Pager.astro';
 import Toc from '../components/Toc.astro';
 import { allWork, type Work } from '../lib/work';
-import { localePath, type Locale } from '../i18n/config';
+import { HTML_LANG, localePath, type Locale } from '../i18n/config';
 import { t } from '../i18n/ui';
 
 interface Props { locale: Locale; slug: string }
@@ -28,8 +28,36 @@ const toc = [
 ];
 const coverCaption = d.cover && (d.screens.find((s) => s.file.src === d.cover!.src)?.caption ?? d.title);
 const ref = (w?: Work) => w && { slug: w.data.slug, title: w.data.title };
+
+// Open Graph: one JPEG per case and language (src/pages/og/[slug].jpg.ts)
+const ogImage = `/og/${d.slug}-${locale}.jpg`;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const url = abs(localePath(locale, `/work/${d.slug}/`));
+// JSON-LD: the visible breadcrumb, and the case as a CreativeWork; only fields the page already shows
+const jsonLd = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: ui.work.home, item: abs(localePath(locale, '/')) },
+      { name: ui.work.title, item: abs(localePath(locale, '/work/')) },
+      { name: d.title, item: url },
+    ].map((b, n) => ({ '@type': 'ListItem', position: n + 1, ...b })),
+  },
+  {
+    '@type': 'CreativeWork',
+    '@id': `${url}#work`,
+    name: d.title,
+    description: d.summary,
+    url,
+    inLanguage: HTML_LANG[locale],
+    image: abs(ogImage),
+    genre: ui.categories[d.category],
+    keywords: d.stack.join(', '),
+    author: { '@id': `${abs('/')}#person` },
+  },
+];
 ---
-<Base locale={locale} path={`/work/${d.slug}/`} title={ui.meta.caseTitle(d.title)} description={d.summary} ogImage={d.cover ? `/og/${d.slug}.png` : undefined} ogType="article" current="work">
+<Base locale={locale} path={`/work/${d.slug}/`} title={ui.meta.caseTitle(d.title)} description={d.summary} ogImage={ogImage} ogImageAlt={coverCaption ? `${d.title} · ${coverCaption}` : d.title} jsonLd={jsonLd} ogType="article" current="work">
   <section class="head grid-bg" aria-labelledby="case-title">
     <div class="wrap col">
       <nav class="crumbs" aria-label={ui.a11y.breadcrumb}>
@@ -72,11 +100,11 @@ const ref = (w?: Work) => w && { slug: w.data.slug, title: w.data.title };
 <style>
   .head{padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(32px,5vw,64px)}
   .head .col{gap:24px}
-  .head__cat{font-family:var(--font-mono);font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--ok)}
+  .head__cat{font-family:var(--font-mono);font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--ok-text)}
   h1{font-size:clamp(32px,5.5vw,56px);line-height:1.08;font-weight:700;letter-spacing:-1px;max-width:900px}
   .head__lead{font-size:clamp(17px,2vw,20px);line-height:1.55;color:var(--text2);max-width:760px}
   .body{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
-  .prose{flex:999 1 520px;min-width:0;max-width:760px;font-size:17px}
+  .prose{flex:999 1 520px;min-width:0;max-width:68ch;font-size:17px}
   .body__aside{flex:1 1 300px;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:40px}
   .body__toc{position:sticky;top:88px}
   .prose :global(h2){font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:600;padding-top:8px;border-top:1px solid var(--border);margin:48px 0 14px}

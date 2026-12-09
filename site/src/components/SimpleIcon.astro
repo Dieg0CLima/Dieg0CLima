@@ -1,0 +1,8 @@
+---
+// A Simple Icons logo (CC0) as inline SVG, monochrome in currentColor. Decorative: the visible
+// text next to it carries the name. Size and color come from the caller's CSS (class).
+import type { SimpleIcon } from 'simple-icons';
+interface Props { icon: Pick<SimpleIcon, 'path'>; class?: string }
+const { icon, class: cls } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d={icon.path} /></svg>

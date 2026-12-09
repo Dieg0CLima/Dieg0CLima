@@ -1,8 +1,9 @@
-/* Design tokens: IBM Carbon g100 (dark) and white (light). Follows the OS; [data-theme] overrides. Source: design handoff tokens.css */
-:root{--bg0:#000000;--bg1:#161616;--layer:#262626;--layerH:#333333;--border:#393939;--primary:#0f62fe;--accent:#4589ff;--link:#78a9ff;--text:#ffffff;--text2:#c6c6c6;--text3:#8d8d8d;--ok:#42be65;--focus:#ffffff;--shadow:0 24px 48px rgba(0,0,0,.55);--onprimary:#ffffff;--font-sans:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;--font-mono:'IBM Plex Mono','JetBrains Mono',Consolas,monospace;--page-pad:clamp(20px,4vw,48px);--content-max:1200px;color-scheme:dark}
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg0:#ffffff;--bg1:#f4f4f4;--layer:#e8e8e8;--layerH:#dcdcdc;--border:#c6c6c6;--primary:#0f62fe;--accent:#0f62fe;--link:#0043ce;--text:#161616;--text2:#525252;--text3:#525252;--ok:#198038;--focus:#0f62fe;--shadow:0 16px 36px rgba(22,22,22,.16);--onprimary:#ffffff;color-scheme:light}}
-:root[data-theme=light]{--bg0:#ffffff;--bg1:#f4f4f4;--layer:#e8e8e8;--layerH:#dcdcdc;--border:#c6c6c6;--primary:#0f62fe;--accent:#0f62fe;--link:#0043ce;--text:#161616;--text2:#525252;--text3:#525252;--ok:#198038;--focus:#0f62fe;--shadow:0 16px 36px rgba(22,22,22,.16);--onprimary:#ffffff;color-scheme:light}
-:root[data-theme=dark]{--bg0:#000000;--bg1:#161616;--layer:#262626;--layerH:#333333;--border:#393939;--primary:#0f62fe;--accent:#4589ff;--link:#78a9ff;--text:#ffffff;--text2:#c6c6c6;--text3:#8d8d8d;--ok:#42be65;--focus:#ffffff;--shadow:0 24px 48px rgba(0,0,0,.55);--onprimary:#ffffff;color-scheme:dark}
+/* Design tokens: IBM Carbon g100 (dark) and white (light). Follows the OS; [data-theme] overrides. Source: design handoff tokens.css
+   --ok is for dots and borders; --ok-text is for green text (light: Carbon green 70, which keeps 4.5:1 over the .grid-bg lines too) */
+:root{--bg0:#000000;--bg1:#161616;--layer:#262626;--layerH:#333333;--border:#393939;--primary:#0f62fe;--accent:#4589ff;--link:#78a9ff;--text:#ffffff;--text2:#c6c6c6;--text3:#8d8d8d;--ok:#42be65;--ok-text:#42be65;--focus:#ffffff;--shadow:0 24px 48px rgba(0,0,0,.55);--onprimary:#ffffff;--font-sans:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;--font-mono:'IBM Plex Mono','JetBrains Mono',Consolas,monospace;--page-pad:clamp(20px,4vw,48px);--content-max:1200px;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg0:#ffffff;--bg1:#f4f4f4;--layer:#e8e8e8;--layerH:#dcdcdc;--border:#c6c6c6;--primary:#0f62fe;--accent:#0f62fe;--link:#0043ce;--text:#161616;--text2:#525252;--text3:#525252;--ok:#198038;--ok-text:#0e6027;--focus:#0f62fe;--shadow:0 16px 36px rgba(22,22,22,.16);--onprimary:#ffffff;color-scheme:light}}
+:root[data-theme=light]{--bg0:#ffffff;--bg1:#f4f4f4;--layer:#e8e8e8;--layerH:#dcdcdc;--border:#c6c6c6;--primary:#0f62fe;--accent:#0f62fe;--link:#0043ce;--text:#161616;--text2:#525252;--text3:#525252;--ok:#198038;--ok-text:#0e6027;--focus:#0f62fe;--shadow:0 16px 36px rgba(22,22,22,.16);--onprimary:#ffffff;color-scheme:light}
+:root[data-theme=dark]{--bg0:#000000;--bg1:#161616;--layer:#262626;--layerH:#333333;--border:#393939;--primary:#0f62fe;--accent:#4589ff;--link:#78a9ff;--text:#ffffff;--text2:#c6c6c6;--text3:#8d8d8d;--ok:#42be65;--ok-text:#42be65;--focus:#ffffff;--shadow:0 24px 48px rgba(0,0,0,.55);--onprimary:#ffffff;color-scheme:dark}
 
 @font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
@@ -63,12 +64,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
 /* cards */
 .card{transition:background .15s,border-color .15s}
-.card:hover{background:var(--layerH)!important;border-color:var(--primary)!important}
+/* :root raises specificity over the components' scoped background/border rules, so no !important is needed */
+:root .card:is(:hover,:focus-visible,:focus-within){background:var(--layerH);border-color:var(--primary)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px}
-.wcard{display:flex;flex-direction:column;text-decoration:none;color:var(--text);background:var(--layer);border:1px solid var(--border)}
+.wcard{position:relative;display:flex;flex-direction:column;color:var(--text);background:var(--layer);border:1px solid var(--border)}
+.wcard__link{color:inherit;text-decoration:none}
+.wcard__link::after{content:"";position:absolute;inset:0}
+/* the keyboard focus ring goes around the whole card, not just the title */
+.wcard:has(.wcard__link:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+@supports selector(:has(a)){.wcard__link:focus-visible{outline:none}}
 .wcard__media{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--border);background:var(--bg1)}
 .wcard__media img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.wcard__media img{transition:transform .4s cubic-bezier(.2,0,.38,.9);transform-origin:50% 0}.wcard:hover .wcard__media img,.wcard:focus-visible .wcard__media img{transform:scale(1.04)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.wcard__media img{transition:transform .4s cubic-bezier(.2,0,.38,.9);transform-origin:50% 0}.wcard:is(:hover,:focus-within) .wcard__media img{transform:scale(1.04)}}
 .wcard__type{aspect-ratio:16/10;border-bottom:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;padding:16px 20px}
 .wcard__path{font-family:var(--font-mono);font-size:12px;color:var(--text3)}
 .wcard__type svg{width:100%;max-width:300px;height:auto;align-self:center}
@@ -96,6 +103,13 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .flow{stroke-dasharray:6 6;animation:flow 1.6s linear infinite}
 .pulse{animation:pulse 2.4s ease-in-out infinite}
 .cur{animation:blink 1s step-end infinite}
+/* WCAG 2.2.2: outside the home hero, motion stops in under 5s (longest: footer pulse, 1.2s delay + 3.6s).
+   The counts end where the animation looks like its resting state: flow at a whole dash period,
+   pulse halfway (opacity 1), the cursor after a visible phase. */
+.flow{animation-iteration-count:3}
+.pulse{animation-iteration-count:1.5}
+.cur{animation-iteration-count:4}
+.hero .flow,.hero .pulse{animation-iteration-count:infinite}
 @media (prefers-reduced-motion:reduce){.flow,.pulse,.cur{animation:none}.card,.btn,.icon-btn{transition:none}}
 main:focus{outline:none}
 [hidden]{display:none!important}

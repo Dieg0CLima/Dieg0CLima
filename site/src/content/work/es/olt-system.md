@@ -44,7 +44,7 @@ screens:
     caption: "Inicio de sesión."
 ---
 ## Contexto
-Los proveedores de internet que operan redes GPON gestionan terminales de línea óptica (OLTs) y las ONTs de los clientes conectadas a ellas: autorizar ONTs, leer niveles ópticos, rastrear a dónde va cada fibra. OLT System es una plataforma single-tenant y white-label para ese trabajo, pensada para instalarse una vez por proveedor, con una consola web para operadores del NOC y equipos de campo.
+Los proveedores de internet que operan redes GPON gestionan terminales de línea óptica (OLTs) y las ONTs de los clientes conectadas a ellas: autorizar ONTs, leer niveles ópticos, rastrear a dónde va cada fibra. OLT System es una plataforma para ese trabajo, con una consola web para operadores del NOC y equipos de campo. Es single-tenant (una instalación por proveedor) y white-label (cada instalación lleva la identidad visual del proveedor).
 
 ## El problema
 Un servicio Rails anterior ya aprovisionaba y monitoreaba ONTs en producción, pero su propia revisión de diseño enumera las deudas: dos modelos de dominio paralelos, tres formas distintas de determinar el fabricante de una OLT, autorización aplicada solo a unos pocos endpoints, transacciones de base de datos envolviendo comandos Telnet y SNMP hecho invocando herramientas CLI desde el shell. Reemplazarlo en un único corte era riesgoso: el código controla equipos físicos, así que una regresión desconecta clientes en campo.
@@ -54,7 +54,7 @@ Un servicio Rails anterior ya aprovisionaba y monitoreaba ONTs en producción, p
 - Un driver CLI genérico que ejecuta conjuntos de comandos y plantillas específicos por fabricante/modelo (YAML, con la base de datos como fuente de verdad) sobre SSH/Telnet, con un lock por OLT y parseo declarativo de la salida.
 - Un adaptador SNMP sobre el `:snmp` nativo de OTP para telemetría, descubrimiento de ONTs y búsqueda de posición, guiado por un catálogo de OIDs por fabricante.
 - Jobs en segundo plano con Oban: recolección periódica de telemetría, reconciliación de drift entre la base de datos y la OLT real, importación de VLANs; todas las automatizaciones arrancan desactivadas y se activan, reprograman o disparan desde la UI.
-- Una app de migración que lee la base de datos v1 por polling y enruta cada flujo de negocio como `:v1`, `:shadow` o `:v2`.
+- Una app de migración que lee la base de datos v1 por polling y enruta cada flujo de negocio como `:v1`, `:shadow` (v2 se ejecuta junto a v1) o `:v2`.
 - Autenticación propia (Bcrypt, tokens opacos almacenados solo como hashes SHA-256), login LDAP, roles con alcances geográficos/por socio, perfiles de acceso granulares y denegaciones auditadas.
 - Una consola en Vue 3 + IBM Carbon: pantallas de OLTs y ONTs, flujo de autorización de ONTs, topología de planta externa en un mapa Leaflet (cajas de empalme, splitters, cajas terminales), alertas con silenciamientos e historial, paneles de automatizaciones y colas, administración de socios y usuarios, marca white-label.
 - Entorno de desarrollo en Docker, imágenes de producción con `mix release` y un instalador de un solo archivo con doctor, upgrade/rollback, backup y restore.
@@ -69,11 +69,11 @@ El backend sigue una disposición hexagonal impuesta por el umbrella: `core` con
 - `olt_web` (Vue 3, Pinia, Carbon, Leaflet) consume la API y los channels
 
 ## Decisiones clave
-**Strangler fig en lugar de un corte con reescritura.** Cada flujo de negocio migra por separado: los flujos de lectura (telemetría, topología) antes que las escrituras en equipos, un período shadow ejecutándose junto a v1 y promoción solo por una decisión manual registrada en la configuración (ADR 0012).
+**Strangler fig en lugar de un corte con reescritura.** El sistema anterior se reemplaza poco a poco, y cada flujo de negocio migra por separado: los flujos de lectura (telemetría, topología) antes que las escrituras en equipos, un período shadow ejecutándose junto a v1 y promoción solo por una decisión manual registrada en la configuración (ADR 0012).
 
 **Umbrella hexagonal sobre Elixir/OTP.** Puertos en un núcleo puro y una app OTP por adaptador convierten la regla de dependencias en una frontera en tiempo de compilación, y la supervisión de OTP da timeouts por operación y aislamiento de fallas al comunicarse con las OLTs (ADRs 0001-0003, 0013).
 
-**Conjuntos de comandos como configuración, con dry-run obligatorio.** Los comandos de cada fabricante viven como YAML versionado en la base de datos, editable por instalación; un dry-run de tres niveles (estructura, sustitución de variables, OLT de laboratorio cuando la hay) debe pasar antes de que un cambio se aplique, y nunca se ejecuta contra OLTs de producción (ADRs 0014, 0016, 0017).
+**Conjuntos de comandos como configuración, con dry-run obligatorio.** Los comandos de cada fabricante viven como YAML versionado en la base de datos, editable por instalación; un dry-run (simulación) de tres niveles (estructura, sustitución de variables, OLT de laboratorio cuando la hay) debe pasar antes de que un cambio se aplique, y nunca se ejecuta contra OLTs de producción (ADRs 0014, 0016, 0017).
 
 **Fallas parciales clasificadas, no adivinadas.** Los drivers devuelven exactamente qué pasos se completaron; el núcleo compensa automáticamente solo cuando cada paso ejecutado tuvo una respuesta determinista; de lo contrario, marca la operación para que la revise una persona (ADRs 0013, 0018).
 

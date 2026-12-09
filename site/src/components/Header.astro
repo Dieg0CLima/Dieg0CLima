@@ -52,11 +52,12 @@ const links = [
 <style>
   .hdr{position:sticky;top:0;z-index:5;background:var(--bg0);border-bottom:1px solid var(--border)}
   .hdr__row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-  .hdr__brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:600;font-size:16px;min-height:44px}
+  .hdr__brand{display:flex;flex:none;white-space:nowrap;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:600;font-size:16px;min-height:44px}
   .hdr__avatar{width:32px;height:32px;object-fit:cover;border:1px solid var(--primary)}
-  .dnav{display:flex;align-items:center;gap:28px}
+  /* the gap shrinks near the 760px breakpoint so the longest labels (es) stay on one line */
+  .dnav{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px)}
   .mmenu__lang{padding-top:8px}
-  .dnav a{color:var(--text2);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+  .dnav a{color:var(--text2);text-decoration:none;font-size:15px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
   .dnav a:hover{color:var(--text)}
   .dnav a[aria-current=page]{color:var(--text);border-bottom-color:var(--primary)}
   .mbtn{display:none;align-items:center;gap:8px}
@@ -73,6 +74,8 @@ const links = [
     /* no JS: the menu button can't work, so the links stay visible */
     :global(html:not(.js)) .mmenu{display:flex}
     :global(html:not(.js)) [data-menu-toggle]{display:none}
+    /* and the header doesn't stick, or the open link list would cover the page */
+    :global(html:not(.js)) .hdr{position:static}
   }
 </style>
 

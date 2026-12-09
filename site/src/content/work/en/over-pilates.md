@@ -10,7 +10,7 @@ client: "Over Pilates"
 status: "In production"
 live: "https://www.overpilates.com.br"
 stack: ["Nuxt 4", "Vue 3", "Nuxt UI", "Tailwind CSS 4", "TypeScript", "Node.js hosting"]
-featured: true
+featured: false
 order: 11
 cover: "../../../assets/work/over-pilates/01-hero.webp"
 highlights:

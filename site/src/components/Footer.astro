@@ -3,9 +3,13 @@ import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.jpg';
 import type { Locale } from '../i18n/config';
 import { t } from '../i18n/ui';
+import SimpleIcon from './SimpleIcon.astro';
+import { channels } from '../lib/contact';
 interface Props { locale: Locale }
 const ui = t(Astro.props.locale);
 const lights = ui.footer.lights;
+// every filled-in channel from lib/contact.ts, e-mail first
+const links = channels();
 ---
 <footer class="ftr grid-bg">
   <div class="wrap">
@@ -21,7 +25,11 @@ const lights = ui.footer.lights;
       </ul>
       <div class="ftr__bottom">
         <span>{ui.footer.place}</span>
-        <a href="https://github.com/Dieg0CLima">github.com/Dieg0CLima</a>
+        <ul class="ftr__links" aria-label={ui.contact.title}>
+          {links.map((c) => (
+            <li><a href={c.href}>{c.icon && <SimpleIcon icon={c.icon} class="ftr__icon" />}{c.text}</a></li>
+          ))}
+        </ul>
       </div>
     </div>
   </div>
@@ -35,6 +43,9 @@ const lights = ui.footer.lights;
   .ftr__lights{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
   .ftr__lights li{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);color:var(--text2)}
   .ftr__lights span{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-  .ftr__bottom{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--border);padding-top:20px;font-size:14px;color:var(--text2)}
-  .ftr__bottom a{color:var(--link);min-height:24px}
+  .ftr__bottom{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--border);padding-top:20px;font-size:14px;color:var(--text2)}
+  .ftr__links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
+  /* inline-flex so the 44px touch target applies (on a plain inline link min-height does nothing) */
+  .ftr__links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--link);overflow-wrap:anywhere}
+  .ftr__links :global(.ftr__icon){flex:none;width:16px;height:16px;color:var(--text2)}
 </style>

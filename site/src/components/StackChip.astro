@@ -1,0 +1,37 @@
+---
+// One technology in the Stack section: the global chip look, with its logo (Simple Icons, inline SVG)
+// and a link to its official site. Logos are monochrome (currentColor); the brand color shows on
+// hover/focus only when brandColor() finds it readable in both themes. No logo: the name alone.
+import SimpleIcon from './SimpleIcon.astro';
+import { brandColor, type StackItem, type Tone } from '../lib/stack';
+interface Props { item: StackItem; tone: Tone }
+const { item, tone } = Astro.props;
+const brand = brandColor(item.icon);
+const Tag = item.href ? 'a' : 'span';
+---
+<Tag
+  class:list={['chip', tone !== 'primary' && `chip--${tone}`, 'schip', { 'schip--link': item.href }]}
+  href={item.href}
+  style={brand ? `--brand:${brand}` : undefined}
+>
+  {item.icon && <SimpleIcon icon={item.icon} class="schip__icon" />}
+  <span>{item.name}</span>
+  {item.href && (
+    <svg class="schip__out" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 2h5v5M8 2L2.5 7.5" /></svg>
+  )}
+</Tag>
+<style>
+  .schip{display:inline-flex;align-items:center;gap:6px;min-height:28px}
+  .schip :global(.schip__icon){flex:none;width:14px;height:14px;fill:currentColor}
+  /* links carry a small outward arrow; chips without a link stay static (plain text cursor, no hover) */
+  .schip__out{flex:none;width:9px;height:9px;fill:none;stroke:var(--text3);stroke-width:1.5;margin-left:-1px}
+  .schip--link:is(:hover,:focus-visible) .schip__out{stroke:currentColor}
+  .schip:not(.schip--link){cursor:default}
+  .schip--link{text-decoration:none;transition:background .15s,border-color .15s}
+  .schip--link:hover,.schip--link:focus-visible{background:var(--layerH);border-top-color:var(--text3);border-right-color:var(--text3);border-bottom-color:var(--text3)}
+  .schip--link:is(:hover,:focus-visible) :global(.schip__icon){fill:var(--brand,currentColor)}
+  .schip--link:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:3px}
+  .schip--link:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  @media (pointer:coarse){.schip{min-height:32px}}
+  @media (prefers-reduced-motion:reduce){.schip--link{transition:none}}
+</style>

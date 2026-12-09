@@ -8,6 +8,8 @@ import Pipeline from '../components/Pipeline.astro';
 import Terminal from '../components/Terminal.astro';
 import StackRows from '../components/StackRows.astro';
 import Icon from '../components/Icon.astro';
+import SimpleIcon from '../components/SimpleIcon.astro';
+import { channels } from '../lib/contact';
 import avatar from '../assets/avatar.jpg';
 import { allWork } from '../lib/work';
 import { localePath, type Locale } from '../i18n/config';
@@ -20,6 +22,8 @@ const work = await allWork(locale);
 const featured = work.filter((w) => w.data.featured);
 const stack = STACK_ROWS.map((r) => ({ label: ui.stack.rows[r.key], tone: r.tone, items: r.items }));
 const repos = ['olt_installer', 'zabbix-map-api'];
+const [mainChannel, ...otherChannels] = channels();
+const channelName = (c: (typeof otherChannels)[number]) => c.brand ?? ui.contact.email;
 ---
 <Base locale={locale} path="/" title={ui.meta.homeTitle} description={ui.meta.homeDescription}>
   <section class="hero grid-bg" aria-labelledby="hero-title">
@@ -33,7 +37,7 @@ const repos = ['olt_installer', 'zabbix-map-api'];
           <p class="hero__meta mono">{ui.hero.meta}</p>
           <div class="btns">
             <a class="btn btn--primary" href={localePath(locale, '/work/')}>{ui.hero.cta} <Icon name="arrow" /></a>
-            <a class="btn btn--secondary" href="https://github.com/Dieg0CLima">GitHub</a>
+            <a class="btn btn--secondary" href="#contact">{ui.nav.contact}</a>
           </div>
         </div>
         <div class="hero__art">
@@ -46,7 +50,7 @@ const repos = ['olt_installer', 'zabbix-map-api'];
 
   <section id="work" class="band band--1" aria-labelledby="work-title">
     <div class="wrap col g40">
-      <SectionHead id="work-title" title={ui.selected.title} lead={ui.selected.lead}>
+      <SectionHead id="work-title" title={ui.selected.title} lead={ui.selected.lead(featured.length)}>
         <a class="more" href={localePath(locale, '/work/')}>{ui.selected.all(work.length)} <Icon name="arrow" /></a>
       </SectionHead>
       <div class="cards">
@@ -95,14 +99,22 @@ const repos = ['olt_installer', 'zabbix-map-api'];
     <div class="wrap col g40">
       <SectionHead id="contact-title" title={ui.contact.title} lead={ui.contact.lead} />
       <div class="contact">
-        <a class="contact__main card" href="https://github.com/Dieg0CLima">
-          <span>GitHub</span>
-          <b>github.com/Dieg0CLima</b>
+        {/* channels come from lib/contact.ts: e-mail first and larger, then whichever others are filled in */}
+        <a class="contact__main card" href={mainChannel.href}>
+          <span class="contact__k">{mainChannel.icon && <SimpleIcon icon={mainChannel.icon} class="contact__icon" />}{channelName(mainChannel)}</span>
+          <b>{mainChannel.text}</b>
         </a>
+        {otherChannels.map((c) => (
+          <a class="contact__ch card" href={c.href}>
+            <span class="contact__k">{c.icon && <SimpleIcon icon={c.icon} class="contact__icon" />}{channelName(c)}</span>
+            <b>{c.text}</b>
+          </a>
+        ))}
         {repos.map((r) => (
           <a class="contact__repo card" href={`https://github.com/Dieg0CLima/${r}`}>
             <span>{ui.contact.publicRepo}</span>
             <b>{r}</b>
+            {ui.contact.repoContext[r] && <span>{ui.contact.repoContext[r]}</span>}
           </a>
         ))}
       </div>
@@ -114,7 +126,7 @@ const repos = ['olt_installer', 'zabbix-map-api'];
   .hero{padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(48px,8vw,96px)}
   .hero__row{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
   .hero__text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px}
-  .hero__prompt{font-size:14px;color:var(--ok)}
+  .hero__prompt{font-size:14px;color:var(--ok-text)}
   h1{font-size:clamp(40px,7vw,72px);line-height:1.04;font-weight:700;letter-spacing:-1.5px}
   .hero__tag{font-size:clamp(18px,2.4vw,24px);font-weight:600;color:var(--link)}
   .hero__lead{font-size:clamp(16px,2vw,19px);line-height:1.55;color:var(--text2);max-width:560px}
@@ -128,16 +140,25 @@ const repos = ['olt_installer', 'zabbix-map-api'];
   .about__list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px}
   .about__list li{font-size:17px;line-height:1.6;color:var(--text2)}
   .about__edu{font-size:13px;color:var(--text2);border-top:1px solid var(--border);padding-top:16px}
-  .focus{list-style:none;margin:0;padding:0;flex:1 1 360px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;align-content:start}
+  /* at most 2 columns (a track is never narrower than half the row), so an odd last card can take the whole row */
+  .focus{list-style:none;margin:0;padding:0;flex:1 1 360px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(220px,calc(50% - 6px))),1fr));gap:12px;align-content:start}
+  .focus > li:last-child:nth-child(odd){grid-column:1/-1}
   .focus li{background:var(--layer);border:1px solid var(--border);border-top:3px solid var(--primary);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
   .focus b{font-size:16px;color:var(--link)}
   .focus span{font-size:14px;line-height:1.5;color:var(--text2)}
 
-  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
-  .contact a{display:flex;flex-direction:column;text-decoration:none;background:var(--layer);border:1px solid var(--border)}
-  .contact__main{gap:6px;border-left:4px solid var(--primary);padding:24px}
-  .contact__main span{font-family:var(--font-mono);font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
-  .contact__main b{font-size:22px;color:var(--link);overflow-wrap:anywhere}
+  /* e-mail takes the first row; the other channels and the public repositories share the rows below */
+  .contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+  .contact .contact__main{grid-column:1/-1}
+  /* :where keeps this at low specificity so the global .card hover/focus can change background and border */
+  :where(.contact) a{display:flex;flex-direction:column;text-decoration:none;background:var(--layer);border:1px solid var(--border)}
+  /* .contact prefix: must beat the base link rule above for the 4px left border (hover keeps it, its colour is primary too) */
+  .contact .contact__main{gap:6px;border-left:4px solid var(--primary);padding:24px}
+  .contact__k{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
+  .contact__k :global(.contact__icon){flex:none;width:16px;height:16px;color:var(--text)}
+  .contact__main b{font-size:clamp(18px,4.6vw,22px);color:var(--link);overflow-wrap:anywhere}
+  .contact__ch{gap:6px;padding:16px 20px}
+  .contact__ch b{font-size:16px;color:var(--link);overflow-wrap:anywhere}
   .contact__repo{gap:4px;padding:16px 20px}
   .contact__repo span{font-family:var(--font-mono);font-size:12px;color:var(--text2)}
   .contact__repo b{font-family:var(--font-mono);font-size:16px;color:var(--link)}

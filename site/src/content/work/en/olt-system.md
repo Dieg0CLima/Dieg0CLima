@@ -44,7 +44,7 @@ screens:
     caption: "Login."
 ---
 ## Context
-ISPs running GPON networks manage optical line terminals (OLTs) and the customer ONTs attached to them: authorizing ONTs, reading optical levels, tracking where each fiber goes. OLT System is a single-tenant, white-label platform for that work, meant to be installed once per provider, with a web console for NOC operators and field teams.
+ISPs running GPON networks manage optical line terminals (OLTs) and the customer ONTs attached to them: authorizing ONTs, reading optical levels, tracking where each fiber goes. OLT System is a platform for that work, with a web console for NOC operators and field teams. It is single-tenant (one installation per provider) and white-label (each installation carries the provider's own branding).
 
 ## The problem
 An earlier Rails service already provisioned and monitored ONTs in production, but its own design review lists the debts: two parallel domain models, three different ways of deciding an OLT's vendor, authorization applied to only a few endpoints, database transactions wrapped around Telnet commands, and SNMP done by shelling out to CLI tools. Replacing it in one cutover was risky: the code controls physical equipment, so a regression disconnects customers in the field.
@@ -54,7 +54,7 @@ An earlier Rails service already provisioned and monitored ONTs in production, b
 - A generic CLI driver that runs vendor/model-specific command sets and templates (YAML, database as source of truth) over SSH/Telnet, with a per-OLT lock and declarative output parsing.
 - An SNMP adapter on OTP's native `:snmp` for telemetry, ONT discovery and position lookup, driven by a per-vendor OID catalog.
 - Background jobs on Oban: periodic telemetry collection, drift reconciliation between the database and the real OLT, VLAN import; all automations start disabled and are toggled, rescheduled or triggered from the UI.
-- A migration app that reads the v1 database by polling and routes each business flow as `:v1`, `:shadow` or `:v2`.
+- A migration app that reads the v1 database by polling and routes each business flow as `:v1`, `:shadow` (v2 runs alongside v1) or `:v2`.
 - Own authentication (Bcrypt, opaque tokens stored only as SHA-256 hashes), LDAP login, roles with geographic/partner scopes, fine-grained access profiles and audited denials.
 - A Vue 3 + IBM Carbon console: OLT and ONT screens, ONT authorization flow, outside-plant topology on a Leaflet map (closures, splitters, terminal boxes), alerts with silences and history, automation and queue panels, partner and user admin, white-label branding.
 - Docker dev environment, `mix release` production images and a single-file installer with doctor, upgrade/rollback, backup and restore.
@@ -69,11 +69,11 @@ The backend follows a hexagonal layout enforced by the umbrella: `core` holds en
 - `olt_web` (Vue 3, Pinia, Carbon, Leaflet) consumes the API and channels
 
 ## Key decisions
-**Strangler fig instead of a rewrite cutover.** Each business flow migrates on its own: read flows (telemetry, topology) before writes to equipment, a shadow period running alongside v1, and promotion only by a manual decision recorded in config (ADR 0012).
+**Strangler fig instead of a rewrite cutover.** The old system is replaced gradually, and each business flow migrates on its own: read flows (telemetry, topology) before writes to equipment, a shadow period running alongside v1, and promotion only by a manual decision recorded in config (ADR 0012).
 
 **Hexagonal umbrella on Elixir/OTP.** Ports in a pure core and one OTP app per adapter make the dependency rule a compile-time boundary, and OTP supervision gives per-operation timeouts and fault isolation when talking to OLTs (ADRs 0001-0003, 0013).
 
-**Command sets as configuration, with a mandatory dry-run.** Vendor commands live as versioned YAML in the database, editable per installation; a three-level dry-run (structure, variable substitution, lab OLT when available) must pass before a change applies, and never runs against production OLTs (ADRs 0014, 0016, 0017).
+**Command sets as configuration, with a mandatory dry-run.** Vendor commands live as versioned YAML in the database, editable per installation; a three-level dry-run, that is, a simulation (structure, variable substitution, lab OLT when available), must pass before a change applies, and never runs against production OLTs (ADRs 0014, 0016, 0017).
 
 **Partial failures classified, not guessed.** Drivers return exactly which steps completed; the core compensates automatically only when every executed step had a deterministic answer, otherwise it flags the operation for a human (ADRs 0013, 0018).
 

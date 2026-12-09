@@ -11,22 +11,63 @@ interface Props {
   path: string;
   title: string;
   description: string;
-  /** path of the OG image, e.g. /og/olt-system.png */
+  /** path of the OG image, e.g. /og/olt-system-en.jpg; defaults to /og/default-<locale>.jpg */
   ogImage?: string;
+  /** alt text of the OG image; defaults to "Diego Costa Lima: <tagline>" */
+  ogImageAlt?: string;
   ogType?: 'website' | 'article';
   current?: 'work';
   /** 404 and similar: no canonical, not indexed */
   noindex?: boolean;
   /** the 404 page: noindex, and the language switcher points to each home */
   notFound?: boolean;
+  /** extra JSON-LD nodes (schema.org), merged into one @graph with the site's Person and WebSite */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 const { locale, path, title, description, ogType = 'website', current, notFound = false } = Astro.props;
 const noindex = notFound || Astro.props.noindex === true;
-const ogImage = Astro.props.ogImage ?? `/og/default-${locale}.png`;
+const ogImage = Astro.props.ogImage ?? `/og/default-${locale}.jpg`;
 const canonical = new URL(localePath(locale, path), Astro.site);
 const alternates = LOCALES.map((l) => ({ l, href: new URL(localePath(l, path), Astro.site).href }));
 const ui = t(locale);
 const og = new URL(ogImage, Astro.site);
+const ogAlt = Astro.props.ogImageAlt ?? `Diego Costa Lima: ${ui.hero.tagline}`;
+
+// JSON-LD: the Person goes in every graph emitted, so pages that point to it (author) resolve on their own;
+// WebSite only on the home pages; pages add their own nodes through jsonLd
+const site = new URL('/', Astro.site).href;
+const person = { '@id': `${site}#person` };
+const home = path === '/' && !noindex;
+const nodes = [
+  ...(home
+    ? [
+        {
+          '@type': 'WebSite',
+          '@id': `${canonical.href}#website`,
+          name: 'Diego Costa Lima',
+          url: canonical.href,
+          inLanguage: HTML_LANG[locale],
+          author: person,
+        },
+      ]
+    : []),
+  ...[Astro.props.jsonLd ?? []].flat(),
+];
+const graph = nodes.length
+  ? [
+      {
+        '@type': 'Person',
+        ...person,
+        name: 'Diego Costa Lima',
+        url: site,
+        jobTitle: ui.hero.tagline.split(' · ')[0],
+        sameAs: ['https://github.com/Dieg0CLima'],
+      },
+      ...nodes,
+    ]
+  : [];
+// "<" escaped so no string in the data can close the script element
+const jsonLd = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') : null;
 ---
 <!doctype html>
 <html lang={HTML_LANG[locale]}>
@@ -41,17 +82,29 @@ const og = new URL(ogImage, Astro.site);
         try { t = localStorage.getItem('theme'); } catch (e) {}
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         r.dataset.theme = t;
+        // one theme-color that follows the theme in use, including the toggle (the two media metas below are the no-JS fallback)
+        var head = document.head, meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        var sync = function () { meta.content = r.dataset.theme === 'light' ? '#ffffff' : '#000000'; };
+        sync();
+        document.addEventListener('DOMContentLoaded', function () {
+          head.querySelectorAll('meta[name="theme-color"][media]').forEach(function (m) { m.remove(); });
+          head.appendChild(meta);
+        });
+        new MutationObserver(sync).observe(r, { attributes: true, attributeFilter: ['data-theme'] });
       })();
     </script>
     {locale === DEFAULT_LOCALE && notFound && (
       <script is:inline>
-        // missing URL under /en/ or /es/: show that language's 404 in place (same URL)
+        // missing URL: show the 404 in the language of the path (/en/, /es/), else the last language
+        // picked in the switcher; same URL, the pt-BR page stays when neither applies
         (function () {
-          var m = location.pathname.match(/^\/(en|es)\//);
-          if (!m) return;
+          var m = location.pathname.match(/^\/(en|es)\//), lang = m ? m[1] : null;
+          if (!lang) { try { lang = localStorage.getItem('lang'); } catch (e) {} }
+          if (lang !== 'en' && lang !== 'es') return;
           var r = document.documentElement;
           r.style.visibility = 'hidden';
-          fetch('/' + m[1] + '/404/')
+          fetch('/' + lang + '/404/')
             .then(function (res) { if (!res.ok) throw 0; return res.text(); })
             .then(function (h) { document.open(); document.write(h); document.close(); })
             .catch(function () { r.style.visibility = ''; });
@@ -67,6 +120,7 @@ const og = new URL(ogImage, Astro.site);
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -79,12 +133,16 @@ const og = new URL(ogImage, Astro.site);
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:locale" content={OG_LOCALE[locale]} />
     {LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body>
     <a class="skip" href="#main">{ui.a11y.skip}</a>
