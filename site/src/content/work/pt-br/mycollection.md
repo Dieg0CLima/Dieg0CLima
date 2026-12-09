@@ -3,7 +3,7 @@ title: "Vitrine MyCollection"
 slug: "mycollection"
 locale: "pt-br"
 category: "Websites"
-summary: "Uma vitrine de produtos para uma pequena coleção de moda e acessórios, com checkout pelo WhatsApp e um serviço leve e auto-hospedado de rastreamento de cliques."
+summary: "Uma vitrine de moda e acessórios em que o visitante escolhe o produto e fecha a compra pelo WhatsApp, com um contador de cliques próprio, sem ferramentas de terceiros."
 role: "Desenvolvedor único"
 period: "2025-05 – 2025-05"
 client: "MyCollection"
@@ -12,36 +12,33 @@ featured: false
 order: 14
 cover: "../../../assets/work/mycollection/01-hero.webp"
 highlights:
-  - "Grade de produtos e páginas por produto em /produto/[id] com zoom de imagem"
-  - "\"Comprar no WhatsApp\" direciona cada produto para o número da sua própria loja"
-  - "Registra visitas, visualizações de produto e cliques no WhatsApp sem analytics de terceiros"
-  - "Pequena API de rastreamento em Express + SQLite com allow-list de origens"
+  - "O botão \"Comprar no WhatsApp\" abre a conversa com a loja que vende aquele produto"
+  - "Registra visitas, produtos vistos e cliques no WhatsApp sem ferramentas de análise de terceiros"
+  - "Os produtos ficam num único arquivo de dados, fácil de editar"
 screens:
   - file: "../../../assets/work/mycollection/01-hero.webp"
     caption: "Página inicial, primeira tela no desktop."
   - file: "../../../assets/work/mycollection/02-scroll.webp"
-    caption: "Página inicial, segunda tela"
+    caption: "Página inicial, segunda tela."
   - file: "../../../assets/work/mycollection/03-scroll.webp"
-    caption: "Página inicial, terceira tela"
+    caption: "Página inicial, terceira tela."
   - file: "../../../assets/work/mycollection/10-mobile.webp"
     caption: "A mesma página no celular."
     mobile: true
 ---
 ## Contexto
-A MyCollection reúne em uma única página produtos de algumas pequenas lojas locais (acessórios, calçados e roupas). Não há carrinho nem pagamento. Os visitantes navegam, abrem um produto e concluem a compra em uma conversa no WhatsApp com o vendedor.
+A MyCollection mostra numa página produtos de moda: acessórios, calçados e roupas. Não há carrinho nem pagamento. O visitante navega, abre um produto e fecha a compra numa conversa de WhatsApp com quem vende.
 
-## O que construí
-- Um site em Nuxt 3 com hero, uma grade de vitrine de produtos e uma página de produto dinâmica (`/produto/[id]`) mostrando preço, preço promocional de lançamento, atributos, loja de origem e uma galeria de imagens com zoom ao clicar.
-- Dados dos produtos mantidos em um único composable, para que o catálogo possa ser editado sem mexer nos componentes.
-- Um botão "Comprar no WhatsApp" que abre uma conversa com a loja que vende o item, pré-preenchida com o nome do produto e um link de volta para a página dele.
-- Um utilitário de rastreamento no cliente que registra a primeira visita (uma vez por navegador, usando localStorage), cada visualização de produto e cada clique no WhatsApp.
-- Um serviço de rastreamento separado em Node.js/Express com três endpoints POST que gravam o evento, o ID do produto, o IP e o user agent no SQLite. As origens CORS vêm da configuração.
-- Dockerfiles para o app Nuxt (build multi-stage) e para o serviço de rastreamento.
+## O que eu fiz
+Fiz o site e o contador de cliques sozinho.
 
-## Arquitetura
-A vitrine roda como seu próprio servidor Nuxt. O navegador chama a API de rastreamento diretamente, e essa API armazena os eventos em um arquivo SQLite local. As duas partes compartilham apenas o contrato HTTP (`/api/track-visit`, `/api/track-product-view`, `/api/track-whatsapp-click`).
+- O site em Nuxt 3: abertura, grade de produtos e uma página para cada produto, com preço, preço promocional de lançamento, características, loja de origem e fotos com zoom.
+- Os produtos num único arquivo de dados, para editar o catálogo sem mexer nas telas.
+- O botão "Comprar no WhatsApp", que abre a conversa com a loja que vende o item, já com o nome do produto e o link para a página dele.
+- O registro da primeira visita de cada navegador, de cada produto visto e de cada clique no WhatsApp.
+- Um pequeno serviço próprio que guarda esses registros num banco de dados simples: o tipo de evento, o produto, o endereço IP e o navegador de quem acessou. Ele tem uma lista dos sites autorizados a chamá-lo.
 
-## Decisões-chave
-**WhatsApp como checkout.** O site apresenta os produtos e passa a venda para o WhatsApp da própria loja, o que evita construir carrinho, checkout e pagamentos para um catálogo pequeno.
+## Decisões
+**O WhatsApp é o caixa.** O site mostra os produtos e passa a venda para o WhatsApp da loja. Para um catálogo pequeno, isso evita construir carrinho, checkout e pagamento.
 
-**Rastreamento próprio em vez de uma suíte de analytics.** Um serviço SQLite de três tabelas responde às perguntas que importam aqui (quais produtos recebem visualizações e quais levam a um clique no WhatsApp), sem scripts de terceiros na página.
+**Contar os cliques em casa.** Um serviço pequeno, com um banco de dados simples, responde às perguntas que importam aqui: quais produtos são vistos e quais levam a um clique no WhatsApp. A página não carrega nenhum script de terceiros.

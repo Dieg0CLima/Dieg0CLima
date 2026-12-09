@@ -3,7 +3,7 @@ title: "Landing page da Mais Mais"
 slug: "mais-mais"
 locale: "pt-br"
 category: "Websites"
-summary: "Um protótipo de landing page para a marca de um provedor de internet regional, com seletor de cidade, cards de planos e um carrossel animado no hero."
+summary: "Protótipo da página de apresentação de uma marca de provedor de internet regional, com escolha de cidade, planos e um carrossel animado na abertura."
 role: "Desenvolvedor único"
 period: "2025-05 – 2025-05"
 client: "Mais Mais"
@@ -13,32 +13,36 @@ featured: false
 order: 15
 cover: "../../../assets/work/mais-mais/01-hero.webp"
 highlights:
-  - "Carrossel no hero com botão de play/pause com progresso circular"
-  - "Seletor de cidade na navbar apoiado em uma store Pinia"
-  - "Layout infinito guiado pelo scroll, animado com GSAP ScrollTrigger"
-  - "Seção de planos básico, turbo e empresarial"
+  - "Carrossel na abertura com botão de pausa e um anel que mostra quanto falta para o próximo slide"
+  - "A cidade escolhida no menu fica guardada para que outras seções possam usá-la depois"
+  - "Animações que acompanham a rolagem da página"
 screens:
   - file: "../../../assets/work/mais-mais/01-hero.webp"
     caption: "Página inicial, primeira tela no desktop."
   - file: "../../../assets/work/mais-mais/03-scroll.webp"
-    caption: "Página inicial, terceira tela"
+    caption: "Página inicial, terceira tela."
   - file: "../../../assets/work/mais-mais/10-mobile.webp"
     caption: "A mesma página no celular."
     mobile: true
 ---
 ## Contexto
-A Mais Mais é uma marca de provedor de internet que atende algumas cidades de uma mesma região. Seu posicionamento combina conectividade com estilo de vida, e o texto vende um Wi-Fi rápido e estável com personalidade. A landing page apresenta a marca, lista seus planos e direciona os visitantes para o contato, a área do cliente e a contratação.
+A Mais Mais é uma marca de provedor de internet que atende algumas cidades de uma mesma região. A marca mistura internet com estilo de vida, e o texto vende um Wi-Fi rápido e estável com personalidade. A página apresenta a marca, lista os planos (básico, turbo e empresarial) e leva o visitante ao contato, à área do cliente e à contratação.
 
-## O que construí
-- Uma landing de página única em Nuxt 3 com navbar e seções de hero, produtos, sobre e contato.
-- Um carrossel de hero construído do zero: os slides são trocados como componentes dinâmicos com transição de fade, bullets e botões de anterior/próximo, e um botão de play/pause com um anel de progresso circular que avança o slide a cada sete segundos e pausa no hover.
-- Um seletor de cidade na navbar. A cidade selecionada fica em uma pequena store Pinia, para que outras seções possam reagir à localização do visitante no futuro.
-- Uma seção de scroll animada com GSAP ScrollTrigger, registrada por meio de um plugin Nuxt somente de cliente.
-- Um tema Tailwind com as cores da marca e fontes auto-hospedadas.
+## O que eu fiz
+Fiz o protótipo sozinho, em Nuxt 3.
 
-## Decisões-chave
-**Carrossel próprio em vez de uma biblioteca.** O Swiper estava instalado, mas o hero usa um pequeno componente próprio para que o anel de progresso, a pausa no hover e o reinício na navegação manual funcionem em conjunto.
+- Uma página única com menu e seções de abertura, produtos, sobre e contato.
+- O carrossel da abertura, feito do zero: troca de slides com transição suave, marcadores, botões de anterior e próximo, e um botão de pausa com um anel que avança a cada sete segundos e para quando o mouse passa por cima.
+- A escolha de cidade no menu, guardada num lugar comum para que outras seções possam usá-la.
+- Uma seção animada que acompanha a rolagem.
+- As cores da marca e as fontes junto com o site.
 
-**Localização como estado compartilhado.** Manter a cidade no Pinia em vez de na navbar prepara a página para mostrar planos e ofertas por cidade.
+## Decisões
+**Um carrossel próprio.** Optei por um componente pequeno em vez de uma biblioteca de carrossel, para que o anel de progresso, a pausa com o mouse e o recomeço ao navegar manualmente funcionassem juntos.
 
-**Animação somente no cliente.** O GSAP é carregado em um plugin `.client`, então a renderização no servidor não toca em APIs exclusivas do navegador.
+**A cidade num lugar comum.** A cidade escolhida não fica presa ao menu. Fica guardada onde as outras seções conseguem ler, para que a página possa mostrar planos e ofertas por cidade.
+
+**Animação só no navegador.** A biblioteca de animação só é carregada no navegador, então a montagem da página no servidor não depende dela.
+
+## Onde está hoje
+É um protótipo.

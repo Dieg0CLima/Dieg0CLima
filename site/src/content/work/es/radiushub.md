@@ -14,7 +14,7 @@ order: 4
 highlights:
   - "Un cambio de acceso hecho en el panel vale al instante, sin reconfigurar servidores"
   - "Búsqueda en los registros de los equipos, incluso por dirección IP"
-  - "Se encontraron fugas de datos entre clientes en revisiones de código, y se corrigieron"
+  - "Cada cliente queda aislado de los demás, y ese aislamiento se verifica y se corrige en revisiones de código repetidas"
 screens: []
 ---
 ## Contexto

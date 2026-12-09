@@ -14,7 +14,7 @@ order: 4
 highlights:
   - "An access change made in the dashboard takes effect at once, with no server reconfiguration"
   - "Search across device logs, including by IP address"
-  - "Data leaks between customers were found in code reviews and fixed"
+  - "Each customer is kept isolated from the others, and that isolation is checked and fixed in repeated code reviews"
 screens: []
 ---
 ## Context

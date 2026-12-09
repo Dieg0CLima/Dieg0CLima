@@ -14,7 +14,7 @@ order: 4
 highlights:
   - "Uma mudança de acesso feita no painel vale na hora, sem reconfigurar servidor"
   - "Busca nos registros dos equipamentos, inclusive por endereço IP"
-  - "Vazamentos de dados entre clientes foram encontrados em revisões de código e corrigidos"
+  - "Cada cliente fica isolado dos outros, e esse isolamento é conferido e corrigido em revisões de código repetidas"
 screens: []
 ---
 ## Contexto
