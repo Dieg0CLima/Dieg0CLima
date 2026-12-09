@@ -3,7 +3,7 @@ title: "Motor de cumplimiento para backups de red"
 slug: "network-backup-compliance"
 locale: "es"
 category: "Network & Telecom"
-summary: "Un servicio en Rust que parsea backups de configuración de equipos de red de nueve fabricantes y devuelve cumplimiento de seguridad y estado de firmware a agentes locales."
+summary: "Lee los respaldos de configuración de routers, switches y otros equipos de red de nueve fabricantes y dice qué está expuesto, qué falta proteger y qué firmware está desactualizado."
 role: "Desarrollador único"
 period: "2026-09 – 2026-09"
 client: "FB Consultoria"
@@ -12,33 +12,33 @@ stack: ["Rust", "axum", "serde", "SQLite (rusqlite)", "Oxidized"]
 featured: false
 order: 5
 highlights:
-  - "Parsers de configuración para nueve fabricantes: MikroTik, Huawei, Juniper, Cisco, A10 y otros"
-  - "Análisis de cumplimiento de configuraciones inseguras y protecciones faltantes, con puntaje de 0 a 100"
-  - "Inventario de firmware leído del propio backup, comparado con el resto de la flota"
-  - "Autenticación con token por instalación, con tokens hasheados y comparación en tiempo constante"
+  - "Entiende la configuración de nueve fabricantes, entre ellos MikroTik, Huawei, Juniper y Cisco"
+  - "Le da a cada equipo una nota de seguridad de 0 a 100, con las líneas de la configuración como prueba y las contraseñas ocultas"
+  - "Señala el firmware desactualizado comparando con los demás equipos de la flota"
 screens: []
 ---
 ## Contexto
-Los proveedores de red respaldan la configuración en ejecución de sus routers, switches, OLTs y firewalls con Oxidized. Este servicio es la parte central de un producto de backup: los agentes en las instalaciones de los clientes le envían las configuraciones que recolectan, y él explica qué significan esas configuraciones para la seguridad y el mantenimiento.
+Los proveedores de red guardan copias de la configuración de sus routers, switches, OLTs y firewalls con Oxidized, una herramienta de respaldo de código abierto. Este servicio es la parte central de un producto de respaldo: agentes instalados en la red de cada cliente le envían las configuraciones que recolectan, y él explica qué significan esas configuraciones para la seguridad y el mantenimiento.
 
-## El problema
-Un backup de configuración en bruto solo te dice que algo cambió. Los operadores también quieren saber si un equipo está expuesto (telnet activado, comunidad SNMP por defecto, gestión accesible desde la WAN), si le faltan protecciones básicas (sin regla de descarte en el borde, sin NTP, sin AAA) y si su firmware está desactualizado. Cada fabricante escribe su configuración de forma distinta, así que ese análisis necesita un parser real para cada uno. Esta lógica es la parte más valiosa del producto, así que tenía que vivir separada del agente que corre en las instalaciones de los clientes.
+Un respaldo por sí solo solo dice que algo cambió. Quien opera la red quiere saber más. ¿El equipo está expuesto, por ejemplo con acceso sin cifrar (telnet) activado, la contraseña de fábrica en SNMP o la administración abierta a internet? ¿Falta alguna protección básica, como reglas de filtrado en el borde, el reloj sincronizado o control de inicio de sesión? ¿El firmware es viejo? Cada fabricante escribe la configuración a su manera, así que responder eso exige un lector propio para cada uno. Ese análisis tenía que quedar separado del agente que corre en la red de los clientes.
 
-## Qué construí
-- **`fb-backup-parse-intel`:** funciones puras sobre el texto de configuración, con parsers para MikroTik RouterOS, Huawei, Juniper, Cisco, A10, Hillstone, FiberHome, Datacom y ZTE, todos mapeados a un único modelo `Device`.
-- **Motor de cumplimiento:** reglas para configuraciones inseguras y para protecciones faltantes. Las líneas que coinciden se guardan como evidencia con contraseñas, secretos y comunidades SNMP ocultados, y cada equipo recibe un puntaje de 0 a 100.
-- **Inventario de firmware:** lee el modelo de hardware y la versión de software del backup. Un equipo se considera desactualizado frente a la versión más reciente del mismo fabricante y la misma línea de release en la flota, o frente a una línea base curada que muestra su fecha de revisión.
-- **`fb-backup-contract`:** un crate solo de tipos compartido por el agente y la central, para que ninguno de los dos lados cargue la lógica del otro.
-- **`fb-backup-central-api` (axum):** `POST /v1/analyze`, `POST /v1/assess-fleet` y un health check, detrás de headers de ID de instalación y token. Las instalaciones se registran en SQLite mediante un CLI de administración.
+## Lo que hice
+Escribí el servicio solo, en Rust.
 
-## Arquitectura
-Es un workspace de Cargo con tres crates. El crate de parsers no tiene dependencias de red, git ni base de datos, así que el agente local todavía puede usarlo como dependencia git. El servicio HTTP no tiene estado, salvo la tabla de instalaciones. La clasificación de cambios (qué cambió en un diff) volvió al motor local, y la central se encarga del análisis de la configuración completa y de la evaluación de firmware a nivel de flota.
+- Lectores de configuración para nueve fabricantes (MikroTik, Huawei, Juniper, Cisco, A10, Hillstone, FiberHome, Datacom y ZTE), que convierten todo a un formato único de equipo.
+- Las reglas de seguridad, para configuraciones peligrosas y para protecciones que faltan. Las líneas encontradas se guardan como prueba, con contraseñas y secretos ocultos, y cada equipo recibe una nota de 0 a 100.
+- El inventario de firmware, leído del propio respaldo: modelo del equipo y versión del software.
+- Un paquete que contiene solo el formato acordado entre el agente y el servicio central, para que ninguno de los dos cargue la lógica del otro.
+- El servicio central, que recibe una configuración y devuelve el análisis, o evalúa toda una flota de equipos. Solo las instalaciones registradas, cada una con su propia clave, pueden usarlo.
 
-## Decisiones clave
-**Separar el análisis del repositorio del agente.** El parseo y el cumplimiento pasaron a tener su propio repo, así que los secretos de deploy y los accesos del servicio central se mantienen aparte de los del agente, y menos personas necesitan ver el código de parseo.
+## Decisiones
+**El análisis en un repositorio separado del agente.** La lectura de configuraciones y las reglas de seguridad pasaron a un proyecto propio. Así, los accesos y secretos del servicio central quedan separados de los del agente, y menos personas necesitan ver ese código.
 
-**Parsers como funciones puras.** Recibir texto y devolver un `Device` hace que los parsers sean fáciles de probar con configuraciones de ejemplo y reutilizables en ambos lados de la separación.
+**Lectores que reciben texto y devuelven datos.** Un lector no depende ni de la red ni de una base de datos. Eso los hace fáciles de probar con configuraciones de ejemplo y permite usarlos de los dos lados, en el agente y en el servicio central.
 
-**Dos definiciones de "firmware desactualizado".** Comparar contra la propia flota nunca queda obsoleto y es fácil de verificar. Una línea base curada detecta el caso en que todos los equipos están en la misma versión vieja, y la UI muestra la fecha de revisión de la línea base para que los analistas sepan cuánto confiar en ella.
+**Dos formas de decir que un firmware es viejo.** Una compara el equipo con la versión más nueva del mismo fabricante y la misma línea en la misma flota; esa comparación nunca queda desactualizada y es fácil de verificar. La otra usa una lista de versiones recomendadas, mantenida a mano, que detecta el caso en que todos los equipos están en la misma versión vieja. La pantalla muestra la fecha de revisión de esa lista, para que el analista sepa cuánto confiar en ella.
 
-**Un solo motor de cumplimiento.** Todo el puntaje de postura vive en este motor, después de que dos pantallas que puntuaban el mismo equipo por separado mostraran calificaciones contradictorias.
+**Una sola nota, calculada en un solo lugar.** Todo el puntaje de seguridad vive en este servicio. La decisión llegó después de que dos pantallas, cada una calculando a su manera la nota del mismo equipo, mostraran notas distintas.
+
+## Dónde está hoy
+En desarrollo.

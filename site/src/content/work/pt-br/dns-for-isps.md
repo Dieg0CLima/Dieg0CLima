@@ -1,9 +1,9 @@
 ---
-title: "FB DNS: Knot DNS gerenciado para provedores de internet"
+title: "FB DNS"
 slug: "dns-for-isps"
 locale: "pt-br"
 category: "Network & Telecom"
-summary: "Um appliance de DNS licenciado e gerenciado centralmente para provedores: nós Knot Resolver ou Knot DNS, UI de administração local e uma central multi-tenant."
+summary: "DNS vendido como produto pronto a provedores de internet: cada provedor roda o próprio servidor, e uma central cuida das licenças e das listas de bloqueio de todos eles."
 role: "Desenvolvedor full stack (camada de gestão central e local)"
 period: "2025-11 – 2026-10"
 client: "FB Consultoria"
@@ -11,23 +11,29 @@ stack: ["Ruby on Rails", "FastAPI", "Vue 3", "PrimeVue", "Go", "Knot Resolver", 
 featured: false
 order: 3
 highlights:
-  - "Central multi-tenant que licencia instalações por meio de um handshake assinado"
-  - "API de appliance por nó que executa Knot Resolver ou Knot DNS (autoritativo)"
-  - "Zonas autoritativas com AXFR/IXFR, NOTIFY, TSIG, ACLs e rollover de chaves DNSSEC"
-  - "Front end que habilita telas a partir de capacidades em tempo de execução, não de versões da API"
-  - "Instalador de arquivo único com dry-run, doctor, upgrade, backup, restore e rollback"
+  - "Cada instalação prova à central que tem licença válida, e toda decisão de licença fica registrada"
+  - "O painel de cada servidor mostra só o que aquele servidor sabe fazer"
+  - "Só um pequeno agente, com uma lista fechada de comandos, pode mexer no servidor de DNS"
 screens: []
 ---
-## O que é
-Uma consultoria de redes vende DNS para provedores de internet regionais como um produto empacotado. Cada provedor roda um ou mais nós DNS em sua própria rede, seja como resolvedor recursivo para os assinantes, seja como servidor autoritativo para suas zonas. A consultoria gerencia licenças, políticas de resolvedor e blocklists RPZ de todos esses provedores a partir de um sistema central.
+## Contexto
+O DNS é o catálogo da internet: traduz um nome, como um endereço de site, no número do servidor que responde por ele. Todo provedor de internet precisa de servidores de DNS. Uns respondem às consultas dos próprios assinantes, outros guardam os nomes do próprio provedor.
+
+Uma consultoria de redes vende esse DNS a provedores regionais como um produto pronto. Cada provedor roda um ou mais servidores na própria rede, e a consultoria administra de um lugar só as licenças, as regras dos servidores e as listas de bloqueio de domínios de todos os clientes. Essas listas são aplicadas no próprio DNS, num formato chamado RPZ.
 
 ## Como foi construído
-Duas camadas. A camada central é uma API Rails com PostgreSQL e Sidekiq (sincronização agendada de RPZ e jobs de conformidade), com sua própria UI de administração em Vue. Cada nó de provedor roda uma stack Docker em modo de rede host: o motor Knot, o agente local em Go, a API local em FastAPI e o front end local em Vue. A API local conversa com a central via HTTPS com um token de instalação. Ela só chega ao motor Knot por meio do agente.
+Trabalhei como desenvolvedor full stack nas duas camadas de gestão: a central, que a consultoria usa, e a local, que roda em cada provedor. O produto tem estas partes:
 
-- **API central (Rails 8):** tenants, usuários, licenças, instalações, tokens de bootstrap, configurações de resolvedor, resolvedores upstream e perfis/zonas RPZ.
-- **Licenciamento:** handshake que avalia o estado da licença (ativa, período de carência, suspensa, revogada, expirada), os limites de instalação e uma correspondência de fingerprint da máquina baseada em pontuação, e registra cada decisão como um evento de licença.
-- **Front end central (Vue 3, PrimeVue):** detalhes do tenant, usuários, configurações de resolvedor, o catálogo RPZ e uma tela de administração de zonas RPZ.
-- **API local (FastAPI, SQLite):** um appliance por nó para bootstrap, autenticação local, aplicação/validação da configuração do resolvedor, RPZ, métricas, eventos e gestão de zonas autoritativas (zonas primárias/secundárias, perfis de transferência, NOTIFY, políticas de ACL, chaves DNSSEC, exportação de DS).
-- **Front end local (Vue 3):** formulário tipado de configuração de DNS, editor Monaco, diffs de configuração, dashboards e observabilidade de zonas.
-- **Agente local (Go):** um serviço HTTP mínimo que permite à API local reiniciar containers e executar comandos `kresctl`/`knotc` de uma allow-list.
-- **Instalador (bash):** `fb-dns-install.sh` com `install`, `doctor`, `upgrade`, `backup`, `restore` e `uninstall`, e os arquivos Compose embutidos no script.
+- A central, em Ruby on Rails: clientes, usuários, licenças, instalações, configurações dos servidores e catálogo de listas de bloqueio, com tarefas automáticas que sincronizam essas listas.
+- O licenciamento: quando uma instalação se conecta, a central confere se a licença está ativa, em carência, suspensa, revogada ou vencida, se o limite de instalações foi respeitado e se a máquina é a mesma, por uma comparação com pontuação que tolera pequenas diferenças. Cada decisão fica registrada.
+- O painel da central, em Vue 3.
+- A API local, em Python, que roda em cada servidor do provedor: primeira instalação, login local, aplicação e conferência da configuração do DNS, listas de bloqueio, métricas e a gestão dos nomes próprios do provedor, inclusive a cópia segura entre servidores e a assinatura digital do DNS (DNSSEC) com troca periódica das chaves.
+- O painel local, com um formulário para a configuração do DNS, um editor de texto para quem prefere escrever a configuração, a comparação entre versões e gráficos.
+- O agente local, em Go, e um instalador de um arquivo só que instala, diagnostica, atualiza, faz e restaura backup, volta versão e desinstala.
+
+## Decisões
+**O servidor de DNS fica atrás de um agente.** A API local nunca mexe no DNS diretamente. Ela pede a um agente pequeno, que só reinicia os serviços e executa comandos de uma lista fechada.
+
+**O painel pergunta o que o servidor sabe fazer.** Cada servidor informa as funções que tem, e o painel mostra só as telas correspondentes. O painel não depende de saber qual versão do sistema está instalada.
+
+**A licença presa à máquina, com folga.** A central compara a máquina com a registrada por pontuação, e não por igualdade exata, então uma pequena diferença não derruba a licença.

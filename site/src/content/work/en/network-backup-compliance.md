@@ -3,7 +3,7 @@ title: "Network backup compliance engine"
 slug: "network-backup-compliance"
 locale: "en"
 category: "Network & Telecom"
-summary: "A Rust service that parses network device config backups from nine vendors and returns security compliance and firmware status to local agents."
+summary: "Reads configuration backups from routers, switches and other network equipment from nine vendors and says what is exposed, what is unprotected and which firmware is out of date."
 role: "Sole developer"
 period: "2026-09 – 2026-09"
 client: "FB Consultoria"
@@ -12,33 +12,33 @@ stack: ["Rust", "axum", "serde", "SQLite (rusqlite)", "Oxidized"]
 featured: false
 order: 5
 highlights:
-  - "Config parsers for nine vendors: MikroTik, Huawei, Juniper, Cisco, A10 and others"
-  - "Compliance scan for insecure settings and missing protections, scored 0–100"
-  - "Firmware inventory read from the backup itself, compared with the rest of the fleet"
-  - "Per-installation token auth with hashed tokens and constant-time comparison"
+  - "Understands the configuration of nine vendors, including MikroTik, Huawei, Juniper and Cisco"
+  - "Gives each device a security score from 0 to 100, with the configuration lines as evidence and passwords hidden"
+  - "Flags outdated firmware by comparing against the other devices in the fleet"
 screens: []
 ---
 ## Context
-Network providers back up the running configuration of their routers, switches, OLTs and firewalls with Oxidized. This service is the central part of a backup product: agents at customer sites send it the configs they collect, and it explains what those configs mean for security and maintenance.
+Network providers keep copies of the configuration of their routers, switches, OLTs and firewalls with Oxidized, an open source backup tool. This service is the central part of a backup product: agents installed on each customer's network send it the configurations they collect, and it explains what those configurations mean for security and upkeep.
 
-## The problem
-A raw config backup only tells you that something changed. Operators also want to know whether a device is exposed (telnet on, default SNMP community, management reachable from the WAN), whether it lacks basic protections (no border drop rule, no NTP, no AAA), and whether its firmware is behind. Every vendor writes its config differently, so that analysis needs a real parser for each one. This logic is the most valuable part of the product, so it had to live separately from the agent that runs at customer sites.
+A backup on its own only says that something changed. The people running the network want to know more. Is the device exposed, for example with unencrypted access (telnet) switched on, a factory-default SNMP password, or management open to the internet? Is a basic protection missing, such as filtering rules at the edge, a synced clock or login control? Is the firmware old? Every vendor writes configuration its own way, so answering those questions takes a dedicated reader for each one. That analysis had to live apart from the agent running on customers' networks.
 
-## What I built
-- **`fb-backup-parse-intel`:** pure functions over config text, with parsers for MikroTik RouterOS, Huawei, Juniper, Cisco, A10, Hillstone, FiberHome, Datacom and ZTE, all mapped to one `Device` model.
-- **Compliance engine:** rules for insecure settings and for missing protections. Matched lines are kept as evidence with passwords, secrets and SNMP communities redacted, and each device gets a 0–100 score.
-- **Firmware inventory:** reads the hardware model and software version from the backup. A device counts as outdated against the newest version of the same vendor and release train in the fleet, or against a curated baseline that shows its review date.
-- **`fb-backup-contract`:** a types-only crate shared by the agent and the central, so neither side carries the other's logic.
-- **`fb-backup-central-api` (axum):** `POST /v1/analyze`, `POST /v1/assess-fleet` and a health check, behind installation-ID and token headers. Installations are registered in SQLite through an admin CLI.
+## What I did
+I wrote the service on my own, in Rust.
 
-## Architecture
-It is a Cargo workspace with three crates. The parser crate has no network, git or database dependencies, so the local agent can still use it as a git dependency. The HTTP service is stateless apart from the installations table. Change classification (what changed in a diff) moved back to the local engine, and the central handles full-config analysis and fleet-level firmware assessment.
+- Configuration readers for nine vendors (MikroTik, Huawei, Juniper, Cisco, A10, Hillstone, FiberHome, Datacom and ZTE), all converting to a single device format.
+- Security rules for dangerous settings and for missing protections. Matching lines are kept as evidence, with passwords and secrets hidden, and each device gets a score from 0 to 100.
+- The firmware inventory, read from the backup itself: device model and software version.
+- A package holding only the format agreed between the agent and the central service, so neither side carries the other's logic.
+- The central service itself, which receives a configuration and returns the analysis, or assesses a whole fleet of devices. Only registered installations, each with its own key, can use it.
 
-## Key decisions
-**Split the analysis out of the agent's repository.** Parsing and compliance became their own repo, so the central service's deploy secrets and access are kept apart from the agent's, and fewer people need to see the parsing code.
+## Decisions
+**Analysis in a repository apart from the agent.** Reading configurations and the security rules moved into a project of their own. The central service's access and secrets stay separate from the agent's, and fewer people need to see that code.
 
-**Parsers as pure functions.** Taking text in and returning a `Device` out keeps the parsers easy to test with sample configs and reusable on both sides of the split.
+**Readers that take text and return data.** A reader depends on neither the network nor a database. That makes the readers easy to test with sample configurations and lets both sides, the agent and the central service, use them.
 
-**Two definitions of "outdated firmware".** Comparing against the fleet itself never goes stale and is easy to check. A curated baseline catches the case where every device is on the same old version, and the UI shows the baseline's review date so analysts know how far to trust it.
+**Two ways to call firmware old.** One compares a device with the newest version from the same vendor and release line in the same fleet; that comparison never goes stale and is easy to check. The other uses a hand-maintained list of recommended versions, which catches the case where every device is on the same old version. The screen shows when that list was last reviewed, so the analyst knows how far to trust it.
 
-**One compliance engine.** All posture scoring lives in this engine, after two screens scoring the same device separately showed contradictory grades.
+**One score, worked out in one place.** All security scoring lives in this service. That decision came after two screens, each scoring the same device its own way, showed different scores.
+
+## Where it stands
+In development.

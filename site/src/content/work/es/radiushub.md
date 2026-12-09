@@ -1,9 +1,9 @@
 ---
-title: "RadiusHub: RADIUS, TACACS+ y observabilidad de logs para operaciones de red"
+title: "RadiusHub"
 slug: "radiushub"
 locale: "es"
 category: "Network & Telecom"
-summary: "Control de acceso RADIUS y TACACS+ multi-tenant con búsqueda centralizada de logs, hecho para equipos de operaciones de red (NOC) y seguridad de proveedores de internet."
+summary: "Controla quién entra a la red de un proveedor de internet y quién administra sus equipos, y reúne en un solo lugar los registros que esos equipos generan para que el equipo investigue un incidente."
 role: "Desarrollador full stack"
 period: "2026-06 – 2026-10"
 client: "FB Consultoria"
@@ -12,22 +12,32 @@ stack: ["Ruby on Rails", "Vue 3", "PrimeVue", "FreeRADIUS", "tac_plus-ng (TACACS
 featured: false
 order: 4
 highlights:
-  - "Usuarios, grupos y NAS gestionados en la app, autenticados en vivo por FreeRADIUS vía SQL"
-  - "AAA de administración de dispositivos con TACACS+ y conjuntos de comandos, sobre la misma base de datos"
-  - "Syslog y accounting AAA ingeridos por Vector en OpenSearch, con investigación por IP"
-  - "Aislamiento de tenants por realm, verificado y corregido mediante auditorías de código repetidas"
+  - "Un cambio de acceso hecho en el panel vale al instante, sin reconfigurar servidores"
+  - "Búsqueda en los registros de los equipos, incluso por dirección IP"
+  - "Se encontraron fugas de datos entre clientes en revisiones de código, y se corrigieron"
 screens: []
 ---
-## Qué es
-Los proveedores de red necesitan controlar dos tipos de acceso. Uno es el de suscriptores y personal que llegan a la red a través de routers, switches y access points (RADIUS). El otro es el de administradores que inician sesión en esos dispositivos (TACACS+). RadiusHub es una plataforma multi-tenant (atiende a varios clientes aislados entre sí) para ambos, dirigida a equipos de NOC y de seguridad, y combina AAA con búsqueda sobre los logs que emiten esos dispositivos.
+## Contexto
+Un proveedor de red tiene que controlar dos tipos de acceso. Uno es el de abonados y empleados que entran a la red por routers, switches y puntos de Wi-Fi; el estándar para eso se llama RADIUS. El otro es el de los administradores que entran a esos mismos equipos para configurarlos, que se controla con el estándar TACACS+. RadiusHub se encarga de los dos. Está pensado para los equipos de operación de red (el NOC) y de seguridad, y atiende a varios clientes aislados entre sí. Además del control de acceso, reúne los registros que emiten los equipos, para que el equipo pueda investigar qué pasó.
 
 ## Cómo se construyó
-Una API en Rails con PostgreSQL sirve a una consola en Vue 3. FreeRADIUS lee los clientes NAS y los atributos de usuarios/grupos de la misma base de datos a través de `rlm_sql`, así que un cambio en la consola surte efecto sin regenerar configuración. tac_plus-ng hace lo mismo para la administración de dispositivos mediante un adaptador MAVIS externo. El syslog de los NAS y el accounting de TACACS+ pasan por Vector hacia OpenSearch. Rails consulta OpenSearch para búsqueda y correlación, y Sidekiq ejecuta jobs programados para fuentes de logs y alertas.
+Trabajé como desarrollador full stack en el producto. El servidor está en Ruby on Rails y el panel en Vue 3, y el trabajo incluyó:
 
-- **Especificación del producto:** requisitos y los primeros doce ADRs (API en Rails, Vue/PrimeVue, FreeRADIUS, PostgreSQL, OpenSearch, Vector, logs crudos vs eventos normalizados).
-- **Pipeline de logs:** OpenSearch y Vector en Compose, index template y bootstrap de ISM, búsqueda de logs, correlación de sesiones con logs y un job de fuentes inactivas.
-- **UI de investigación:** pantallas de búsqueda de logs e investigación por IP, una vista post-auth (radpostauth) y una pantalla de auditoría de administración.
-- **Integración TACACS+:** una imagen de tac_plus-ng, un adaptador MAVIS externo que lee PostgreSQL directamente, API y pantallas para grupos, usuarios y conjuntos de comandos de administración de dispositivos, y accounting mediante un pipeline de Vector dedicado.
-- **Hardening:** correcciones de fugas entre tenants, contenedores sin root, Postgres/Redis enlazados a interfaces locales, HSTS/CSP, GitHub Actions fijadas por SHA y correcciones de CVEs en dependencias.
-- **Experiencia del operador:** design system de la empresa, una barra lateral colapsable, una traducción completa a PT-BR, un checklist de primeros pasos y una abstracción compartida de tabla/diálogo CRUD con pruebas de componentes.
-- **Catálogo de fabricantes RADIUS:** pasó de YAML a tablas de base de datos, con su propia pantalla de administración.
+- La especificación del producto: los requisitos y las primeras decisiones de arquitectura.
+- La conexión con FreeRADIUS, el servidor de RADIUS, y con tac_plus-ng, el de TACACS+. Los dos leen usuarios, grupos y equipos de la misma base de datos del panel.
+- El recorrido de los registros: los equipos envían sus registros, que se reúnen en una base dedicada a búsquedas (OpenSearch). Los más viejos se eliminan solos, y hay una alerta cuando un equipo deja de enviar registros.
+- Las pantallas de investigación: búsqueda en los registros, investigación por dirección IP, el resultado de cada intento de inicio de sesión y la auditoría de lo que hicieron los administradores.
+- La parte de TACACS+: grupos, usuarios y las listas de comandos que cada administrador puede escribir en cada equipo.
+- El endurecimiento de la seguridad de los servidores y las dependencias, incluida la corrección de fugas de datos entre clientes.
+- El día a día de quien opera: el estándar visual de la empresa, el panel completo en portugués y una guía de primeros pasos.
+- El catálogo de fabricantes de equipos, que salió de archivos de configuración y pasó a editarse en una pantalla.
+
+## Decisiones
+**El panel y los servidores de acceso comparten la base de datos.** FreeRADIUS y tac_plus-ng leen directo los datos que guarda el panel. Un cambio hecho en el panel vale al instante, sin volver a generar archivos de configuración.
+
+**Registros de todos los equipos en un solo lugar.** Los registros de red y de acceso van a la misma base de búsqueda. El equipo cruza una sesión de inicio de sesión con lo que registró el equipo y puede investigar por dirección IP.
+
+**El aislamiento entre clientes se revisa otra vez.** Como varios clientes comparten la misma instalación, el código pasó por revisiones repetidas para asegurar que un cliente no vea los datos de otro. Esas revisiones encontraron fugas, que se corrigieron.
+
+## Dónde está hoy
+En desarrollo.
