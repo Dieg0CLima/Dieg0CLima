@@ -69,6 +69,8 @@ const en = {
       'In my spare time I build Questbound, an offline-first virtual tabletop for RPGs in Rust + Tauri + Vue.',
     ],
     education: 'Technologist degree in Systems Analysis and Development (ADS)',
+    // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
+    body: [] as string[],
     focus: [
       ['Network & Telecom', 'GPON/OLT provisioning over SNMP, Zabbix integration, DNS (Knot, BIND, RPZ) and FreeRADIUS'],
       ['Backend', 'Ruby on Rails APIs, Elixir/OTP services with Oban, FastAPI/Flask microservices, PostgreSQL'],
@@ -100,6 +102,8 @@ const en = {
       'Validate against real equipment, not just a green test.',
     ],
   },
+  // 'How I use AI' section; renders only when title and body are filled in all three locales
+  ai: { title: '', lead: '', body: [] as string[], example: { label: '', text: '' } },
   stack: {
     title: 'Tech stack',
     rows: { languages: 'Languages', frameworks: 'Frameworks', data: 'Data & infra', network: 'Network' },
@@ -220,6 +224,8 @@ const ptBr: Dict = {
       'No tempo livre, construo o Questbound, uma mesa virtual offline-first para RPG em Rust + Tauri + Vue.',
     ],
     education: 'Tecnólogo em Análise e Desenvolvimento de Sistemas (ADS)',
+    // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
+    body: [],
     focus: [
       ['Redes e Telecom', 'Provisionamento GPON/OLT via SNMP, integração com Zabbix, DNS (Knot, BIND, RPZ) e FreeRADIUS'],
       ['Backend', 'APIs em Ruby on Rails, serviços Elixir/OTP com Oban, microsserviços FastAPI/Flask, PostgreSQL'],
@@ -251,6 +257,8 @@ const ptBr: Dict = {
       'Validar contra equipamento real, não só um teste verde.',
     ],
   },
+  // 'How I use AI' section; renders only when title and body are filled in all three locales
+  ai: { title: '', lead: '', body: [], example: { label: '', text: '' } },
   stack: {
     title: 'Stack técnica',
     rows: { languages: 'Linguagens', frameworks: 'Frameworks', data: 'Dados e infra', network: 'Redes' },
@@ -366,6 +374,8 @@ const es: Dict = {
       'En mi tiempo libre construyo Questbound, una mesa virtual offline-first para juegos de rol en Rust + Tauri + Vue.',
     ],
     education: 'Tecnólogo en Análisis y Desarrollo de Sistemas (ADS)',
+    // 'Sobre mim' paragraphs; empty = the home keeps the bullets (all three locales must be filled)
+    body: [],
     focus: [
       ['Redes y Telecom', 'Aprovisionamiento GPON/OLT vía SNMP, integración con Zabbix, DNS (Knot, BIND, RPZ) y FreeRADIUS'],
       ['Backend', 'APIs en Ruby on Rails, servicios Elixir/OTP con Oban, microservicios FastAPI/Flask, PostgreSQL'],
@@ -397,6 +407,8 @@ const es: Dict = {
       'Validar contra equipos reales, no solo con una prueba en verde.',
     ],
   },
+  // 'How I use AI' section; renders only when title and body are filled in all three locales
+  ai: { title: '', lead: '', body: [], example: { label: '', text: '' } },
   stack: {
     title: 'Stack técnico',
     rows: { languages: 'Lenguajes', frameworks: 'Frameworks', data: 'Datos e infra', network: 'Redes' },
