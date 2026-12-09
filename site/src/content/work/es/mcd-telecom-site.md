@@ -45,11 +45,11 @@ Construí el sitio solo, en Vue 3.
 - La publicación automática: cada actualización en la versión principal del código genera un paquete listo para publicar.
 
 ## Decisiones
-**WhatsApp es la caja.** La venta la cierra una persona, así que el sitio no recibe pedidos. Le entrega al vendedor un mensaje con todo lo que necesita: plan, adicionales y total estimado.
+**El sitio prepara la conversación, y el vendedor cierra.** La venta la cierra una persona, así que el sitio no recibe pedidos. Le entrega al vendedor un mensaje con el plan, los adicionales y el total estimado, y el vendedor no tiene que volver a preguntar qué eligió el cliente.
 
 **Planes en archivos, sin servidor.** Los planes y la cobertura cambian poco, así que están en archivos de datos por estado que el sitio busca según la región. El sitio sigue siendo un conjunto de archivos listos, fácil de alojar.
 
-**Consentimiento antes del seguimiento.** Los scripts de análisis de visitas no vienen en la página. Solo se cargan después de que el visitante acepta esa categoría en el aviso de cookies.
+**Análisis de visitas solo con consentimiento.** El código de análisis de visitas no viene en la página. Solo se carga después de que el visitante acepta esa categoría en el aviso de cookies.
 
 ## Dónde está hoy
 Está publicado en mcdtelecom.com.br.

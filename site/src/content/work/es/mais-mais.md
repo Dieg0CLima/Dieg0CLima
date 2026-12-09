@@ -42,7 +42,7 @@ Hice el prototipo solo, en Nuxt 3.
 
 **La ciudad en un lugar común.** La ciudad elegida no queda atada al menú. Se guarda donde las otras secciones pueden leerla, para que la página pueda mostrar planes y ofertas por ciudad.
 
-**Animación solo en el navegador.** La biblioteca de animación solo se carga en el navegador, así que armar la página en el servidor no depende de ella.
+**Animación cargada solo en el navegador.** La página se arma en el servidor sin la biblioteca de animación, que solo se carga cuando la página llega al navegador del visitante.
 
 ## Dónde está hoy
 Es un prototipo.

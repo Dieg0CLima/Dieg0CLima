@@ -39,9 +39,9 @@ I worked on the project alone, from the planning to the server. Before choosing 
 
 **Each stage has its own rule to pass.** Before a deal changes stage, the system checks a business condition. A proposal needs an approved price, and a bidding session needs an approved proposal.
 
-**Outside risk comes last.** The roadmap makes the whole system usable with hand-entered data before any government portal is switched on. Those sources were checked by hand and turned out to be unstable or incomplete.
+**The government portals come last.** The roadmap makes the whole system usable with hand-entered data before any government portal is switched on. Those sources were checked by hand and turned out to be unstable or incomplete.
 
-**A simple e-signature, built in-house.** Each signature stores a fingerprint of the document, who signed, the server time and the version of the consent text, and anyone can check it on a public page. The screen states the legal limit: it is a simple signature, not the qualified kind backed by a digital certificate.
+**A built-in e-signature, with the legal limit in plain view.** Each signature stores a fingerprint of the document, who signed, the server time and the version of the consent text, and anyone can check it on a public page. The screen states the legal limit: it is a simple signature, not the qualified kind backed by a digital certificate.
 
 ## Where it stands
 In development.

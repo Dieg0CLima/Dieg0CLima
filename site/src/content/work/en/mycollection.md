@@ -36,9 +36,9 @@ I built the site and the click counter on my own.
 - The products in a single data file, so the catalog can be edited without touching the screens.
 - The "Buy on WhatsApp" button, which opens a chat with the shop selling the item, with the product name and a link back to its page already filled in.
 - A record of each browser's first visit, of every product viewed and of every WhatsApp click.
-- A small service of its own that stores those records in a simple database: the event type, the product, the IP address and the browser of the visitor. It keeps a list of the sites allowed to call it.
+- A small service of its own that stores those records in a simple database. Each record holds the event type, the product, the IP address and the browser of the visitor, and none of it is sent to another company. It keeps a list of the sites allowed to call it.
 
 ## Decisions
-**WhatsApp is the checkout.** The site shows the products and hands the sale to the shop's WhatsApp. For a small catalog, that avoids building a cart, a checkout and payments.
+**Selling through WhatsApp, with no online store.** For a small catalog, a cart, a checkout and payments would be a lot of work for little use. The site shows the products and takes the customer to a chat with the shop, which closes the sale there.
 
-**Count clicks in-house.** A small service with a simple database answers the questions that matter here: which products get viewed and which lead to a WhatsApp click. The page loads no third-party scripts.
+To find out which products get viewed and which lead to a WhatsApp click, I chose a counter of my own over another company's analytics tool. It answers those two questions, and the page loads no third-party code.

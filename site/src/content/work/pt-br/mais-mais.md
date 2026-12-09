@@ -42,7 +42,7 @@ Fiz o protótipo sozinho, em Nuxt 3.
 
 **A cidade num lugar comum.** A cidade escolhida não fica presa ao menu. Fica guardada onde as outras seções conseguem ler, para que a página possa mostrar planos e ofertas por cidade.
 
-**Animação só no navegador.** A biblioteca de animação só é carregada no navegador, então a montagem da página no servidor não depende dela.
+**Animação carregada só no navegador.** A página é montada no servidor sem a biblioteca de animação, que só é carregada quando a página chega ao navegador do visitante.
 
 ## Onde está hoje
 É um protótipo.

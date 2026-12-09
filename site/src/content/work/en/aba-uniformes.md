@@ -35,18 +35,18 @@ I built the site on my own, in Astro.
 
 - The pages: home, a uniform catalog filtered by sector, a page for each model, a portfolio with a carousel and photo gallery, about, contact, privacy policy and an error page.
 - The client's content (models, portfolio, testimonials) in data files that are checked automatically. Text and models can change without touching the layout.
-- A single file with the company name, contacts and opening hours, and a single function that builds every quote link with the message already written.
-- A small script that sends links from the old page to the new pages without losing campaign parameters.
+- A single file with the company name, contacts and opening hours, and a single function that builds every quote link. Visitors land in the WhatsApp chat with the message already written.
+- A small script that sends links from the old page to the new pages without losing the tags that show which ad or campaign each visit came from.
 - The brand colors set in one place, with tests that make sure text stays readable on them.
 
 ## Decisions
-**Ready-made pages, JavaScript only where needed.** Pages are generated ready-made at publish time, and only the clickable parts load code. The site stays light and works under a security rule that forbids any outside script.
+**Ready-made pages, with code only where there is something to click.** Pages are generated ready-made at publish time, and only the clickable parts load code. The site stays light and works under a browser security rule that blocks any code coming from another site.
 
-**The build blocks content mistakes.** If sample text is left over, or a WhatsApp link did not go through the central function, publishing fails. Another check covers the sitemap and redirects.
+**Content mistakes never go live.** If sample text is left over, or a WhatsApp link did not go through the central function, publishing is refused. Another check covers the list of pages sent to search engines and the redirects from the old addresses.
 
 **Tests before code.** I wrote the browser tests, accessibility checks included, from each requirement and before the implementation.
 
-**Nothing from third parties.** Fonts ship with the site, so the page makes no requests to other servers, and the hosting sends the security headers.
+Fonts ship with the site, and the page fetches nothing from other companies' servers. The hosting also applies the security instructions the browser follows when it opens the site.
 
 ## Where it stands
 In development.

@@ -35,18 +35,18 @@ Hice el sitio solo, en Astro.
 
 - Las páginas: inicio, catálogo de uniformes filtrado por rubro, una página para cada modelo, portafolio con carrusel y galería de fotos, quiénes somos, contacto, política de privacidad y página de error.
 - El contenido del cliente (modelos, portafolio, testimonios) en archivos de datos que se verifican automáticamente. Se pueden cambiar textos y modelos sin tocar el diseño.
-- Un único archivo con el nombre de la empresa, los contactos y los horarios, y una única función que arma todos los enlaces de presupuesto con el mensaje ya escrito.
-- Un pequeño script que lleva los enlaces de la página vieja a las páginas nuevas sin perder los parámetros de campaña.
+- Un único archivo con el nombre de la empresa, los contactos y los horarios, y una única función que arma todos los enlaces de presupuesto. El visitante llega a la conversación de WhatsApp con el mensaje ya escrito.
+- Un pequeño script que lleva los enlaces de la página vieja a las páginas nuevas sin perder las marcas que indican de qué anuncio o campaña vino cada visita.
 - Los colores de la marca definidos en un solo lugar, con pruebas que garantizan que el texto siga siendo legible sobre ellos.
 
 ## Decisiones
-**Páginas listas, y JavaScript solo donde hace falta.** Las páginas se generan listas al publicar, y solo las partes en las que se hace clic cargan código. El sitio queda liviano y funciona con una regla de seguridad que prohíbe cualquier script externo.
+**Páginas listas, y código solo donde hay clic.** Las páginas se generan listas al publicar, y solo las partes en las que se hace clic cargan código. El sitio queda liviano y funciona con una regla de seguridad del navegador que bloquea cualquier código que venga de otro sitio.
 
-**El build frena los errores de contenido.** Si queda texto de ejemplo o aparece un enlace de WhatsApp que no pasó por la función central, la publicación falla. Otra verificación revisa el mapa del sitio y las redirecciones.
+**Los errores de contenido no llegan a publicarse.** Si queda texto de ejemplo o aparece un enlace de WhatsApp que no pasó por la función central, la publicación se rechaza. Otra verificación revisa la lista de páginas que se envía a los buscadores y las redirecciones de las direcciones viejas.
 
 **Pruebas antes del código.** Escribí las pruebas en el navegador, incluidas las de accesibilidad, a partir de cada requisito y antes de la implementación.
 
-**Nada de terceros.** Las fuentes van con el sitio, así que la página no hace ninguna solicitud a otros servidores, y el hosting envía los encabezados de seguridad.
+Las fuentes van con el sitio, y la página no busca nada en servidores de otras empresas. El hosting también aplica las instrucciones de seguridad que el navegador sigue al abrir el sitio.
 
 ## Dónde está hoy
 En desarrollo.

@@ -45,11 +45,11 @@ Construí o site sozinho, em Vue 3.
 - A publicação automática: cada atualização na versão principal do código gera um pacote pronto para colocar no ar.
 
 ## Decisões
-**O WhatsApp é o caixa.** Quem fecha a venda é uma pessoa, então o site não recebe pedidos. Ele entrega ao vendedor uma mensagem com tudo de que ele precisa: plano, adicionais e total estimado.
+**O site prepara a conversa, e o vendedor fecha.** Quem fecha a venda é uma pessoa, então o site não recebe pedidos. Ele entrega ao vendedor uma mensagem com o plano, os adicionais e o total estimado, e o vendedor não precisa perguntar de novo o que o cliente escolheu.
 
 **Planos em arquivos, sem servidor.** Planos e cobertura mudam pouco. Por isso ficam em arquivos de dados por estado, que o site busca conforme a região. O site continua sendo só um conjunto de arquivos prontos, simples de hospedar.
 
-**Consentimento antes do rastreamento.** Os scripts de análise de visitas não vêm na página. Eles só são carregados depois que o visitante aceita essa categoria no aviso de cookies.
+**Análise de visitas só com consentimento.** O código de análise de visitas não vem na página. Ele só é carregado depois que o visitante aceita essa categoria no aviso de cookies.
 
 ## Onde está hoje
 Está no ar em mcdtelecom.com.br.

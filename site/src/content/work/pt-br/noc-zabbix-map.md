@@ -54,9 +54,9 @@ Junto com o mapa, fiz um serviço de relatórios: ele liga cada cliente do siste
 ## Decisões
 **Ler o Zabbix por dois caminhos.** Cada conexão pode usar a API oficial do Zabbix, ler direto o banco de dados dele, ou os dois. Uma cópia local da lista de equipamentos e medições evita que abrir o mapa sobrecarregue o Zabbix.
 
-**Calcular a saúde do cabo no servidor.** O servidor decide se cada cabo está bem, carregado ou com problema e manda o resultado pronto. A tela só pinta. Assim a regra fica num lugar só.
+**Calcular a saúde do cabo no servidor.** O servidor decide se cada cabo está bem, carregado ou com problema e manda o resultado pronto. A tela só mostra o resultado. Assim a regra fica num lugar só.
 
-**Importar por um formato intermediário.** O arquivo do Google Earth é traduzido para um formato próprio antes de entrar no mapa. Se amanhã chegar outro tipo de arquivo, basta um tradutor novo; o resto não muda.
+**Arquivos do Google Earth passam por um tradutor.** O arquivo do Google Earth é traduzido para um formato próprio antes de entrar no mapa. Se amanhã chegar outro tipo de arquivo, basta um tradutor novo; o resto não muda.
 
 **Fontes e bibliotecas dentro do pacote.** A produção roda numa rede interna, então tudo o que a tela usa, inclusive as fontes, vai junto na instalação. A troca da biblioteca de componentes visuais, do PrimeVue para o IBM Carbon, foi feita em etapas.
 

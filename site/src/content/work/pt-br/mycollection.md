@@ -36,9 +36,9 @@ Fiz o site e o contador de cliques sozinho.
 - Os produtos num único arquivo de dados, para editar o catálogo sem mexer nas telas.
 - O botão "Comprar no WhatsApp", que abre a conversa com a loja que vende o item, já com o nome do produto e o link para a página dele.
 - O registro da primeira visita de cada navegador, de cada produto visto e de cada clique no WhatsApp.
-- Um pequeno serviço próprio que guarda esses registros num banco de dados simples: o tipo de evento, o produto, o endereço IP e o navegador de quem acessou. Ele tem uma lista dos sites autorizados a chamá-lo.
+- Um pequeno serviço próprio que guarda esses registros num banco de dados simples. Cada registro tem o tipo de evento, o produto, o endereço IP e o navegador de quem acessou, e nada disso é enviado a outra empresa. Ele tem uma lista dos sites autorizados a chamá-lo.
 
 ## Decisões
-**O WhatsApp é o caixa.** O site mostra os produtos e passa a venda para o WhatsApp da loja. Para um catálogo pequeno, isso evita construir carrinho, checkout e pagamento.
+**Venda pelo WhatsApp, sem loja online.** Num catálogo pequeno, carrinho, checkout e pagamento dariam muito trabalho para pouco uso. O site mostra os produtos e leva o cliente para a conversa com a loja, que fecha a venda por lá.
 
-**Contar os cliques em casa.** Um serviço pequeno, com um banco de dados simples, responde às perguntas que importam aqui: quais produtos são vistos e quais levam a um clique no WhatsApp. A página não carrega nenhum script de terceiros.
+Para saber quais produtos são vistos e quais levam a um clique no WhatsApp, preferi um contador próprio a uma ferramenta de análise de outra empresa. Ele responde a essas duas perguntas, e a página não carrega nenhum código de terceiros.

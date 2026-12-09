@@ -39,9 +39,9 @@ Trabalhei sozinho no projeto, do planejamento ao servidor. Antes de escolher qua
 
 **Cada etapa tem sua regra de passagem.** Antes de mudar de etapa, o sistema confere uma condição de negócio. Uma proposta precisa de um preço aprovado, e uma disputa precisa de uma proposta aprovada.
 
-**O risco de fora fica para o fim.** O roteiro deixa o sistema inteiro utilizável com dados digitados à mão antes de ligar qualquer portal do governo. Essas fontes foram conferidas manualmente e se mostraram instáveis ou incompletas.
+**Os portais do governo entram por último.** O roteiro deixa o sistema inteiro utilizável com dados digitados à mão antes de ligar qualquer portal do governo. Essas fontes foram conferidas manualmente e se mostraram instáveis ou incompletas.
 
-**Uma assinatura eletrônica simples, feita em casa.** Cada assinatura guarda uma impressão digital do documento, quem assinou, a hora do servidor e a versão do texto de consentimento, e qualquer pessoa pode conferir numa página pública. A tela deixa claro o limite legal: é uma assinatura simples, não a qualificada com certificado digital.
+**Assinatura eletrônica própria, com o limite legal à vista.** Cada assinatura guarda uma impressão digital do documento, quem assinou, a hora do servidor e a versão do texto de consentimento, e qualquer pessoa pode conferir numa página pública. A tela deixa claro o limite legal: é uma assinatura simples, não a qualificada com certificado digital.
 
 ## Onde está hoje
 Está em desenvolvimento.

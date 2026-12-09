@@ -32,8 +32,8 @@ Construí solo las dos capas de gestión: la central, que usa la consultora, y l
 - El agente local, en Go, y un instalador de un solo archivo que instala, revisa, actualiza, hace y restaura respaldos, vuelve a la versión anterior y desinstala.
 
 ## Decisiones
-**El servidor de DNS queda detrás de un agente.** La API local nunca toca el DNS directamente. Le pide a un agente pequeño, que solo puede reiniciar los servicios y ejecutar comandos de una lista cerrada.
+**El servidor de DNS queda detrás de un agente.** La API local nunca toca el DNS directamente. Le pide a un agente pequeño, que solo puede reiniciar los servicios y ejecutar comandos de una lista cerrada. Aunque la API local tuviera una falla, no podría hacer en el servidor nada más que reiniciar los servicios y ejecutar los comandos de la lista.
 
-**El panel pregunta qué sabe hacer el servidor.** Cada servidor informa las funciones que tiene, y el panel muestra solo las pantallas que corresponden. El panel no necesita saber qué versión del sistema está instalada.
+**Un solo panel para servidores en versiones distintas.** Cada servidor informa las funciones que tiene, y el panel muestra solo las pantallas que corresponden, sin necesidad de saber qué versión del sistema tiene instalada cada proveedor.
 
-**Una licencia atada a la máquina, con margen.** La central compara la máquina con la registrada usando un puntaje, no una coincidencia exacta, así que una pequeña diferencia no tumba la licencia.
+**Una licencia atada a la máquina, pero con tolerancia.** La central compara la máquina con la registrada usando un puntaje, no una coincidencia exacta, así que una pequeña diferencia no tumba la licencia.

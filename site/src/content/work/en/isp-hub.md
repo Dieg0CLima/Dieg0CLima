@@ -34,11 +34,11 @@ I built the prototype alone: the Ruby on Rails server, the Vue 3 dashboard and t
 - A documentation site in Portuguese, with the architecture decisions and the API reference. When the code changes, an automated process proposes the documentation update.
 
 ## Decisions
-**One system, well divided.** I chose a single system split into separate parts over several independent services. At this stage, several services would have cost too much to run and maintain.
+**One system, split into parts.** I chose a single system split into separate parts over several independent services. At this stage, several services would have cost too much to run and maintain.
 
 **The same request never creates two sign-ups.** Every request carries an identifier. If it arrives again, the Hub returns the process that already exists, and the database blocks the duplicate even when both requests arrive at the same moment.
 
-**A refusal is not an error.** When a step refuses, for example because there is no coverage at the address, the process takes another path, such as adding the address to a waiting list, and finishes normally.
+**When a step says no.** When a step refuses, for example because there is no coverage at the address, the process takes another path, such as adding the address to a waiting list, and finishes normally.
 
 **Suppliers picked in the settings.** Which credit, signature or management system each provider uses is stored in the database. Switching suppliers is a settings change, with no new release.
 

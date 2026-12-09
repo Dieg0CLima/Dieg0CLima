@@ -34,11 +34,11 @@ Construí o protótipo sozinho: o servidor em Ruby on Rails, o painel em Vue 3 e
 - Um site de documentação em português, com as decisões de arquitetura e a referência da API. Quando o código muda, um processo automático propõe a atualização da documentação.
 
 ## Decisões
-**Um sistema só, bem dividido.** Optei por um único sistema organizado em partes separadas, em vez de vários serviços independentes. Nesse estágio, vários serviços sairiam caros demais para manter.
+**Um sistema só, dividido em partes.** Optei por um único sistema organizado em partes separadas, em vez de vários serviços independentes. Nesse estágio, vários serviços sairiam caros demais para manter.
 
 **O mesmo pedido não cria dois cadastros.** Cada pedido carrega uma identificação. Se ele chega de novo, o Hub devolve o processo que já existe, e o banco de dados barra a duplicata mesmo quando os dois pedidos chegam ao mesmo tempo.
 
-**Recusa não é erro.** Quando uma etapa recusa, por exemplo porque não há cobertura no endereço, o processo segue por outro caminho, como colocar o endereço numa lista de espera, e termina normalmente.
+**Quando uma etapa diz não.** Quando uma etapa recusa, por exemplo porque não há cobertura no endereço, o processo segue por outro caminho, como colocar o endereço numa lista de espera, e termina normalmente.
 
 **Fornecedor escolhido na configuração.** Qual serviço de crédito, de assinatura ou de sistema de gestão cada provedor usa fica gravado no banco de dados. Trocar de fornecedor é mudar a configuração, sem publicar uma versão nova.
 

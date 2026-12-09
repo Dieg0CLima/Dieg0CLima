@@ -18,7 +18,7 @@ highlights:
   - "Os comandos de cada marca e modelo de OLT ficam cadastrados no sistema e mudam sem nova versão"
 screens:
   - file: "../../../assets/work/olt-system/06-ont-detail.webp"
-    caption: "Detalhe da ONT: sinal óptico, distância e tráfego, com o histórico de cada medida. Quando não há leitura ao vivo da OLT, o campo diz isso em vez de mostrar um valor inventado."
+    caption: "Detalhe da ONT: sinal óptico, distância e tráfego, com o histórico de cada medida. Sem leitura ao vivo da OLT, o campo avisa que não há leitura."
   - file: "../../../assets/work/olt-system/05-topology-map.webp"
     caption: "Mapa da rede de fibra de uma localidade: pontos de presença, caixas de emenda e caixas de atendimento, com os alertas."
   - file: "../../../assets/work/olt-system/02-olts.webp"
@@ -57,13 +57,13 @@ Escrevi a nova versão inteira, do servidor à tela. O servidor é em Elixir, um
 - Um instalador de um arquivo só, que também diagnostica a instalação, atualiza, volta versão, faz e restaura backup.
 
 ## Decisões
-**Trocar o sistema antigo aos poucos.** Optei por migrar uma função de cada vez, em vez de virar tudo num dia. Cada função passa por três estados: a versão antiga responde; as duas rodam juntas para comparar os resultados; a nova assume. As leituras, como medições e mapa, migram antes das ações que mudam o equipamento, e cada virada é uma decisão manual, registrada na configuração.
+**A troca é feita função por função.** Optei por migrar uma função de cada vez, em vez de virar tudo num dia. Cada função passa por três estados: a versão antiga responde; as duas rodam juntas para comparar os resultados; a nova assume. As leituras, como medições e mapa, migram antes das ações que mudam o equipamento, e a passagem de cada função para a versão nova é feita por uma pessoa, à mão, e fica registrada na configuração.
 
-**Simular antes de mexer no equipamento.** Os comandos de cada marca e modelo de OLT ficam cadastrados no sistema, e o provedor pode ajustá-los. Por isso, qualquer alteração nesses comandos passa antes por uma simulação em três níveis: a estrutura do comando, as variáveis preenchidas e, quando existe, uma OLT de laboratório. A simulação nunca roda contra uma OLT de produção.
+**Comandos testados antes de chegar ao equipamento.** Os comandos de cada marca e modelo de OLT ficam cadastrados no sistema, e o provedor pode ajustá-los. Por isso, qualquer alteração nesses comandos passa antes por uma simulação. O sistema confere se o comando está bem escrito, mostra como ele fica com os valores preenchidos e, se o provedor tiver uma OLT de laboratório, roda o comando nela. A simulação nunca usa uma OLT de produção, então erros de escrita e de valores aparecem antes de chegar a um cliente.
 
-**Chamar uma pessoa quando não há certeza.** Ativar uma ONT envolve vários comandos em sequência, e às vezes um deles falha no meio. O sistema registra exatamente quais etapas foram concluídas. Ele só desfaz sozinho quando sabe o que foi aplicado; se não souber, marca a operação para alguém revisar.
+**Quando uma ativação para no meio.** Ativar uma ONT envolve vários comandos em sequência, e às vezes um deles falha no meio. O sistema registra exatamente quais etapas foram concluídas. Ele só desfaz sozinho quando sabe o que foi aplicado; se não souber, marca a operação para alguém revisar.
 
-**Separar a regra do equipamento.** A parte que conversa com as OLTs fica separada das regras de negócio. Em vez de um código para cada marca, há um só, e o que muda de uma marca para outra são os comandos cadastrados. Cada conversa com uma OLT tem o próprio tempo limite. Se uma OLT travar, só aquela operação cai.
+**Um código só para todas as marcas de OLT.** A parte que conversa com as OLTs fica separada das regras de negócio. Em vez de um código para cada marca, há um só, e o que muda de uma marca para outra são os comandos cadastrados. Cada conversa com uma OLT também tem o próprio tempo limite: se uma OLT travar, só aquela operação cai, e as outras seguem.
 
 ## Onde está hoje
 Já está em produção na MCD Telecom na ativação de clientes e no mapeamento das caixas de emenda e de atendimento. O resto segue em desenvolvimento, migrando função por função a partir da primeira versão.

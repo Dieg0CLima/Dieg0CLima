@@ -42,7 +42,7 @@ screens:
     mobile: true
 ---
 ## Contexto
-Questbound es un proyecto personal: una mesa virtual para jugar rol de mesa en la computadora. La idea vino de un amigo, y el desarrollo es mío. El director de juego abre una sesión, los jugadores se unen y todos comparten las escenas con su mapa y sus fichas, las hojas de personaje, las notas de la campaña y el chat.
+Questbound es un proyecto personal. La idea vino de un amigo, y el desarrollo es mío. En un juego de rol de mesa, un grupo juega junto una historia: el director de juego conduce la narración, y cada jugador interpreta a un personaje, siguiendo las reglas de un sistema de juego. Questbound es una mesa virtual, un programa que lleva esa mesa a la computadora. El director de juego abre una sesión, los jugadores se unen y todos comparten las escenas con su mapa y sus fichas, las hojas de personaje, las notas de la campaña y el chat.
 
 Las mesas virtuales que existen suelen ir hacia uno de dos lados. O dejan casi todo en manos de extensiones de la comunidad, que corren con poco control sobre lo que pueden hacer, o traen un único sistema de juego fijo en el código. La propuesta es un punto intermedio: un núcleo pequeño y estable donde cada sistema de juego sea solo un módulo, y donde una extensión de terceros no pueda leer ni cambiar nada a lo que no se le dio acceso. También hay algunas reglas desde el principio. La aplicación tiene que funcionar sin internet y sin ninguna extensión instalada, los datos de la campaña son del usuario y se van con él, y tiene que andar bien en una computadora modesta.
 
@@ -54,16 +54,16 @@ Hago todo yo: el núcleo en Rust, la interfaz en Vue 3 y la aplicación de escri
 - El sistema de extensiones, con una biblioteca que instala módulos desde un archivo o una dirección web. La aplicación verifica que el archivo descargado no haya sido alterado, y cada campaña activa y autoriza sus propios módulos.
 - El juego en red local: la computadora del director manda y aplica las reglas de quién puede mover cada ficha y qué puede hacer solo el director.
 - Escenas en 2D con niebla de guerra, la parte del mapa que los jugadores todavía no descubrieron.
-- Dos sistemas de juego como módulos separados: Cairn y Tormenta20, un juego de rol brasileño, este último con 14 clases, 17 razas, atributos por compra de puntos y un asistente de creación.
+- Dos sistemas de juego como módulos separados: Cairn, un juego de rol de reglas breves, y Tormenta20, un juego de rol brasileño, este último con 14 clases, 17 razas, atributos por compra de puntos y un asistente de creación.
 
 ## Decisiones
-**Las extensiones solo hacen lo que el usuario permitió.** Una extensión declara lo que necesita, pero pedir no da acceso a nada. El usuario la autoriza al activarla, y cada llamada que hace se compara con ese permiso, atado a una identidad que la extensión no puede falsificar.
+**Las extensiones solo hacen lo que el usuario permitió.** Una extensión declara lo que necesita, pero pedir no da acceso a nada. El usuario la autoriza al activarla, y cada llamada que hace se compara con ese permiso. La aplicación sabe qué extensión hizo cada llamada, así que una extensión no puede hacerse pasar por otra para obtener más acceso.
 
-**Una campaña, un archivo.** Cada campaña tiene su propia base de datos, guardada fuera de la carpeta del programa. Eso facilita los respaldos y el cambio de computadora, y reinstalar la aplicación nunca borra una campaña.
+**Campañas fáciles de respaldar y llevar.** Cada campaña tiene su propia base de datos, guardada fuera de la carpeta del programa. Eso facilita los respaldos y el cambio de computadora, y reinstalar la aplicación nunca borra una campaña.
 
-**La niebla de guerra no deja escapar el mapa.** Antes de enviar la imagen de una escena a los jugadores, la computadora del director pinta de negro lo que todavía está oculto. Si por algún motivo no puede pintarla, no envía la imagen. Enviar el mapa original revelaría todo.
+**Lo que está oculto no llega a los jugadores.** Antes de enviar la imagen de una escena a los jugadores, la computadora del director pinta de negro lo que todavía está oculto. Si por algún motivo no puede pintarla, no envía la imagen. Enviar el mapa original revelaría todo.
 
-**Una sola definición para las dos mitades de la aplicación.** El núcleo en Rust y la interfaz en TypeScript intercambian mensajes a partir de la misma definición, generada desde un único archivo, y una verificación automática avisa cuando los dos lados se separan. El protocolo del juego en red quedó fuera de esa generación a propósito, para poder cambiar a su propio ritmo.
+Las dos partes de la aplicación, el núcleo en Rust y la interfaz en TypeScript, están escritas en lenguajes distintos. Los mensajes que intercambian siguen un formato descrito en un único archivo, y una verificación automática avisa cuando alguno de los lados se aparta de él. Así, un cambio de un lado no rompe el otro sin que nadie lo note.
 
 **Invitaciones que vencen.** El enlace de invitación a una sesión vence y se puede revocar. Revocar una invitación desconecta a quien entró con ella.
 

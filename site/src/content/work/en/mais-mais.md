@@ -42,7 +42,7 @@ I built the prototype on my own, in Nuxt 3.
 
 **The city in a shared place.** The chosen city is not locked inside the menu. It is kept where other sections can read it, so the page can show plans and offers by city.
 
-**Animation only in the browser.** The animation library only loads in the browser, so building the page on the server does not depend on it.
+**Animation loaded only in the browser.** The page is built on the server without the animation library, which only loads once the page reaches the visitor's browser.
 
 ## Where it stands
 It is a prototype.

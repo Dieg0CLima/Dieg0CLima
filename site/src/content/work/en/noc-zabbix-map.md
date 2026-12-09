@@ -54,9 +54,9 @@ Alongside the map, I built a reporting service: it matches each customer in the 
 ## Decisions
 **Two ways into Zabbix.** Each connection can use the official Zabbix API, read its database directly, or both. A local copy of the device and reading lists keeps the map from overloading Zabbix every time someone opens it.
 
-**Work out cable health on the server.** The server decides whether each cable is fine, busy or in trouble and sends the answer ready to draw. The screen only paints it, so the rule lives in one place.
+**Work out cable health on the server.** The server decides whether each cable is fine, busy or in trouble and sends the answer ready to draw. The screen only shows the result, so the rule lives in one place.
 
-**Import through an in-between format.** A Google Earth file is translated into the system's own format before it reaches the map. If another file type shows up later, it only needs a new translator; nothing else changes.
+**Google Earth files go through a translator.** A Google Earth file is translated into the system's own format before it reaches the map. If another file type shows up later, it only needs a new translator; nothing else changes.
 
 **Everything ships in the package.** Production runs on an internal network, so everything the interface uses, fonts included, goes into the installation. The move of the component library from PrimeVue to IBM Carbon happened in stages.
 

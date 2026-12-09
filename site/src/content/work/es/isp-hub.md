@@ -34,11 +34,11 @@ Construí el prototipo solo: el servidor en Ruby on Rails, el panel en Vue 3 y l
 - Un sitio de documentación en portugués, con las decisiones de arquitectura y la referencia de la API. Cuando el código cambia, un proceso automático propone la actualización de la documentación.
 
 ## Decisiones
-**Un solo sistema, bien dividido.** Elegí un único sistema organizado en partes separadas en lugar de varios servicios independientes. En esta etapa, varios servicios habrían salido demasiado caros de mantener.
+**Un solo sistema, dividido en partes.** Elegí un único sistema organizado en partes separadas en lugar de varios servicios independientes. En esta etapa, varios servicios habrían salido demasiado caros de mantener.
 
 **El mismo pedido no crea dos altas.** Cada pedido lleva una identificación. Si llega de nuevo, el Hub devuelve el proceso que ya existe, y la base de datos bloquea el duplicado aunque los dos pedidos lleguen al mismo tiempo.
 
-**Un rechazo no es un error.** Cuando una etapa rechaza, por ejemplo porque no hay cobertura en la dirección, el proceso sigue otro camino, como sumar la dirección a una lista de espera, y termina normalmente.
+**Cuando una etapa dice que no.** Cuando una etapa rechaza, por ejemplo porque no hay cobertura en la dirección, el proceso sigue otro camino, como sumar la dirección a una lista de espera, y termina normalmente.
 
 **El servicio externo se elige en la configuración.** Qué servicio de crédito, de firma o de sistema de gestión usa cada proveedor de internet queda guardado en la base de datos. Cambiar de servicio externo es cambiar la configuración, sin publicar una versión nueva.
 

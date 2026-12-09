@@ -33,13 +33,13 @@ I restructured the service and built what was missing, from the server to the sc
 - The Vue 3 dashboard, and a single-file installer that installs, checks, upgrades, rolls back, takes and restores backups, and uninstalls.
 
 ## Decisions
-**Restructure gradually.** The service was already in use, so I chose not to rewrite it in one go. I first wrapped the old sending code in a new structure, then replaced the parts one at a time, starting with sending, checking and cancelling.
+**Restructure without rewriting everything.** The service was already in use, so I chose not to rewrite it in one go. I first placed the old sending code inside the new structure, working as before. Then I replaced the parts one at a time, starting with sending, checking and cancelling.
 
-**Decide the invoice type first, then the destination.** The system works out what kind of document it is issuing and only then picks which tax system it goes to. A new type of invoice does not force changes to the tax-system integrations.
+**A new invoice type leaves the integrations alone.** The system first works out what kind of document it is issuing and only then picks which tax system it goes to. In practice, supporting a new type of invoice does not force changes to the tax-system integrations.
 
-**Data sources set up on screen.** Databases, spreadsheets and the management system are registered as sources, with a connection test. Credentials are stored encrypted: accepted when saved and never shown again.
+Operators register on screen where the data comes from. Databases, spreadsheets and the management system are registered as sources, with a connection test. Credentials are stored encrypted: accepted when saved and never shown again.
 
-**A separate key for each integration.** The key the management system uses is valid for one company and one environment only. It is stored so that not even the database reveals its value, failed attempts are rate-limited, and when it is replaced the old one keeps working for 7 days so the integration does not drop mid-change.
+**A separate key for each integration.** The key the management system uses is valid for one company and one environment only. The system keeps only a scrambled version of the key that cannot be reversed, so not even someone with access to the database can read it. Failed attempts are rate-limited, and when it is replaced the old one keeps working for 7 days so the integration does not drop mid-change.
 
 ## Where it stands
 In development, built for MCD Telecom.

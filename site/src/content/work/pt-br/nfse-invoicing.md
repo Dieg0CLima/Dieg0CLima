@@ -33,13 +33,13 @@ Reorganizei o serviço e construí o que faltava, do servidor à tela.
 - O painel web em Vue 3 e um instalador de um arquivo só, que instala, diagnostica, atualiza, volta versão, faz e restaura backup e desinstala.
 
 ## Decisões
-**Reorganizar aos poucos.** O serviço já estava em uso, então optei por não reescrever tudo de uma vez. Primeiro envolvi o envio antigo numa estrutura nova; depois troquei as partes uma a uma, começando pelo envio, pela consulta e pelo cancelamento.
+**Reorganizar sem reescrever tudo.** O serviço já estava em uso, então optei por não reescrever tudo de uma vez. Primeiro pus o envio antigo dentro da estrutura nova, funcionando como antes. Depois troquei as partes uma a uma, começando pelo envio, pela consulta e pelo cancelamento.
 
-**Decidir primeiro o tipo de nota, depois o destino.** O sistema descobre que tipo de documento está emitindo e só então escolhe para qual sistema fiscal ele vai. Assim, um tipo novo de nota não obriga a mexer nas integrações com os sistemas fiscais.
+**Um tipo novo de nota não mexe nas integrações.** O sistema primeiro descobre que tipo de documento está emitindo e só então escolhe para qual sistema fiscal ele vai. Na prática, aceitar um tipo novo de nota não obriga a mexer nas ligações com os sistemas fiscais.
 
-**Fontes de dados cadastradas na tela.** Banco de dados, planilha e sistema de gestão são cadastrados como fontes, com um teste de conexão. As credenciais ficam criptografadas: são aceitas no cadastro e nunca mais mostradas de volta.
+O operador cadastra na tela de onde vêm os dados. Banco de dados, planilha e sistema de gestão são cadastrados como fontes, com um teste de conexão. As credenciais ficam criptografadas: são aceitas no cadastro e nunca mais mostradas de volta.
 
-**Uma chave própria para cada integração.** A chave que o sistema de gestão usa vale só para uma empresa e um ambiente. Ela é guardada de forma que nem o banco de dados revela o valor, tem limite de tentativas erradas e, quando é trocada, a antiga continua valendo por 7 dias para a integração não cair no meio da troca.
+**Uma chave própria para cada integração.** A chave que o sistema de gestão usa vale só para uma empresa e um ambiente. O sistema guarda só uma versão embaralhada da chave, que não dá para desfazer, então nem quem acessa o banco de dados consegue lê-la. A chave tem limite de tentativas erradas e, quando é trocada, a antiga continua valendo por 7 dias para a integração não cair no meio da troca.
 
 ## Onde está hoje
 Está em desenvolvimento, feito para a MCD Telecom.

@@ -32,8 +32,8 @@ I built both management layers on my own: the central one the consultancy uses, 
 - The local agent, in Go, and a single-file installer that installs, checks, upgrades, takes and restores backups, rolls back and uninstalls.
 
 ## Decisions
-**The DNS server sits behind an agent.** The local API never touches the DNS directly. It asks a small agent, which can only restart the services and run commands from a closed list.
+**The DNS server sits behind an agent.** The local API never touches the DNS directly. It asks a small agent, which can only restart the services and run commands from a closed list. Even if the local API had a flaw, it could do nothing on the server beyond restarting the services and running the commands on the list.
 
-**The dashboard asks what the server can do.** Each server reports the features it has, and the dashboard shows only the matching screens. The dashboard does not need to know which version of the system is installed.
+**One dashboard for servers on different versions.** Each server reports the features it has, and the dashboard shows only the matching screens, without needing to know which version of the system each provider has installed.
 
-**A license tied to the machine, with some slack.** The central system compares the machine with the registered one using a score, not an exact match, so a small difference does not break the license.
+**A license tied to the machine, with some tolerance.** The central system compares the machine with the registered one using a score, not an exact match, so a small difference does not break the license.

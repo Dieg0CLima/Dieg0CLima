@@ -18,7 +18,7 @@ highlights:
   - "Los comandos de cada marca y modelo de OLT se guardan en el sistema y cambian sin una versión nueva"
 screens:
   - file: "../../../assets/work/olt-system/06-ont-detail.webp"
-    caption: "Detalle de la ONT: señal óptica, distancia y tráfico, con el historial de cada medición. Cuando no hay lectura en vivo de la OLT, el campo lo dice en lugar de mostrar un valor inventado."
+    caption: "Detalle de la ONT: señal óptica, distancia y tráfico, con el historial de cada medición. Sin lectura en vivo de la OLT, el campo avisa que no hay lectura."
   - file: "../../../assets/work/olt-system/05-topology-map.webp"
     caption: "Mapa de la red de fibra de una localidad: puntos de presencia, cajas de empalme y cajas de distribución, con las alertas."
   - file: "../../../assets/work/olt-system/02-olts.webp"
@@ -57,13 +57,13 @@ Escribí toda la versión nueva, del servidor a las pantallas. El servidor está
 - Un instalador de un solo archivo que además revisa la instalación, actualiza, vuelve a la versión anterior, y hace y restaura respaldos.
 
 ## Decisiones
-**Reemplazar el sistema anterior de a poco.** Elegí migrar una función a la vez, en lugar de cambiar todo en un día. Cada función pasa por tres etapas: responde la versión anterior; las dos corren juntas para comparar resultados; la nueva toma el control. Las lecturas, como mediciones y mapa, migran antes que las acciones que modifican el equipo, y cada cambio es una decisión manual que queda registrada en la configuración.
+**El cambio se hace función por función.** Elegí migrar una función a la vez, en lugar de cambiar todo en un día. Cada función pasa por tres etapas: responde la versión anterior; las dos corren juntas para comparar resultados; la nueva toma el control. Las lecturas, como mediciones y mapa, migran antes que las acciones que modifican el equipo, y el paso de cada función a la versión nueva lo hace una persona, a mano, y queda registrado en la configuración.
 
-**Simular antes de tocar el equipo.** Los comandos de cada marca y modelo de OLT se guardan en el sistema, y el proveedor puede ajustarlos. Por eso, todo cambio en esos comandos pasa antes por una simulación en tres niveles: la estructura del comando, los valores completados y, cuando existe, una OLT de laboratorio. La simulación nunca corre contra una OLT en producción.
+**Los comandos se prueban antes de llegar al equipo.** Los comandos de cada marca y modelo de OLT se guardan en el sistema, y el proveedor puede ajustarlos. Por eso, todo cambio en esos comandos pasa antes por una simulación. El sistema verifica que el comando esté bien escrito, muestra cómo queda con los valores completados y, si el proveedor tiene una OLT de laboratorio, lo ejecuta en ella. La simulación nunca usa una OLT en producción, así que los errores de escritura y de valores aparecen antes de llegar a un cliente.
 
-**Avisar a una persona cuando hay dudas.** Activar una ONT implica varios comandos seguidos, y a veces uno falla a mitad de camino. El sistema registra exactamente qué pasos terminaron. Solo los deshace por su cuenta cuando sabe qué se aplicó; si no lo sabe, marca la operación para que alguien la revise.
+**Cuando una activación se corta a mitad de camino.** Activar una ONT implica varios comandos seguidos, y a veces uno falla a mitad de camino. El sistema registra exactamente qué pasos terminaron. Solo los deshace por su cuenta cuando sabe qué se aplicó; si no lo sabe, marca la operación para que alguien la revise.
 
-**Separar las reglas del equipo.** La parte que habla con las OLTs está separada de las reglas de negocio. En lugar de un código para cada marca hay uno solo, y lo que cambia de una marca a otra son los comandos guardados. Cada conversación con una OLT tiene su propio tiempo límite. Si una OLT se cuelga, solo falla esa operación.
+**Un solo código para todas las marcas de OLT.** La parte que habla con las OLTs está separada de las reglas de negocio. En lugar de un código para cada marca hay uno solo, y lo que cambia de una marca a otra son los comandos guardados. Cada conversación con una OLT también tiene su propio tiempo límite: si una OLT se cuelga, solo falla esa operación, y las demás siguen.
 
 ## Dónde está hoy
 Ya está en producción en MCD Telecom para la activación de clientes y el mapeo de las cajas de empalme y de distribución. El resto sigue en desarrollo, migrando función por función desde la primera versión.

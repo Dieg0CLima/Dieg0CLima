@@ -18,7 +18,7 @@ highlights:
   - "Commands for each OLT brand and model live in the system and can change without a new release"
 screens:
   - file: "../../../assets/work/olt-system/06-ont-detail.webp"
-    caption: "ONT detail: optical signal, distance and traffic, with the history of each reading. When there is no live reading from the OLT, the field says so instead of showing a made-up value."
+    caption: "ONT detail: optical signal, distance and traffic, with the history of each reading. Without a live reading from the OLT, the field says there is no reading."
   - file: "../../../assets/work/olt-system/05-topology-map.webp"
     caption: "Fiber network map for one area: points of presence, splice boxes and distribution boxes, with alerts."
   - file: "../../../assets/work/olt-system/02-olts.webp"
@@ -57,13 +57,13 @@ I wrote the whole new version, from the server to the screens. The server is in 
 - A single-file installer that also checks the installation, upgrades, rolls back, and takes and restores backups.
 
 ## Decisions
-**Replace the old system gradually.** I chose to migrate one function at a time instead of switching everything over in a day. Each function goes through three stages: the old version answers; both run together so the results can be compared; the new one takes over. Functions that only read, such as signal readings and the map, move before the ones that change the equipment, and every switch is a manual decision recorded in the configuration.
+**The switch happens one function at a time.** I chose to migrate one function at a time instead of switching everything over in a day. Each function goes through three stages: the old version answers; both run together so the results can be compared; the new one takes over. Functions that only read, such as signal readings and the map, move before the ones that change the equipment, and moving each function to the new version is done by a person, by hand, and recorded in the configuration.
 
-**Simulate before touching the equipment.** The commands for each OLT brand and model are stored in the system, and the provider can adjust them. That is why every change to those commands first goes through a three-level simulation: the structure of the command, the filled-in values and, when one exists, a lab OLT. The simulation never runs against a production OLT.
+**Commands are tested before they reach the equipment.** The commands for each OLT brand and model are stored in the system, and the provider can adjust them. That is why every change to those commands first goes through a simulation. The system checks that the command is well formed, shows what it looks like with the values filled in and, if the provider has a lab OLT, runs the command there. The simulation never uses a production OLT, so mistakes in the wording and the values show up before they reach a customer.
 
-**Hand it to a person when in doubt.** Activating an ONT takes several commands in a row, and sometimes one fails halfway. The system records exactly which steps finished. It only undoes them on its own when it knows what was applied; otherwise it flags the operation for someone to review.
+**When an activation stops halfway.** Activating an ONT takes several commands in a row, and sometimes one fails halfway. The system records exactly which steps finished. It only undoes them on its own when it knows what was applied; otherwise it flags the operation for someone to review.
 
-**Keep the rules apart from the hardware.** The part that talks to the OLTs is kept apart from the business rules. Instead of separate code for each brand there is a single piece, and what changes between brands is the stored commands. Every conversation with an OLT has its own time limit. If one OLT hangs, only that operation fails.
+**One piece of code for every OLT brand.** The part that talks to the OLTs is kept apart from the business rules. Instead of separate code for each brand there is a single piece, and what changes between brands is the stored commands. Every conversation with an OLT also has its own time limit: if one OLT hangs, only that operation fails, and the rest carry on.
 
 ## Where it stands
 Already in production at MCD Telecom for activating customers and for mapping splice and distribution boxes. The rest is still in development, moving over function by function from the first version.

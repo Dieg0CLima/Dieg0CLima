@@ -45,11 +45,11 @@ I built the site on my own, in Vue 3.
 - Automatic publishing: every update to the main version of the code produces a package ready to go live.
 
 ## Decisions
-**WhatsApp is the checkout.** A person closes the sale, so the site takes no orders. It hands the salesperson a message with everything they need: plan, add-ons and estimated total.
+**The site prepares the chat, and a salesperson closes.** A person closes the sale, so the site takes no orders. It hands the salesperson a message with the plan, the add-ons and the estimated total, so they do not have to ask again what the customer picked.
 
 **Plans in files, no server.** Plans and coverage rarely change, so they live in data files per state that the site fetches by region. The site stays a set of ready-made files that is simple to host.
 
-**Consent before tracking.** Visitor analytics scripts are not part of the page. They only load after the visitor accepts that category in the cookie notice.
+**Visitor analytics only with consent.** The visitor analytics code is not part of the page. It only loads after the visitor accepts that category in the cookie notice.
 
 ## Where it stands
 Live at mcdtelecom.com.br.

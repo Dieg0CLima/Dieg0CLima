@@ -39,9 +39,9 @@ Trabajé solo en el proyecto, de la planificación al servidor. Antes de elegir 
 
 **Cada etapa tiene su regla de paso.** Antes de que un negocio cambie de etapa, el sistema revisa una condición de negocio. Una propuesta necesita un precio aprobado, y una puja necesita una propuesta aprobada.
 
-**El riesgo externo va al final.** La hoja de ruta deja todo el sistema usable con datos cargados a mano antes de conectar cualquier portal del gobierno. Esas fuentes se revisaron a mano y resultaron inestables o incompletas.
+**Los portales del gobierno entran al final.** La hoja de ruta deja todo el sistema usable con datos cargados a mano antes de conectar cualquier portal del gobierno. Esas fuentes se revisaron a mano y resultaron inestables o incompletas.
 
-**Una firma electrónica simple, hecha en casa.** Cada firma guarda una huella digital del documento, quién firmó, la hora del servidor y la versión del texto de consentimiento, y cualquiera puede verificarla en una página pública. La pantalla deja claro el límite legal: es una firma simple, no la calificada con certificado digital.
+**Firma electrónica propia, con el límite legal a la vista.** Cada firma guarda una huella digital del documento, quién firmó, la hora del servidor y la versión del texto de consentimiento, y cualquiera puede verificarla en una página pública. La pantalla deja claro el límite legal: es una firma simple, no la calificada con certificado digital.
 
 ## Dónde está hoy
 En desarrollo.
