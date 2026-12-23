@@ -1,6 +1,6 @@
 {
   "login": "Dieg0CLima",
-  "commits": 372,
+  "commits": 375,
   "pullRequests": 96,
   "issues": 1,
   "stars": 0,
@@ -12,12 +12,12 @@
       "size": 901248
     },
     {
-      "name": "C++",
-      "size": 214895
+      "name": "Shell",
+      "size": 415521
     },
     {
-      "name": "Shell",
-      "size": 150893
+      "name": "C++",
+      "size": 214895
     },
     {
       "name": "Astro",
