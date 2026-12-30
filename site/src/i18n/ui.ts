@@ -84,7 +84,7 @@ const en = {
     education: 'Systems Analysis and Development (ADS)',
     body: [
       "I'm a full stack developer based in Brasília. I grew up in front of a computer, studied Graphic Design and then Systems Analysis and Development. My first job was at an internet provider, where I put what I was learning in class to work, and after a few months I moved into development.",
-      'At one company I designed and built systems on my own, at a consultancy I learned to ship software faster and with fewer mistakes, and in my current job I develop with several AI agents.',
+      'At one company I designed and built systems on my own, at a consultancy I learned to ship software faster and with fewer mistakes, and in my current job I am a project manager and contract manager: I coordinate software development teams, and I also develop with several AI agents.',
       "I like hard problems, the kind that make me study a new subject in depth. Before I code, I write the specification and the tests, and I document the whole way through. Outside work, I read, listen to music and build Questbound, a friend's idea.",
     ],
   },
@@ -278,7 +278,7 @@ const ptBr: Dict = {
     education: 'Análise e Desenvolvimento de Sistemas (ADS)',
     body: [
       'Sou desenvolvedor full stack em Brasília. Cresci na frente do computador, estudei Design Gráfico e depois Análise e Desenvolvimento de Sistemas. Meu primeiro emprego foi num provedor de internet, onde eu aplicava o que aprendia no curso, e depois de alguns meses passei para o desenvolvimento.',
-      'Numa empresa, projetei e construí sistemas sozinho; numa consultoria, aprendi a colocar software no ar com mais rapidez e menos erro; e no trabalho atual desenvolvo com vários agentes de IA.',
+      'Numa empresa, projetei e construí sistemas sozinho; numa consultoria, aprendi a colocar software no ar com mais rapidez e menos erro; e no trabalho atual sou gestor de projeto e gestor de contrato: coordeno equipes de desenvolvimento de software e também desenvolvo com vários agentes de IA.',
       'Gosto de problemas difíceis, daqueles que me fazem estudar um assunto novo a fundo. Antes de programar, escrevo a especificação e os testes, e documento o caminho todo. Fora do trabalho, leio, ouço música e desenvolvo o Questbound, ideia de um amigo.',
     ],
   },
@@ -467,7 +467,7 @@ const es: Dict = {
     education: 'Análisis y Desarrollo de Sistemas (ADS)',
     body: [
       'Soy desarrollador full stack en Brasilia. Crecí frente a la computadora, estudié Diseño Gráfico y después Análisis y Desarrollo de Sistemas. Mi primer trabajo fue en un proveedor de internet, donde aplicaba lo que iba aprendiendo en la carrera, y después de unos meses pasé al desarrollo.',
-      'En una empresa diseñé y construí sistemas por mi cuenta, en una consultora aprendí a poner software en producción más rápido y con menos errores, y en mi trabajo actual desarrollo con varios agentes de IA.',
+      'En una empresa diseñé y construí sistemas por mi cuenta, en una consultora aprendí a poner software en producción más rápido y con menos errores, y en mi trabajo actual soy gestor de proyecto y gestor de contrato: coordino equipos de desarrollo de software y también desarrollo con varios agentes de IA.',
       'Me gustan los problemas difíciles, de los que me obligan a estudiar un tema nuevo a fondo. Antes de programar, escribo la especificación y las pruebas, y documento todo el camino. Fuera del trabajo, leo, escucho música y desarrollo Questbound, una idea de un amigo.',
     ],
   },
