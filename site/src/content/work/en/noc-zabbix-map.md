@@ -2,7 +2,7 @@
 title: "NOC Network Map"
 slug: "noc-zabbix-map"
 locale: "en"
-category: "Network & Telecom"
+category: "Dashboards & platforms"
 summary: "A map that lets the NOC, an internet provider's network monitoring team, see, in one place, where each fiber runs and which link is saturated or down."
 role: "Sole developer"
 period: "2026-02 – present"
@@ -10,7 +10,7 @@ client: "MCD Telecom"
 status: "In production"
 stack: ["Ruby on Rails", "Vue 3", "TypeScript", "PostgreSQL", "Zabbix API", "Action Cable", "IBM Carbon", "Leaflet", "Playwright", "Docker"]
 featured: true
-order: 2
+order: 3
 cover: "../../../assets/work/noc-zabbix-map/03-map-editor.webp"
 highlights:
   - "The state of each fiber cable on the map (traffic, outage, errors) comes from Zabbix readings"

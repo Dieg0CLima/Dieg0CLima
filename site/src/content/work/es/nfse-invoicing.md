@@ -2,7 +2,7 @@
 title: "Plataforma de facturación NFS-e"
 slug: "nfse-invoicing"
 locale: "es"
-category: "Business platforms"
+category: "Management systems"
 summary: "Emite las facturas de servicios de una empresa brasileña a partir de los datos que ya tiene, como su sistema de gestión u hojas de cálculo, y revisa cada una antes de enviarla al sistema fiscal."
 role: "Desarrollador único"
 period: "2026-06 – present"
@@ -10,7 +10,7 @@ client: "MCD Telecom"
 status: "En desarrollo"
 stack: ["Ruby on Rails", "PostgreSQL", "Solid Queue", "Savon (SOAP)", "Nokogiri / XSD validation", "Vue 3", "TypeScript", "Pinia", "Docker", "Caddy"]
 featured: true
-order: 8
+order: 2
 highlights:
   - "Señala los campos obligatorios que faltan antes del envío, y no después del rechazo del sistema fiscal"
   - "Se conecta con sistemas de facturación municipales y con el sistema nacional de NFS-e de Brasil"

@@ -1,0 +1,79 @@
+---
+// Services as a native exclusive accordion (<details name>), each one with its own 3D preview: a real
+// screenshot pair, or labelled layers where the work has no public screens. No script involved.
+// Structure after "Vertical Tabs" (https://21st.dev/@0xUrvish/components/vertical-tabs), without autoplay.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import TypeCover from './TypeCover.astro';
+import { CATEGORIES, categoryId, type Work } from '../lib/work';
+import { localePath, type Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale; work: Work[] }
+const { locale, work } = Astro.props;
+const ui = t(locale);
+const workPath = localePath(locale, '/work/');
+const cover = (slug: string) => work.find((w) => w.data.slug === slug)?.data.cover;
+/** front and back screenshot of each service; a service not listed here shows its layers */
+const SHOTS: Record<string, string[]> = {
+  Websites: ['over-pilates', 'aba-uniformes'],
+  'Dashboards & platforms': ['noc-zabbix-map', 'olt-system'],
+};
+const services = ui.services.items.map(([ref, title, text, layers]) => ({
+  title, text, layers,
+  shots: (SHOTS[ref] ?? []).map(cover).filter((c) => c !== undefined),
+  // to its category on the work page, or to the one case that shows it
+  href: (CATEGORIES as readonly string[]).includes(ref) ? `${workPath}#${categoryId(ref)}` : `${workPath}${ref}/`,
+}));
+---
+<div class="svc">
+  <p class="svc__empty" aria-hidden="true">{ui.services.empty}</p>
+  {services.map((s, i) => (
+    <details class="svc__i" name="services" open={i === 0}>
+      <summary><h3>{s.title}</h3><span class="svc__mark" aria-hidden="true"></span></summary>
+      <div class="svc__text">
+        <p>{s.text}</p>
+        <a class="more" href={s.href} aria-label={`${ui.services.see}: ${s.title}`}>{ui.services.see} <Icon name="arrow" /></a>
+      </div>
+      <div class="svc__stage" aria-hidden="true">
+        {s.shots.length
+          ? s.shots.map((src) => <Image class="svc__shot" src={src} alt="" width={1040} height={650} fit="cover" position="top" />)
+          : <div class="svc__shot svc__shot--type"><TypeCover stack={s.layers} accent={i} /></div>}
+      </div>
+    </details>
+  ))}
+</div>
+<style>
+  .svc{position:relative}
+  .svc__i{border-top:1px solid var(--border)}
+  .svc__i:last-child{border-bottom:1px solid var(--border)}
+  summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;color:var(--text2);transition:color .15s,padding .25s}
+  summary::-webkit-details-marker{display:none}
+  summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  h3{font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:600}
+  .svc__i[open] summary,summary:hover{color:var(--text)}
+  .svc__i[open] summary{box-shadow:inset 4px 0 0 var(--primary);padding-left:18px}
+  .svc__mark{flex:none;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) 50%/16px 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 16px no-repeat;transition:transform .25s}
+  .svc__i[open] .svc__mark{transform:rotate(45deg)}
+  .svc__text{padding:0 0 16px 18px}
+  .svc__text p{font-size:17px;line-height:1.55;color:var(--text2);max-width:46ch}
+  .svc__empty{display:none}
+  .svc__stage{position:relative;aspect-ratio:16/11;margin:0 0 24px;perspective:1100px}
+  .svc__shot{position:absolute;left:0;bottom:0;width:86%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--border);box-shadow:var(--shadow);transform:rotateY(-14deg) rotateX(4deg)}
+  .svc__shot+.svc__shot{left:auto;right:0;top:0;bottom:auto;z-index:-1;width:72%;transform:translateZ(-120px) rotateY(-14deg) rotateX(4deg);filter:brightness(.6)}
+  .svc__shot--type :global(.wcard__type){height:100%;border:0}
+  @media (min-width:1100px){.svc__shot--type :global(.iso){scale:1.55}}
+  @media (min-width:900px){
+    .svc{min-height:480px;padding-right:calc(54% + 40px)}
+    .svc__stage{position:absolute;right:0;top:0;width:54%;margin:0;height:480px;aspect-ratio:auto}
+    .svc__shot{left:3%;bottom:36px}
+    .svc__shot+.svc__shot{top:16px}
+    .svc__empty{display:grid;place-items:center;position:absolute;right:0;top:0;width:54%;height:480px;padding:32px;text-align:center;font-family:var(--font-mono);font-size:15px;color:var(--text2);border:1px dashed var(--border)}
+    .svc:has([open]) .svc__empty{display:none}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .svc__i[open] .svc__shot{animation:deal .55s cubic-bezier(.2,.8,.2,1) backwards}
+    .svc__i[open] .svc__shot+.svc__shot{animation-delay:.09s}
+    @keyframes deal{from{opacity:0;transform:translate3d(90px,40px,-260px) rotateY(-50deg)}}
+  }
+  @media (prefers-reduced-motion:reduce){summary,.svc__mark{transition:none}}
+</style>

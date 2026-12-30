@@ -2,14 +2,14 @@
 title: "DNS gerenciado para provedores"
 slug: "dns-for-isps"
 locale: "pt-br"
-category: "Network & Telecom"
+category: "Dashboards & platforms"
 summary: "DNS vendido como produto pronto a provedores de internet: cada provedor roda o próprio servidor, e uma central cuida das licenças e das listas de bloqueio de todos eles."
 role: "Desenvolvedor único"
 period: "2025-11 – 2026-10"
 client: "Uma consultoria de redes"
 stack: ["Ruby on Rails", "FastAPI", "Vue 3", "PrimeVue", "Go", "Knot Resolver", "Knot DNS", "PostgreSQL", "Sidekiq", "Docker"]
 featured: false
-order: 3
+order: 11
 highlights:
   - "Cada instalação prova à central que tem licença válida, e toda decisão de licença fica registrada"
   - "O painel de cada servidor mostra só o que aquele servidor sabe fazer"

@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { LOCALES } from './i18n/config';
 
-export const CATEGORIES = ['Network & Telecom', 'Business platforms', 'Websites', 'Side projects'] as const;
+export const CATEGORIES = ['Management systems', 'Websites', 'Dashboards & platforms', 'Apps'] as const;
 
 const work = defineCollection({
   // one file per locale: src/content/work/<locale>/<slug>.md, id "<locale>/<slug>"

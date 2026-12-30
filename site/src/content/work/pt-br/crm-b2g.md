@@ -2,14 +2,14 @@
 title: "CRM de vendas B2G"
 slug: "crm-b2g"
 locale: "pt-br"
-category: "Business platforms"
+category: "Management systems"
 summary: "Sistema de vendas para uma empresa que vende software ao governo, que acompanha cada negócio do primeiro contato à licitação, ao contrato e ao pós-venda, e substitui as planilhas de preço."
 role: "Desenvolvedor único"
 period: "2026-08 – present"
 status: "Em desenvolvimento"
 stack: ["Ruby on Rails 8 (API-only)", "PostgreSQL", "Devise + JWT", "Pundit", "AASM", "GoodJob", "rswag / OpenAPI", "Active Storage (S3)", "Kamal"]
-featured: false
-order: 7
+featured: true
+order: 5
 highlights:
   - "Uma venda só avança de etapa quando cumpre a regra da etapa, como ter o preço aprovado antes da proposta"
   - "Os limites de aprovação de cada pessoa ficam em dados editáveis, não no código"

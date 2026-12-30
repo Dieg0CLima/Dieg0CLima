@@ -8,8 +8,8 @@ import { channels } from '../lib/contact';
 interface Props { locale: Locale }
 const ui = t(Astro.props.locale);
 const lights = ui.footer.lights;
-// every filled-in channel from lib/contact.ts, e-mail first
-const links = channels();
+// every filled-in channel from lib/contact.ts
+const links = channels(ui.contact.message);
 ---
 <footer class="ftr grid-bg">
   <div class="wrap">

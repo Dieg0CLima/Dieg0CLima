@@ -10,7 +10,7 @@ client: "ABA Uniformes"
 status: "In development"
 stack: ["Astro", "TypeScript", "Tailwind CSS 4", "React (islands)", "Playwright", "axe-core", "Vitest", "Vercel"]
 featured: false
-order: 12
+order: 7
 cover: "../../../assets/work/aba-uniformes/01-hero.webp"
 highlights:
   - "Every quote link is built in one place, so the number and the message never differ between pages"

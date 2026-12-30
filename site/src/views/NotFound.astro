@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Topology from '../components/Topology.astro';
+import Penguin from '../components/Penguin.astro';
 import { localePath, type Locale } from '../i18n/config';
 import { t } from '../i18n/ui';
 interface Props { locale: Locale }
@@ -21,7 +21,7 @@ const ui = t(locale);
             <a class="btn btn--secondary" href={localePath(locale, '/work/')}>{ui.notFound.work}</a>
           </div>
         </div>
-        <div class="nf__art"><Topology variant="offline" class="nf__topo" /></div>
+        <Penguin locale={locale} />
       </div>
     </div>
   </section>
@@ -34,6 +34,4 @@ const ui = t(locale);
   .nf__code{font-size:clamp(72px,14vw,160px);line-height:1;color:var(--link)}
   h1{font-size:clamp(28px,4vw,40px);line-height:1.15;font-weight:700}
   .nf__lead{font-size:18px;line-height:1.55;color:var(--text2);max-width:520px}
-  .nf__art{flex:1 1 280px;display:flex;justify-content:center}
-  .nf__topo{width:100%;max-width:380px;height:auto}
 </style>

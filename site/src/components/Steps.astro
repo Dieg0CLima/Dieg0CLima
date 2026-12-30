@@ -1,0 +1,66 @@
+---
+// The process as cards that pile up while scrolling: sticky positioning plus scroll-driven CSS, no script.
+// Idea after "Step Stack" and "Process Stepper" (https://21st.dev/@reacthive/components/step-stack,
+// https://21st.dev/@floodesign/components/process-stepper-line-art); the small scenes are this site's own.
+import type { Dict } from '../i18n/ui';
+interface Props { process: Dict['process'] }
+const { steps, art } = Astro.props.process;
+---
+<ol class="steps">
+  {steps.map(([title, text], i) => (
+    <li style={`--i:${i}`}>
+      <div class="step">
+        <div class="step__text"><span class="mono" aria-hidden="true">{i + 1}/{steps.length}</span><h3>{title}</h3><p>{text}</p></div>
+        <div class="step__art grid-bg" aria-hidden="true">
+          <div class="art">
+            {i === 0 && art.chat.map((m, k) => <p class:list={['say', { 'say--me': k % 2 }]}>{m}</p>)}
+            {i === 1 && <div class="doc"><b>{art.doc}</b>{art.spec.map((s) => <p><span></span>{s}</p>)}</div>}
+            {i === 2 && <div class="term mono"><p>$ test</p><p class="bad">✗ {art.tests[0]}</p><p>…</p><p class="good">✓ {art.tests[1]}</p></div>}
+            {i === 3 && <div class="site"><div><i></i><i></i><i></i></div><p>{art.live}</p></div>}
+          </div>
+        </div>
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:24px}
+  .step{display:grid;grid-template-columns:minmax(0,1fr);background:var(--layer);border:1px solid var(--border);border-top:3px solid var(--primary)}
+  .step__text{display:flex;flex-direction:column;gap:12px;padding:clamp(20px,3vw,40px)}
+  .step__text span{font-size:15px;color:var(--link)}
+  h3{font-size:clamp(26px,3.6vw,40px);line-height:1.1;font-weight:600}
+  .step__text p{font-size:18px;line-height:1.55;color:var(--text2);max-width:40ch}
+  .step__art{display:grid;place-items:center;min-height:210px;padding:20px;perspective:900px;overflow:hidden}
+  .art{display:flex;flex-direction:column;gap:10px;width:min(100%,360px);transform:rotateY(-16deg) rotateX(8deg);font-size:15px}
+  .say{align-self:flex-start;max-width:85%;padding:10px 14px;background:var(--layerH);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .say--me{align-self:flex-end;background:var(--primary);border-color:var(--primary);color:var(--onprimary)}
+  .doc,.term,.site{padding:18px 20px;background:var(--bg0);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .doc p{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .doc span{flex:none;width:14px;height:14px;border:2px solid var(--ok)}
+  .doc p:not(:last-child) span{background:var(--ok)}
+  .term p+p{margin-top:6px}
+  .bad{color:light-dark(#a2191f,#fa4d56)}
+  .good{color:var(--ok-text)}
+  .site{padding:0}
+  .site div{display:flex;gap:6px;padding:10px 12px;background:var(--layer);border-bottom:1px solid var(--border)}
+  .site i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  .site p{padding:28px 20px;font-size:20px;font-weight:600;text-align:center}
+  @media (min-width:800px){
+    .step{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:320px}
+    .step__text{justify-content:center}
+  }
+  /* only pile up where a whole card fits on the screen */
+  @media (min-width:800px) and (min-height:620px){
+    .steps{gap:72px;view-timeline:--steps;--tl:--steps}
+    .steps li{position:sticky;top:calc(96px + var(--i) * 16px)}
+    @supports (animation-timeline:view()){
+      @media (prefers-reduced-motion:no-preference){
+        .steps li{perspective:1200px}
+        /* 392px = card (320) + gap (72): each card recedes only while the next one slides over it.
+           var(): the minifier must not fold the timeline into the shorthand */
+        .steps li:not(:last-child) .step{transform-origin:50% 0;animation:recede linear both;animation-timeline:var(--tl);animation-range:exit-crossing calc(var(--i) * 392px + 60px) exit-crossing calc(var(--i) * 392px + 340px)}
+      }
+    }
+  }
+  @keyframes recede{to{transform:scale(calc(.9 + var(--i) * .03)) rotateX(-5deg);filter:brightness(.7)}}
+</style>

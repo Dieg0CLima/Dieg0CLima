@@ -1,0 +1,28 @@
+---
+// Closing call to talk, at the end of the work index and of every case study.
+import { siWhatsapp } from 'simple-icons';
+import SimpleIcon from './SimpleIcon.astro';
+import { talkHref } from '../lib/contact';
+import { localePath, type Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = t(locale);
+---
+<section class="band band--1 band--72" aria-labelledby="talk-title">
+  <div class="wrap talk">
+    <div>
+      <h2 id="talk-title">{ui.contact.band}</h2>
+      <p>{ui.contact.bandLead}</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn--primary" href={talkHref(ui.contact.message)}><SimpleIcon icon={siWhatsapp} class="btn__icon" />{ui.hero.talk}</a>
+      <a class="btn btn--secondary" href={`${localePath(locale, '/')}#contact`}>{ui.nav.contact}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .talk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+  h2{font-size:clamp(28px,4vw,42px);line-height:1.15;font-weight:600}
+  p{margin-top:8px;font-size:18px;color:var(--text2)}
+</style>

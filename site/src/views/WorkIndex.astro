@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import TalkBand from '../components/TalkBand.astro';
 import SectionHead from '../components/SectionHead.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { allWork, CATEGORIES, categoryId } from '../lib/work';
@@ -40,6 +41,7 @@ const groups = CATEGORIES.map((c) => ({ name: ui.categories[c], id: categoryId(c
       ))}
     </div>
   </div>
+  <TalkBand locale={locale} />
 </Base>
 <style>
   .intro{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}

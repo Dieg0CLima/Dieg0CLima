@@ -10,7 +10,7 @@ client: "Mais Mais"
 status: "Prototype"
 stack: ["Nuxt 3", "Vue 3", "TypeScript", "Tailwind CSS", "Pinia", "GSAP (ScrollTrigger)", "Lucide icons"]
 featured: false
-order: 15
+order: 13
 cover: "../../../assets/work/mais-mais/01-hero.webp"
 highlights:
   - "An opening carousel with a pause button and a ring that shows how long until the next slide"

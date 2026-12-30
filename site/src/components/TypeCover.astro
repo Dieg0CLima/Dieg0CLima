@@ -1,16 +1,19 @@
 ---
-// Typographic cover for case studies without screenshots: path, fiber line with n nodes, first technology.
-interface Props { slug: string; nodes: number; tech: string }
-const { slug, nodes, tech } = Astro.props;
-const step = 240 / nodes;
-const xs = Array.from({ length: nodes }, (_, i) => (30 + i * step - 7).toFixed(1));
+// Cover for case studies without screenshots: the case's own first technologies as isometric layers.
+interface Props { slug?: string; stack: string[]; accent: number }
+const { slug, stack, accent } = Astro.props;
+const layers = stack.slice(0, 4).map((s) => s.replace(/\s*\(.*\)/, ''));
 ---
 <div class="wcard__type grid-bg" aria-hidden="true">
-  <span class="wcard__path">~/work/{slug}</span>
-  <svg viewBox="0 0 300 80" focusable="false">
-    <path class="flow" d="M30.0 40H270.0" stroke="var(--accent)" stroke-width="2" fill="none" />
-    {xs.map((x) => <rect class="node" x={x} y="33" width="14" height="14" />)}
-    <circle class="dot pulse" cx="270.0" cy="40" r="7" />
-  </svg>
-  <span class="wcard__tech">{tech}</span>
+  {slug && <span class="wcard__path">~/work/{slug}</span>}
+  <div class="iso">
+    {layers.map((l, i) => <span class:list={['iso__l', { 'iso__l--on': i === accent % layers.length }]} style={`--i:${layers.length - 1 - i}`}>{l}</span>)}
+  </div>
 </div>
+<style>
+  .iso{position:absolute;left:50%;top:54%;width:176px;height:92px;margin:-46px 0 0 -88px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-38deg)}
+  .iso__l{position:absolute;inset:0;display:flex;align-items:flex-end;padding:8px 12px;font-family:var(--font-mono);font-size:14px;color:var(--text);background:color-mix(in srgb,var(--bg0) 88%,transparent);border:1px solid var(--link);transform:translateZ(calc(var(--i) * 28px - 42px));transition:transform .35s cubic-bezier(.2,0,.38,.9)}
+  .iso__l--on{background:var(--primary);color:var(--onprimary)}
+  @media (hover:hover) and (prefers-reduced-motion:no-preference){:global(.wcard):is(:hover,:focus-within) .iso__l{transform:translateZ(calc(var(--i) * 34px - 51px))}}
+  @media (prefers-reduced-motion:reduce){.iso__l{transition:none}}
+</style>

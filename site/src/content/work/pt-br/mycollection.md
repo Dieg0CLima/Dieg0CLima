@@ -9,7 +9,7 @@ period: "2025-05 – 2025-05"
 client: "MyCollection"
 stack: ["Nuxt 3", "Vue 3", "Tailwind CSS", "Nuxt UI", "Node.js", "Express", "SQLite", "Docker"]
 featured: false
-order: 14
+order: 12
 cover: "../../../assets/work/mycollection/01-hero.webp"
 highlights:
   - "O botão \"Comprar no WhatsApp\" abre a conversa com a loja que vende aquele produto"

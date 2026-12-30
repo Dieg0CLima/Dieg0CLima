@@ -6,15 +6,19 @@ import ThemeToggle from './ThemeToggle.astro';
 import LangSwitch from './LangSwitch.astro';
 import { localePath, type Locale } from '../i18n/config';
 import { t } from '../i18n/ui';
+import { siWhatsapp } from 'simple-icons';
+import SimpleIcon from './SimpleIcon.astro';
+import { talkHref } from '../lib/contact';
 
 interface Props { locale: Locale; path: string; current?: 'work' }
 const { locale, path, current } = Astro.props;
 const ui = t(locale);
+const talk = talkHref(ui.contact.message);
 const home = localePath(locale, '/');
 const links = [
   { href: localePath(locale, '/work/'), label: ui.nav.work, key: 'work' },
+  { href: `${home}#services`, label: ui.nav.services },
   { href: `${home}#about`, label: ui.nav.about },
-  { href: `${home}#stack`, label: ui.nav.stack },
   { href: `${home}#contact`, label: ui.nav.contact },
 ];
 ---
@@ -31,8 +35,10 @@ const links = [
         ))}
         <LangSwitch locale={locale} path={path} />
         <ThemeToggle locale={locale} />
+        <a class="btn btn--primary hdr__talk" href={talk}><SimpleIcon icon={siWhatsapp} class="btn__icon" />{ui.nav.talk}</a>
       </nav>
       <div class="mbtn">
+        <a class="icon-btn hdr__wa" href={talk} aria-label={ui.hero.talk}><SimpleIcon icon={siWhatsapp} class="btn__icon" /></a>
         <ThemeToggle locale={locale} />
         <button type="button" class="icon-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label={ui.a11y.openMenu} data-label-open={ui.a11y.openMenu} data-label-close={ui.a11y.closeMenu} data-menu-toggle>
           <Icon name="menu" class="i-open" />
@@ -54,12 +60,16 @@ const links = [
   .hdr__row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
   .hdr__brand{display:flex;flex:none;white-space:nowrap;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:600;font-size:16px;min-height:44px}
   .hdr__avatar{width:32px;height:32px;object-fit:cover;border:1px solid var(--primary)}
-  /* the gap shrinks near the 760px breakpoint so the longest labels (es) stay on one line */
+  /* the gap shrinks near the 1040px breakpoint so the longest labels (es) stay on one line */
   .dnav{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px)}
   .mmenu__lang{padding-top:8px}
   .dnav a{color:var(--text2);text-decoration:none;font-size:15px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
   .dnav a:hover{color:var(--text)}
   .dnav a[aria-current=page]{color:var(--text);border-bottom-color:var(--primary)}
+  .dnav .hdr__talk{color:var(--onprimary);border:1px solid var(--primary);padding:0 16px;gap:8px}
+  .dnav .hdr__talk:hover{color:var(--onprimary);border-color:#0043ce}
+  .hdr__wa{background:var(--primary);border-color:var(--primary);color:var(--onprimary)}
+  .hdr__wa:hover{background:#0043ce}
   .mbtn{display:none;align-items:center;gap:8px}
   .mmenu{display:none;border-top:1px solid var(--border);padding:8px 0 16px;flex-direction:column}
   .mmenu a{color:var(--text2);text-decoration:none;font-size:18px;padding:12px 0;border-bottom:1px solid var(--border)}
@@ -67,7 +77,7 @@ const links = [
   .i-close{display:none}
   [aria-expanded=true] .i-open{display:none}
   [aria-expanded=true] .i-close{display:block}
-  @media (max-width:760px){
+  @media (max-width:1040px){
     .dnav{display:none}
     .mbtn{display:flex}
     .hdr.is-open .mmenu{display:flex}
@@ -115,5 +125,5 @@ const links = [
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && hdr.classList.contains('is-open')) { setOpen(false); btn.focus(); }
   });
-  matchMedia('(min-width: 761px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  matchMedia('(min-width: 1041px)').addEventListener('change', (e) => e.matches && setOpen(false));
 </script>

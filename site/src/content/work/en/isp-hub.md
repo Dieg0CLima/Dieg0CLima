@@ -2,14 +2,14 @@
 title: "ISP Hub"
 slug: "isp-hub"
 locale: "en"
-category: "Network & Telecom"
+category: "Management systems"
 summary: "Prototype of a hub that walks each new customer of an internet provider through every step, from the coverage check to the technician's visit, and records what happened at each one."
 role: "Sole developer"
 period: "2026-03 – 2026-04"
 status: "Prototype"
 stack: ["Ruby on Rails 8", "PostgreSQL (JSONB)", "Solid Queue", "Vue 3", "TypeScript", "Vue Flow", "TanStack Table", "Tailwind CSS 4", "VitePress", "Docker"]
 featured: false
-order: 6
+order: 9
 highlights:
   - "If the same request arrives twice, the customer is not signed up twice"
   - "Switching suppliers, such as the credit check provider, is just a settings change, with no new release"

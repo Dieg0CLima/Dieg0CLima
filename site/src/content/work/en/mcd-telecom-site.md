@@ -11,7 +11,7 @@ status: "In production"
 live: "https://mcdtelecom.com.br"
 stack: ["Vue 3", "Vite", "PrimeVue", "Tailwind CSS", "Pinia", "Leaflet", "Docker", "Nginx", "GitHub Actions"]
 featured: true
-order: 9
+order: 4
 cover: "../../../assets/work/mcd-telecom-site/01-hero.webp"
 highlights:
   - "Visitors build a plan with add-ons, see the monthly total and send it all to WhatsApp as a ready-made message"

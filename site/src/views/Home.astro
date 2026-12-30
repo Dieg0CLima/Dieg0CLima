@@ -1,18 +1,19 @@
 ---
-import { Image } from 'astro:assets';
+import { siWhatsapp } from 'simple-icons';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import WorkCard from '../components/WorkCard.astro';
-import Topology from '../components/Topology.astro';
-import Pipeline from '../components/Pipeline.astro';
-import Terminal from '../components/Terminal.astro';
+import ProjectLens from '../components/ProjectLens.astro';
+import Services from '../components/Services.astro';
+import Steps from '../components/Steps.astro';
+import Builder from '../components/Builder.astro';
+import Penguin from '../components/Penguin.astro';
 import StackRows from '../components/StackRows.astro';
 import Icon from '../components/Icon.astro';
 import SimpleIcon from '../components/SimpleIcon.astro';
-import { channels } from '../lib/contact';
-import avatar from '../assets/avatar.jpg';
-import { allWork } from '../lib/work';
-import { localePath, LOCALES, type Locale } from '../i18n/config';
+import { channels, talkHref } from '../lib/contact';
+import { allWork, CATEGORIES, categoryId } from '../lib/work';
+import { localePath, type Locale } from '../i18n/config';
 import { t, STACK_ROWS } from '../i18n/ui';
 
 interface Props { locale: Locale }
@@ -20,128 +21,104 @@ const { locale } = Astro.props;
 const ui = t(locale);
 const work = await allWork(locale);
 const featured = work.filter((w) => w.data.featured);
+const workPath = localePath(locale, '/work/');
+const groups = CATEGORIES.map((c) => ({ name: ui.categories[c], href: `${workPath}#${categoryId(c)}`, n: work.filter((w) => w.data.category === c).length })).filter((g) => g.n);
 const stack = STACK_ROWS.map((r) => ({ label: ui.stack.rows[r.key], tone: r.tone, items: r.items }));
-const repos = ['olt_installer', 'zabbix-map-api'];
-const [mainChannel, ...otherChannels] = channels();
+const talk = talkHref(ui.contact.message);
+const [mainChannel, ...otherChannels] = channels(ui.contact.message);
 const channelName = (c: (typeof otherChannels)[number]) => c.brand ?? ui.contact.email;
-// Personal sections switch on only when the approved text is in all three languages, so no empty or
-// half-translated block reaches the build. Until then About keeps its bullets and #ai is not rendered.
-const filledEverywhere = (pick: (d: ReturnType<typeof t>) => boolean) => LOCALES.every((l) => pick(t(l)));
-const aboutProse = filledEverywhere((d) => d.about.body.length > 0);
-const aiReady = filledEverywhere((d) => d.ai.title !== '' && d.ai.body.length > 0);
-const aiExample = aiReady && filledEverywhere((d) => d.ai.example.label !== '' && d.ai.example.text !== '');
-// bands alternate 1/0 down the page; #ai is one more band, so the two after it flip when it is shown
-const band = (n: 0 | 1) => `band band--${aiReady ? n : 1 - n}`;
 ---
 <Base locale={locale} path="/" title={ui.meta.homeTitle} description={ui.meta.homeDescription}>
   <section class="hero grid-bg" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="hero__row">
-        <div class="hero__text">
-          <p class="hero__prompt mono" aria-hidden="true">$ whoami</p>
-          <h1 id="hero-title">Diego Costa Lima</h1>
-          <p class="hero__tag">{ui.hero.tagline}</p>
-          <p class="hero__lead">{ui.hero.lead}</p>
-          <p class="hero__meta mono">{ui.hero.meta}</p>
-          <div class="btns">
-            <a class="btn btn--primary" href={localePath(locale, '/work/')}>{ui.hero.cta} <Icon name="arrow" /></a>
-            <a class="btn btn--secondary" href="#contact">{ui.nav.contact}</a>
-          </div>
-        </div>
-        <div class="hero__art">
-          <Image src={avatar} alt={ui.a11y.avatarAlt} widths={[240, 480]} sizes="240px" loading="eager" fetchpriority="high" class="hero__avatar" />
-          <Topology class="hero__topo" />
+    <div class="wrap hero__row">
+      <div>
+        <p class="hero__tag">{ui.hero.tagline}</p>
+        <h1 id="hero-title">{ui.hero.title}</h1>
+      </div>
+      <div class="hero__side">
+        <p class="hero__lead">{ui.hero.lead}</p>
+        <div class="btns">
+          <a class="btn btn--primary" href={talk}><SimpleIcon icon={siWhatsapp} class="btn__icon" />{ui.hero.talk}</a>
+          <a class="btn btn--secondary" href={workPath}>{ui.hero.cta} <Icon name="arrow" /></a>
         </div>
       </div>
+    </div>
+    <ProjectLens locale={locale} work={work} />
+  </section>
+
+  <section id="services" class="band band--0" aria-labelledby="services-title">
+    <div class="wrap col g40">
+      <SectionHead id="services-title" title={ui.services.title} lead={ui.services.lead} />
+      <Services locale={locale} work={work} />
     </div>
   </section>
 
   <section id="work" class="band band--1" aria-labelledby="work-title">
     <div class="wrap col g40">
-      <SectionHead id="work-title" title={ui.selected.title} lead={ui.selected.lead(featured.length)}>
-        <a class="more" href={localePath(locale, '/work/')}>{ui.selected.all(work.length)} <Icon name="arrow" /></a>
+      <SectionHead id="work-title" title={ui.selected.title} lead={ui.selected.lead}>
+        <a class="more" href={workPath}>{ui.selected.all(work.length)} <Icon name="arrow" /></a>
       </SectionHead>
+      <nav aria-label={ui.a11y.categories}>
+        <ul class="cats">{groups.map((g) => <li><a href={g.href}>{g.name} · {g.n}</a></li>)}</ul>
+      </nav>
       <div class="cards">
         {featured.map((w) => <WorkCard work={w} />)}
       </div>
     </div>
   </section>
 
+  <section class="band band--0" aria-labelledby="process-title">
+    <div class="wrap col g40">
+      <SectionHead id="process-title" title={ui.process.title} lead={ui.process.lead} />
+      <Steps process={ui.process} />
+    </div>
+  </section>
+
+  <Builder locale={locale} />
+
   <section id="about" class="band band--0" aria-labelledby="about-title">
-    <div class="wrap col g40">
-      <SectionHead id="about-title" title={ui.about.title} />
-      <div class="about">
-        <div class="about__text">
-          {aboutProse
-            ? <div class="about__prose">{ui.about.body.map((p) => <p>{p}</p>)}</div>
-            : <ul class="about__list">{ui.about.bullets.map((a) => <li>{a}</li>)}</ul>}
-          <p class="about__edu mono">{ui.about.education}</p>
-        </div>
-        <ul class="focus" aria-label={ui.a11y.focusAreas}>
-          {ui.about.focus.map(([title, d]) => <li><b>{title}</b><span>{d}</span></li>)}
-        </ul>
+    <div class="wrap about">
+      <div class="about__side">
+        <Penguin locale={locale} />
+        <p><b>Diego Costa Lima</b><br />{ui.hero.meta}<br />{ui.about.education}</p>
+      </div>
+      <div class="about__text">
+        <SectionHead id="about-title" title={ui.about.title} />
+        <div class="about__prose">{ui.about.body.map((p) => <p>{p}</p>)}</div>
       </div>
     </div>
   </section>
 
-  <section class="band band--1" aria-labelledby="pipe-title">
+  <section id="ai" class="band band--1" aria-labelledby="ai-title">
     <div class="wrap col g40">
-      <SectionHead id="pipe-title" title={ui.pipeline.title} lead={ui.pipeline.lead} />
-      <Pipeline steps={ui.pipeline.steps} />
+      <SectionHead id="ai-title" title={ui.ai.title} lead={ui.ai.lead} />
+      <div class="ai__prose ai__prose--cols">{ui.ai.body.map((p) => <p>{p}</p>)}</div>
     </div>
   </section>
 
-  <section class="band band--0" aria-labelledby="principles-title">
-    <div class="wrap col g40">
-      <SectionHead id="principles-title" title={ui.principles.title} lead={ui.principles.lead} />
-      <Terminal title={ui.principles.window} command={ui.principles.command} lines={ui.principles.lines} />
-    </div>
-  </section>
-
-  {aiReady && (
-    <section id="ai" class="band band--1" aria-labelledby="ai-title">
-      <div class="wrap col g40">
-        <SectionHead id="ai-title" title={ui.ai.title} lead={ui.ai.lead || undefined} />
-        <div class="ai">
-          <div class:list={['ai__prose', { 'ai__prose--cols': !aiExample }]}>{ui.ai.body.map((p) => <p>{p}</p>)}</div>
-          {aiExample && (
-            <aside class="ai__example" aria-labelledby="ai-example">
-              <p id="ai-example" class="ai__k">{ui.ai.example.label}</p>
-              <p>{ui.ai.example.text}</p>
-            </aside>
-          )}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <section id="stack" class={band(0)} aria-labelledby="stack-title">
+  <section id="stack" class="band band--0" aria-labelledby="stack-title">
     <div class="wrap col g40">
       <SectionHead id="stack-title" title={ui.stack.title} />
       <StackRows rows={stack} />
     </div>
   </section>
 
-  <section id="contact" class={band(1)} aria-labelledby="contact-title">
-    <div class="wrap col g40">
-      <SectionHead id="contact-title" title={ui.contact.title} lead={ui.contact.lead} />
-      <div class="contact">
-        {/* channels come from lib/contact.ts: e-mail first and larger, then whichever others are filled in */}
-        <a class="contact__main card" href={mainChannel.href}>
-          <span class="contact__k">{mainChannel.icon && <SimpleIcon icon={mainChannel.icon} class="contact__icon" />}{channelName(mainChannel)}</span>
+  <section id="contact" class="band band--1" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div class="contact__text">
+        <h2 id="contact-title">{ui.contact.title}</h2>
+        <p>{ui.contact.lead}</p>
+      </div>
+      {/* channels come from lib/contact.ts, the most direct one first and larger */}
+      <div class="contact__list">
+        <a class="contact__main" href={mainChannel.href}>
+          <span>{mainChannel.icon && <SimpleIcon icon={mainChannel.icon} class="contact__icon" />}{channelName(mainChannel)}</span>
           <b>{mainChannel.text}</b>
         </a>
         {otherChannels.map((c) => (
           <a class="contact__ch card" href={c.href}>
-            <span class="contact__k">{c.icon && <SimpleIcon icon={c.icon} class="contact__icon" />}{channelName(c)}</span>
+            <span>{c.icon && <SimpleIcon icon={c.icon} class="contact__icon" />}{channelName(c)}</span>
             <b>{c.text}</b>
-          </a>
-        ))}
-        {repos.map((r) => (
-          <a class="contact__repo card" href={`https://github.com/Dieg0CLima/${r}`}>
-            <span>{ui.contact.publicRepo}</span>
-            <b>{r}</b>
-            {ui.contact.repoContext[r] && <span>{ui.contact.repoContext[r]}</span>}
           </a>
         ))}
       </div>
@@ -150,61 +127,44 @@ const band = (n: 0 | 1) => `band band--${aiReady ? n : 1 - n}`;
 </Base>
 
 <style>
-  .hero{padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(48px,8vw,96px)}
-  .hero__row{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
-  .hero__text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px}
-  .hero__prompt{font-size:14px;color:var(--ok-text)}
-  h1{font-size:clamp(40px,7vw,72px);line-height:1.04;font-weight:700;letter-spacing:-1.5px}
-  .hero__tag{font-size:clamp(18px,2.4vw,24px);font-weight:600;color:var(--link)}
-  .hero__lead{font-size:clamp(16px,2vw,19px);line-height:1.55;color:var(--text2);max-width:560px}
-  .hero__meta{font-size:14px;color:var(--text2)}
-  .hero__art{flex:1 1 300px;display:flex;flex-direction:column;align-items:center;gap:24px}
-  .hero__avatar{width:min(240px,60%);height:auto;aspect-ratio:1;object-fit:cover;border:3px solid var(--primary)}
-  .hero__topo{width:100%;max-width:400px;height:auto}
+  .hero{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(32px,4vw,48px);overflow:hidden}
+  .hero__row{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 64px;margin-bottom:clamp(16px,2.5vw,32px)}
+  @media (min-width:900px){.hero__row{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}}
+  h1{font-size:clamp(38px,5.2vw,64px);line-height:1.06;font-weight:700;letter-spacing:-1.5px;text-wrap:balance}
+  .hero__tag{margin-bottom:16px;font-size:clamp(15px,1.6vw,17px);font-weight:600;color:var(--link)}
+  .hero__side{display:flex;flex-direction:column;gap:16px}
+  .hero__lead{font-size:clamp(17px,1.6vw,18px);line-height:1.55;color:var(--text2);max-width:560px}
 
-  .about{display:flex;flex-wrap:wrap;gap:40px}
-  .about__text{flex:1 1 380px;display:flex;flex-direction:column;gap:24px}
-  .about__list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px}
-  .about__list li{font-size:17px;line-height:1.6;color:var(--text2)}
-  /* prose: the first paragraph reads in the main text colour, which is all the lead it needs */
+  .cats{list-style:none;margin:0;padding:0}
+  .cats{display:flex;flex-wrap:wrap;gap:8px}
+  .cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:15px;text-decoration:none;color:var(--link);background:var(--layer);border:1px solid var(--border)}
+  .cats a:hover{background:var(--layerH);border-color:var(--primary)}
+
+  .about{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start}
+  .about__side{flex:0 1 320px;display:flex;flex-direction:column;gap:16px;font-size:15px;line-height:1.7;color:var(--text2)}
+  .about__side b{color:var(--text);font-size:17px}
+  .about__text{flex:1 1 420px;display:flex;flex-direction:column;gap:28px}
   .about__prose,.ai__prose{display:flex;flex-direction:column;gap:16px}
   .about__prose p,.ai__prose p{margin:0;max-width:62ch;font-size:17px;line-height:1.65;color:var(--text2)}
   .about__prose p:first-child{color:var(--text)}
-  .about__edu{font-size:13px;color:var(--text2);border-top:1px solid var(--border);padding-top:16px}
-  /* at most 2 columns (a track is never narrower than half the row), so an odd last card can take the whole row */
-  .focus{list-style:none;margin:0;padding:0;flex:1 1 360px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(220px,calc(50% - 6px))),1fr));gap:12px;align-content:start}
-  .focus > li:last-child:nth-child(odd){grid-column:1/-1}
-  .focus li{background:var(--layer);border:1px solid var(--border);border-top:3px solid var(--primary);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
-  .focus b{font-size:16px;color:var(--link)}
-  .focus span{font-size:14px;line-height:1.5;color:var(--text2)}
-
-  .ai{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
-  .ai__prose{flex:1 1 420px}
-  /* without the aside the prose would leave the right half empty: on wide screens it flows in two
-     newspaper columns (top to bottom, then the next column), so the reading order stays the text's own */
   @media (min-width:1000px){
     .ai__prose--cols{display:block;columns:2;column-gap:48px}
     .ai__prose--cols p{max-width:none;break-inside:avoid;margin-bottom:16px}
   }
-  /* not a .card: it has no link, so it must not take the card hover */
-  .ai__example{flex:1 1 280px;background:var(--layer);border:1px solid var(--border);border-left:4px solid var(--primary);padding:20px 24px;display:flex;flex-direction:column;gap:8px}
-  .ai__example p{margin:0;font-size:15px;line-height:1.6;color:var(--text2)}
-  .ai__example .ai__k{font-family:var(--font-mono);font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
 
-  /* e-mail takes the first row; the other channels and the public repositories share the rows below,
-     at most two to a row (a track is never narrower than half), and an odd last card takes the whole row */
-  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(280px,calc(50% - 6px))),1fr));gap:12px}
-  .contact .contact__main,.contact > a:last-child:nth-child(even){grid-column:1/-1}
-  /* :where keeps this at low specificity so the global .card hover/focus can change background and border */
-  :where(.contact) a{display:flex;flex-direction:column;text-decoration:none;background:var(--layer);border:1px solid var(--border)}
-  /* .contact prefix: must beat the base link rule above for the 4px left border (hover keeps it, its colour is primary too) */
-  .contact .contact__main{gap:6px;border-left:4px solid var(--primary);padding:24px}
-  .contact__k{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
-  .contact__k :global(.contact__icon){flex:none;width:16px;height:16px;color:var(--text)}
-  .contact__main b{font-size:clamp(18px,4.6vw,22px);color:var(--link);overflow-wrap:anywhere}
-  .contact__ch{gap:6px;padding:16px 20px}
-  .contact__ch b{font-size:16px;color:var(--link);overflow-wrap:anywhere}
-  .contact__repo{gap:4px;padding:16px 20px}
-  .contact__repo span{font-family:var(--font-mono);font-size:12px;color:var(--text2)}
-  .contact__repo b{font-family:var(--font-mono);font-size:16px;color:var(--link)}
+  .contact{display:grid;grid-template-columns:minmax(0,1fr);gap:40px 64px}
+  @media (min-width:900px){.contact{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}
+  .contact__text{display:flex;flex-direction:column;gap:16px}
+  .contact h2{font-size:clamp(36px,5.4vw,60px);line-height:1.06;font-weight:700;letter-spacing:-1px}
+  .contact__text p{font-size:18px;line-height:1.55;color:var(--text2);max-width:46ch}
+  .contact__list{display:flex;flex-direction:column;gap:12px}
+  .contact__list a{display:flex;flex-direction:column;gap:6px;padding:16px 20px;text-decoration:none}
+  .contact__list span{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text2)}
+  .contact__list b{font-size:16px;color:var(--link);overflow-wrap:anywhere}
+  .contact__list :global(.contact__icon){flex:none;width:18px;height:18px}
+  .contact__ch{background:var(--layer);border:1px solid var(--border)}
+  .contact__list .contact__main{padding:28px 24px;background:var(--primary);transition:background .15s}
+  .contact__list .contact__main:hover{background:#0043ce}
+  .contact__list .contact__main :is(span,b){color:var(--onprimary)}
+  .contact__list .contact__main b{font-size:clamp(24px,3.4vw,34px)}
 </style>

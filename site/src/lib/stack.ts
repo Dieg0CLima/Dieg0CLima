@@ -81,25 +81,6 @@ export const STACK_ROWS: readonly StackRow[] = [
       { name: 'GitHub Actions', href: 'https://github.com/features/actions', icon: siGithubactions },
     ],
   },
-  {
-    key: 'network',
-    tone: 'ok',
-    items: [
-      // ITU-T G.984.1: GPON general characteristics
-      { name: 'GPON', href: 'https://www.itu.int/rec/T-REC-G.984.1' },
-      // roles inside GPON, not a standard of their own
-      { name: 'OLT/ONT' },
-      // RFC 3411: the SNMP management framework architecture (STD 62)
-      { name: 'SNMP', href: 'https://www.rfc-editor.org/info/rfc3411' },
-      { name: 'Zabbix', href: 'https://www.zabbix.com/' },
-      { name: 'Knot DNS', href: 'https://www.knot-dns.cz/' },
-      { name: 'Knot Resolver', href: 'https://www.knot-resolver.cz/' },
-      { name: 'BIND', href: 'https://www.isc.org/bind/' },
-      // DNS Response Policy Zones: the IETF draft is its only specification
-      { name: 'RPZ', href: 'https://datatracker.ietf.org/doc/draft-vixie-dnsop-dns-rpz/' },
-      { name: 'FreeRADIUS', href: 'https://www.freeradius.org/' },
-    ],
-  },
 ];
 
 /** WCAG contrast ratio between two #rrggbb colors */

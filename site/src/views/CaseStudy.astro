@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import TalkBand from '../components/TalkBand.astro';
 import Facts from '../components/Facts.astro';
 import Chips from '../components/Chips.astro';
 import Highlights from '../components/Highlights.astro';
@@ -72,7 +73,7 @@ const jsonLd = [
   </section>
 
   {d.cover && (
-    <div class="band band--1 band--48">
+    <div class="band band--1 band--48 cover">
       <div class="wrap">
         <ShotFrame src={d.cover} alt={coverCaption!} eager widths={[640, 960, 1280, 1440]} sizes="(max-width: 1200px) calc(100vw - 40px), 1104px" />
       </div>
@@ -96,6 +97,7 @@ const jsonLd = [
   <div class="band band--0 band--56">
     <div class="wrap"><Pager prev={ref(prev)} next={ref(next)} base={localePath(locale, '/work/')} labels={{ prev: ui.case.prev, next: ui.case.next, nav: ui.a11y.moreCases }} /></div>
   </div>
+  <TalkBand locale={locale} />
 </Base>
 <style>
   .head{padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(32px,5vw,64px)}
@@ -103,6 +105,18 @@ const jsonLd = [
   .head__cat{font-family:var(--font-mono);font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--ok-text)}
   h1{font-size:clamp(32px,5.5vw,56px);line-height:1.08;font-weight:700;letter-spacing:-1px;max-width:900px}
   .head__lead{font-size:clamp(17px,2vw,20px);line-height:1.55;color:var(--text2);max-width:760px}
+  /* the cover leans back and straightens as it scrolls in, after "Container Scroll Animation"
+     (https://21st.dev/@manuarora700/components/container-scroll-animation); scroll-driven CSS, flat where unsupported */
+  .cover{overflow:clip}
+  /* the timeline goes through a variable: the CSS minifier would fold it into the `animation` shorthand, which browsers reject */
+  @supports (animation-timeline:view()){
+    @media (prefers-reduced-motion:no-preference){
+      .cover{view-timeline:--cover;--tl:--cover}
+      .cover .wrap{perspective:1200px}
+      .cover :global(.frame){transform-origin:50% 100%;animation:straighten linear both;animation-timeline:var(--tl);animation-range:entry 0% cover 45%}
+    }
+  }
+  @keyframes straighten{from{transform:rotateX(22deg) scale(.94)}to{transform:none}}
   .body{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
   .prose{flex:999 1 520px;min-width:0;max-width:68ch;font-size:17px}
   .body__aside{flex:1 1 300px;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:40px}

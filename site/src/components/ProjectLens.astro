@@ -1,0 +1,81 @@
+---
+// The projects with a cover, in the curved WebGL carousel of lib/lens.ts.
+// Without JS or WebGL the same images stay as a plain strip of links that scrolls sideways.
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Work } from '../lib/work';
+import { localePath, type Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale; work: Work[] }
+const { locale, work } = Astro.props;
+const ui = t(locale);
+// The loop opens on the first with the last at its left, so the first view mixes different kinds of project.
+// A case not listed here still shows, in the middle of the loop.
+const FRONT = ['over-pilates', 'questbound', 'aba-uniformes', 'noc-zabbix-map', 'mcd-telecom-site'];
+const BACK = ['olt-system', 'mais-mais', 'mycollection'];
+const rank = ({ data: { slug } }: Work) =>
+  FRONT.includes(slug) ? FRONT.indexOf(slug) : BACK.includes(slug) ? 100 + BACK.indexOf(slug) : 50;
+const slides = await Promise.all(
+  work.filter((w) => w.data.cover).sort((a, b) => rank(a) - rank(b)).map(async ({ data: d }) => ({
+    title: d.title,
+    kind: ui.categories[d.category],
+    href: localePath(locale, `/work/${d.slug}/`),
+    src: (await getImage({ src: d.cover!, width: 960, height: 600, fit: 'cover', position: 'top', format: 'webp', quality: 80 })).src,
+  })),
+);
+const first = slides[0];
+---
+<section class="lens" aria-label={ui.selected.title} data-lens>
+  <canvas class="lens__stage" aria-hidden="true" hidden></canvas>
+  <ul class="lens__strip">
+    {slides.map((s, i) => (
+      <li><a href={s.href} data-kind={s.kind} data-title={s.title}><img src={s.src} alt={s.title} width="960" height="600" loading={i ? 'lazy' : 'eager'} /></a></li>
+    ))}
+  </ul>
+  <div class="wrap lens__bar" hidden>
+    <p aria-live="polite"><span data-lens-kind>{first.kind}</span><a href={first.href} data-lens-link>{first.title}</a></p>
+    <div>
+      <button type="button" class="icon-btn" aria-label={ui.a11y.prevProject} data-lens-go="-1"><Icon name="prev" /></button>
+      <button type="button" class="icon-btn" aria-label={ui.a11y.nextProject} data-lens-go="1"><Icon name="next" /></button>
+    </div>
+  </div>
+</section>
+<style>
+  .lens{--h:clamp(260px,34vw,500px)}
+  .lens__stage{display:block;width:100%;height:var(--h);cursor:grab;touch-action:pan-y}
+  .lens__stage:active{cursor:grabbing}
+  .lens__strip{list-style:none;margin:0;padding:0 var(--page-pad);height:var(--h);display:flex;align-items:center;gap:24px;overflow-x:auto;scroll-snap-type:x proximity}
+  .lens__strip li{flex:none;height:70%;aspect-ratio:16/10;scroll-snap-align:center}
+  .lens__strip img{display:block;width:100%;height:100%;object-fit:cover;border:1px solid var(--border)}
+  .lens__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+  .lens__bar p{display:flex;flex-direction:column;min-width:0}
+  .lens__bar span{font-size:14px;color:var(--text2)}
+  .lens__bar a{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:600;color:var(--link)}
+  .lens__bar div{display:flex;flex:none;gap:8px}
+</style>
+<script>
+  import { createLens } from '../lib/lens';
+  const root = document.querySelector<HTMLElement>('[data-lens]');
+  if (root) {
+    const strip = root.querySelector<HTMLElement>('.lens__strip')!;
+    const stage = root.querySelector('canvas')!;
+    const links = [...strip.querySelectorAll('a')];
+    const link = root.querySelector<HTMLAnchorElement>('[data-lens-link]')!;
+    const kind = root.querySelector<HTMLElement>('[data-lens-kind]')!;
+    const lens = createLens(stage, {
+      images: links.map((a) => a.querySelector('img')!.src),
+      onChange(i) {
+        link.href = links[i].href;
+        link.textContent = links[i].dataset.title!;
+        kind.textContent = links[i].dataset.kind!;
+      },
+      onOpen: (i) => location.assign(links[i].href),
+    });
+    if (lens) {
+      strip.hidden = true;
+      stage.hidden = false;
+      root.querySelector<HTMLElement>('.lens__bar')!.hidden = false;
+      root.querySelectorAll<HTMLElement>('[data-lens-go]').forEach((b) => b.addEventListener('click', () => lens.go(Number(b.dataset.lensGo))));
+    }
+  }
+</script>

@@ -11,7 +11,7 @@ status: "En producción"
 live: "https://www.overpilates.com.br"
 stack: ["Nuxt 4", "Vue 3", "Nuxt UI", "Tailwind CSS 4", "TypeScript", "Node.js hosting"]
 featured: true
-order: 11
+order: 1
 cover: "../../../assets/work/over-pilates/01-hero.webp"
 highlights:
   - "Una página para cada servicio: Pilates, fisioterapia, masoterapia y nutrición"

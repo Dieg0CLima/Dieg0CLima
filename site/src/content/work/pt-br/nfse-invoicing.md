@@ -2,7 +2,7 @@
 title: "Plataforma de emissão de NFS-e"
 slug: "nfse-invoicing"
 locale: "pt-br"
-category: "Business platforms"
+category: "Management systems"
 summary: "Emite as notas fiscais de serviço de uma empresa a partir dos dados que ela já tem, como o sistema de gestão ou planilhas, e confere cada nota antes de mandar para o sistema fiscal."
 role: "Desenvolvedor único"
 period: "2026-06 – present"
@@ -10,7 +10,7 @@ client: "MCD Telecom"
 status: "Em desenvolvimento"
 stack: ["Ruby on Rails", "PostgreSQL", "Solid Queue", "Savon (SOAP)", "Nokogiri / XSD validation", "Vue 3", "TypeScript", "Pinia", "Docker", "Caddy"]
 featured: true
-order: 8
+order: 2
 highlights:
   - "Aponta os campos obrigatórios que faltam antes do envio, e não depois da recusa do sistema fiscal"
   - "Fala com o sistema de nota de prefeituras e com o sistema nacional da NFS-e"

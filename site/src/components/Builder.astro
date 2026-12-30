@@ -1,0 +1,133 @@
+---
+// "Build your project": the visitor stacks bricks and the pile becomes a ready WhatsApp message.
+// After "Interactive Tech Stack Builder" (https://21st.dev/@alexperezcedeno/components/interactive-tech-stack-builder):
+// same six-stud grid and drop, in plain TypeScript, with project parts instead of technologies.
+import { Image } from 'astro:assets';
+import { siWhatsapp } from 'simple-icons';
+import avatar from '../assets/avatar.jpg';
+import SectionHead from './SectionHead.astro';
+import SimpleIcon from './SimpleIcon.astro';
+import { talkHref } from '../lib/contact';
+import { HTML_LANG, type Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = t(locale);
+const b = ui.builder;
+/** studs (of 6) and Carbon color of each brick, in the order of ui.builder.bricks; white text keeps 4.5:1 on all */
+const LOOK: [number, string][] = [[4, '#0f62fe'], [3, '#d02670'], [3, '#8a3ffc'], [3, '#007d79'], [2, '#198038'], [3, '#00539a'], [3, '#ba4e00'], [3, '#6929c4'], [3, '#9f1853'], [3, '#0043ce'], [3, '#005d5d'], [3, '#a2191f'], [6, '#6f6f6f']];
+---
+<section id="build" class="band band--1" aria-labelledby="build-title" data-builder data-lang={HTML_LANG[locale]} data-message={b.message} data-empty={ui.contact.message} data-says={JSON.stringify(b.says)} hidden>
+  <div class="wrap col g40">
+    <SectionHead id="build-title" title={b.title} lead={b.lead} />
+    <div class="bld">
+      <div class="bld__tray" role="group" aria-label={b.tray}>
+        {b.bricks.map(([label, inMessage], i) => (
+          <button type="button" class="brick" aria-pressed="false" data-studs={LOOK[i][0]} data-part={inMessage} data-unsure={i === b.bricks.length - 1 ? '' : undefined} style={`--c:${LOOK[i][1]};--n:${LOOK[i][0]}`}>{label}</button>
+        ))}
+      </div>
+      <div class="bld__side">
+        <div class="bld__stage grid-bg" aria-hidden="true"><div class="bld__pile" data-pile></div></div>
+        <div class="bld__base">
+          <Image src={avatar} alt="" width={56} height={56} densities={[1, 2]} />
+          <p aria-live="polite" data-comment>{b.says.none}</p>
+        </div>
+        <a class="btn btn--primary" href={talkHref(ui.contact.message)} data-send><SimpleIcon icon={siWhatsapp} class="btn__icon" />{b.send}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .brick{position:relative;min-height:44px;padding:4px 14px;font:600 15px/1.2 var(--font-sans);color:#fff;text-align:center;cursor:pointer;border:0;background:var(--c);box-shadow:inset 0 5px 0 color-mix(in srgb,var(--c) 78%,#fff),inset 0 -5px 0 color-mix(in srgb,var(--c) 72%,#000)}
+  /* one stud per grid column, on top of the brick */
+  .brick::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:8px;background:linear-gradient(90deg,transparent 22%,color-mix(in srgb,var(--c) 70%,#000) 22% 30%,color-mix(in srgb,var(--c) 80%,#fff) 30% 68%,color-mix(in srgb,var(--c) 70%,#000) 68% 78%,transparent 78%) 0 0/calc(100%/var(--n)) 100%}
+</style>
+<style>
+  .bld{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 56px}
+  @media (min-width:900px){.bld .bld__stage{height:380px}.bld{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .bld__tray{display:flex;flex-wrap:wrap;gap:24px 14px;align-content:center;padding-top:8px}
+  .bld__tray .brick{min-width:calc(var(--n) * 44px);transition:transform .15s,background .15s}
+  .bld__tray .brick:hover{transform:translateY(-4px)}
+  .bld__tray .brick:active{transform:translateY(2px)}
+  .bld__tray .brick[aria-pressed=true]{outline:2px dashed var(--text2);outline-offset:3px;background:color-mix(in srgb,var(--c) 45%,#000)}
+  .bld__tray .brick:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .bld__side{display:flex;flex-direction:column}
+  /* on a phone the pile goes above the bricks, so the drop is seen */
+  @media (max-width:899px){.bld__side{order:-1}}
+  .bld__stage{position:relative;height:330px;display:flex;align-items:flex-end;justify-content:center;border:1px solid var(--border);border-bottom:0;overflow:hidden;perspective:900px}
+  .bld__pile{position:relative;width:min(92%,420px);height:100%;transform-style:preserve-3d;transform:rotateY(-10deg);transform-origin:50% 100%}
+  .bld__pile :global(.brick){position:absolute;width:calc(var(--n) / 6 * 100%);left:calc(var(--col) / 6 * 100%);bottom:calc(var(--row) * 44px);height:44px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,1.5vw,14px);cursor:default;z-index:var(--row);transition:left .3s,bottom .3s}
+  .bld__base{display:flex;align-items:center;gap:16px;min-height:88px;padding:16px;background:var(--layerH);border:1px solid var(--border);border-top:6px solid var(--ok)}
+  .bld__base img{flex:none;width:56px;height:56px;border:2px solid var(--primary)}
+  .bld__base p{font-size:17px;line-height:1.4}
+  .bld .btn{justify-content:center;min-height:56px}
+  @media (prefers-reduced-motion:reduce){.bld__tray .brick,.bld__pile :global(.brick){transition:none}}
+</style>
+<script>
+  const COLS = 6;
+  const root = document.querySelector<HTMLElement>('[data-builder]');
+  if (root) {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const [pile, comment, send] = [$('[data-pile]'), $('[data-comment]'), $<HTMLAnchorElement>('[data-send]')];
+    const says: { none: string; few: string[]; many: string; unsure: string } = JSON.parse(root.dataset.says!);
+    const list = new Intl.ListFormat(root.dataset.lang, { type: 'conjunction' });
+    const picked = new Map<HTMLButtonElement, HTMLElement>();
+
+    const layout = () => {
+      const rows: boolean[][] = [];
+      for (const [button, brick] of picked) {
+        const n = Number(button.dataset.studs);
+        for (let r = 0, placed = false; !placed; r++) {
+          const row = (rows[r] ??= Array(COLS).fill(false));
+          for (let c = 0; c + n <= COLS && !placed; c++) {
+            if (row.slice(c, c + n).some(Boolean)) continue;
+            row.fill(true, c, c + n);
+            brick.style.setProperty('--row', String(r));
+            brick.style.setProperty('--col', String(c));
+            placed = true;
+          }
+        }
+      }
+    };
+    const update = (last?: HTMLButtonElement) => {
+      const parts = [...picked.keys()].map((b) => b.dataset.part!);
+      const text = parts.length ? root.dataset.message!.replace('{parts}', list.format(parts)) : root.dataset.empty!;
+      const url = new URL(send.href);
+      // without a WhatsApp number the link is a mailto:, which takes no ?text=
+      if (url.protocol === 'https:') { url.search = `?text=${encodeURIComponent(text)}`; send.href = url.href; }
+      comment.textContent = !parts.length ? says.none
+        : last && 'unsure' in last.dataset ? says.unsure
+        : parts.length > 5 ? says.many
+        : says.few[Math.min(parts.length, says.few.length) - 1];
+    };
+
+    $('.bld__tray').addEventListener('click', (e) => {
+      const button = (e.target as Element).closest<HTMLButtonElement>('.brick');
+      if (!button) return;
+      const old = picked.get(button);
+      button.setAttribute('aria-pressed', String(!old));
+      if (old) {
+        old.remove();
+        picked.delete(button);
+        layout();
+        return update();
+      }
+      const brick = document.createElement('div');
+      brick.className = 'brick';
+      brick.style.cssText = button.style.cssText;
+      brick.textContent = button.textContent;
+      picked.set(button, brick);
+      layout();
+      pile.append(brick);
+      if (matchMedia('(prefers-reduced-motion:no-preference)').matches)
+        brick.animate([
+          { transform: 'translateY(-420px) rotate(-14deg)', easing: 'cubic-bezier(.5,0,.9,.6)' },
+          { transform: 'translateY(0) scale(1.06,.8)', offset: 0.6 },
+          { transform: 'translateY(-14px) rotate(1.5deg)', offset: 0.78 },
+          { transform: 'none' },
+        ], { duration: 620 });
+      update(button);
+    });
+    root.hidden = false;
+  }
+</script>

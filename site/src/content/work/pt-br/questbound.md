@@ -2,14 +2,14 @@
 title: "Questbound"
 slug: "questbound"
 locale: "pt-br"
-category: "Side projects"
+category: "Apps"
 summary: "Uma mesa virtual de RPG para computador, que funciona sem internet e em que cada sistema de jogo é uma extensão."
 role: "Desenvolvedor único"
 period: "2026-06 – present"
 status: "Em desenvolvimento"
 stack: ["Rust", "Tauri 2", "Vue 3", "TypeScript", "SQLite", "QuickJS (rquickjs)", "PixiJS", "Tokio / WebSockets", "JSON Schema", "Vitest"]
 featured: true
-order: 16
+order: 6
 cover: "../../../assets/work/questbound/01-home.webp"
 highlights:
   - "Uma extensão só acessa o que o usuário autorizou ao ativá-la"
