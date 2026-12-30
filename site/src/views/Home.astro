@@ -8,13 +8,13 @@ import Services from '../components/Services.astro';
 import Steps from '../components/Steps.astro';
 import Builder from '../components/Builder.astro';
 import Penguin from '../components/Penguin.astro';
-import StackRows from '../components/StackRows.astro';
+import StackKeyboard from '../components/StackKeyboard.astro';
 import Icon from '../components/Icon.astro';
 import SimpleIcon from '../components/SimpleIcon.astro';
 import { channels, talkHref } from '../lib/contact';
 import { allWork, CATEGORIES, categoryId } from '../lib/work';
 import { localePath, type Locale } from '../i18n/config';
-import { t, STACK_ROWS } from '../i18n/ui';
+import { t } from '../i18n/ui';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -23,7 +23,6 @@ const work = await allWork(locale);
 const featured = work.filter((w) => w.data.featured);
 const workPath = localePath(locale, '/work/');
 const groups = CATEGORIES.map((c) => ({ name: ui.categories[c], href: `${workPath}#${categoryId(c)}`, n: work.filter((w) => w.data.category === c).length })).filter((g) => g.n);
-const stack = STACK_ROWS.map((r) => ({ label: ui.stack.rows[r.key], tone: r.tone, items: r.items }));
 const talk = talkHref(ui.contact.message);
 const [mainChannel, ...otherChannels] = channels(ui.contact.message);
 const channelName = (c: (typeof otherChannels)[number]) => c.brand ?? ui.contact.email;
@@ -98,8 +97,8 @@ const channelName = (c: (typeof otherChannels)[number]) => c.brand ?? ui.contact
 
   <section id="stack" class="band band--0" aria-labelledby="stack-title">
     <div class="wrap col g40">
-      <SectionHead id="stack-title" title={ui.stack.title} />
-      <StackRows rows={stack} />
+      <SectionHead id="stack-title" title={ui.stack.title} lead={ui.stack.lead} />
+      <StackKeyboard locale={locale} work={work} />
     </div>
   </section>
 

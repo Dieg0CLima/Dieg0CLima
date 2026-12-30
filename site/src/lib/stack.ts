@@ -20,6 +20,8 @@ export interface StackItem {
   href?: string;
   /** Simple Icons logo; none when the technology has no logo there */
   icon?: Pick<SimpleIcon, 'path' | 'hex'>;
+  /** how the case studies write it, when that is not the name */
+  alias?: string;
 }
 
 export interface StackRow {
@@ -53,7 +55,7 @@ export const STACK_ROWS: readonly StackRow[] = [
       { name: 'FastAPI', href: 'https://fastapi.tiangolo.com/', icon: siFastapi },
       { name: 'Flask', href: 'https://flask.palletsprojects.com/', icon: siFlask },
       { name: 'Fastify', href: 'https://fastify.dev/', icon: siFastify },
-      { name: 'Vue.js', href: 'https://vuejs.org/', icon: siVuedotjs },
+      { name: 'Vue.js', href: 'https://vuejs.org/', icon: siVuedotjs, alias: 'Vue 3' },
       { name: 'Nuxt', href: 'https://nuxt.com/', icon: siNuxt },
       { name: 'React', href: 'https://react.dev/', icon: siReact },
       { name: 'Astro', href: 'https://astro.build/', icon: siAstro },
@@ -82,6 +84,10 @@ export const STACK_ROWS: readonly StackRow[] = [
     ],
   },
 ];
+
+/** Whether a case's stack entry ("Ruby on Rails 8 (API-only)", "Elixir/OTP") is this technology; "Vitest" is not Vite. */
+export const usesTech = ({ name, alias = name }: StackItem, entry: string): boolean =>
+  entry.startsWith(alias) && !/^\w/.test(entry.slice(alias.length));
 
 /** WCAG contrast ratio between two #rrggbb colors */
 function contrast(a: string, b: string): number {
