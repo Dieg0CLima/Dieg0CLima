@@ -1,0 +1,153 @@
+---
+// The stack as a keyboard: each key is a technology, and pressing it shows on the screen the cases that use it.
+// After "Mech Keyboard" (https://21st.dev/@radiumcoders/components/mech-keyboard): same isometric board and key
+// travel, in CSS 3D instead of three.js. Below 1160px the board lies flat. Without JavaScript: the plain list.
+import StackRows from './StackRows.astro';
+import SimpleIcon from './SimpleIcon.astro';
+import { STACK_ROWS, usesTech } from '../lib/stack';
+import { talkHref } from '../lib/contact';
+import type { Work } from '../lib/work';
+import { localePath, type Locale } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { locale: Locale; work: Work[] }
+const { locale, work } = Astro.props;
+const ui = t(locale);
+const s = ui.stack;
+const SHOWN = 4;
+const rows = STACK_ROWS.map((r) => ({ label: s.rows[r.key], tone: r.tone, items: r.items, key: r.key }));
+const info = rows.flatMap((r) => r.items.map((item) => {
+  const cases = work.filter((w) => w.data.stack.some((name) => usesTech(item, name)));
+  return {
+    name: item.name, group: r.label, href: item.href,
+    used: cases.length ? s.used(cases.length) : s.unused,
+    cases: cases.slice(0, SHOWN).map((w) => ({ title: w.data.title, href: localePath(locale, `/work/${w.data.slug}/`) })),
+    more: cases.length > SHOWN ? s.more(cases.length - SHOWN) : undefined,
+  };
+}));
+---
+<noscript><StackRows rows={rows} /></noscript>
+<div class="kb" data-keyboard data-info={JSON.stringify(info)} hidden>
+  <div class="kb__desk">
+    <div class="kb__case">
+      {rows.map((r) => (
+        <div class={`kb__group kb__group--${r.key}`} role="group" aria-label={r.label}>
+          {r.items.map((item) => (
+            <button type="button" class="key" aria-pressed="false">
+              <span class="cap">{item.icon && <SimpleIcon icon={item.icon} class="cap__icon" />}<span>{item.name}</span></span>
+            </button>
+          ))}
+        </div>
+      ))}
+      <a class="key key--space" href={talkHref(ui.contact.message)}><span class="cap"><span>{s.space}</span></span></a>
+    </div>
+  </div>
+  <div class="kb__screen">
+    <p class="kb__group-name" data-group>{s.idle}</p>
+    <div aria-live="polite">
+      <p class="kb__name" data-name>{s.press}</p>
+      <p data-used>{s.hint}</p>
+    </div>
+    <ul data-cases role="list"></ul>
+    <a class="kb__more" href={localePath(locale, '/work/')} data-more hidden></a>
+    <a class="kb__site" data-site hidden>{s.site}</a>
+  </div>
+</div>
+<style>
+  .kb{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+  .kb[hidden]{display:none}
+  .kb__case{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;padding:12px 12px 20px;background:var(--layerH);border:1px solid var(--border)}
+  .kb__group{display:contents}
+  .key{--c:#e0e0e0;--ink:#161616;--h:7px;display:block;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;height:64px;font:600 12px/1.15 var(--font-sans);text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .kb__group--languages .key{--c:#0f62fe;--ink:#fff}
+  .kb__group--data .key{--c:#6929c4;--ink:#fff}
+  .kb__group--languages .key:last-child{grid-column:span 2}
+  .key--space{--c:#198038;--ink:#fff;grid-column:1/-1;font-size:14px}
+  .cap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;height:100%;padding:4px 3px;text-align:center;background:var(--c);box-shadow:0 var(--h) 0 color-mix(in srgb,var(--c) 62%,#000);transition:transform .12s,box-shadow .12s,background .12s}
+  .cap :global(.cap__icon){flex:none;width:20px;height:20px}
+  .key:hover .cap{background:color-mix(in srgb,var(--c) 86%,var(--ink))}
+  .key:is(:active,[aria-pressed=true]) .cap{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 62%,#000)}
+  .key[aria-pressed=true]{--c:#f1c21b!important;--ink:#161616!important}
+  .key:focus-visible{outline:0}
+  .key:focus-visible .cap{outline:3px solid var(--focus);outline-offset:-1px}
+
+  @media (max-width:359px){.key{font-size:10.5px}}
+  /* the screen follows the visitor over the taller phone keyboard */
+  .kb__screen{position:sticky;top:72px;z-index:2;order:-1;display:flex;flex-direction:column;gap:8px;min-height:252px;padding:16px 18px;background:#0043ce;color:#fff;border:3px solid var(--border);font-family:var(--font-mono);font-size:14px;line-height:1.45}
+  .kb__group-name{font-size:13px;color:#d0e2ff}
+  .kb__name{font-size:24px;line-height:1.2;margin-bottom:4px}
+  .kb__name::after{content:"";display:inline-block;width:.5em;height:.9em;margin-left:.25em;vertical-align:-.1em;background:currentColor}
+  .kb__screen ul{list-style:none;margin:0;padding:0}
+  .kb__screen :global(a){color:#fff;text-underline-offset:3px}
+  .kb__screen :global(li a){display:block;padding:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kb__screen :global(a:hover){background:#fff;color:#0043ce}
+  .kb__screen :global(a:focus-visible){outline-color:#fff}
+  .kb__site{margin-top:auto;align-self:flex-start}
+  .kb__more{align-self:flex-start}
+  .kb__site[hidden],.kb__more[hidden]{display:none}
+
+  @media (min-width:760px){.kb__case{grid-template-columns:repeat(8,minmax(0,1fr))}}
+  @media (min-width:1160px){
+    .kb{grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:center}
+    .kb__screen{position:static;order:0;min-height:340px;padding:22px 24px;border-width:6px}
+    .kb__desk{perspective:2200px;padding:8px 0 20px}
+    .kb__case,.kb__group,.key,.cap{transform-style:preserve-3d}
+    .kb__case{width:92%;margin:0 auto;gap:7px;padding:14px;transform:rotateX(38deg) rotateZ(-13deg);box-shadow:-10px 16px 0 color-mix(in srgb,var(--layerH) 60%,#000),-34px 48px 50px rgba(0,0,0,.35)}
+    .key{--h:18px;height:74px}
+    .key--space{height:56px}
+    .cap,.key:is(:active,[aria-pressed=true]) .cap{box-shadow:none}
+    .cap{transform:translateZ(var(--h))}
+    .key:hover .cap{transform:translateZ(calc(var(--h) + 5px))}
+    .key:is(:active,[aria-pressed=true]) .cap{transform:translateZ(5px)}
+    /* the two sides of the keycap that face the visitor */
+    .cap::before,.cap::after{content:"";position:absolute;transition:background .12s}
+    .cap::before{left:0;right:0;top:100%;height:var(--h);background:color-mix(in srgb,var(--c) 68%,#000);transform-origin:50% 0;transform:rotateX(-90deg)}
+    .cap::after{top:0;bottom:0;right:100%;width:var(--h);background:color-mix(in srgb,var(--c) 50%,#000);transform-origin:100% 50%;transform:rotateY(-90deg)}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .kb__name::after{animation:blink 1.1s steps(1) 6}
+    @keyframes blink{50%{opacity:0}}
+  }
+  @media (prefers-reduced-motion:reduce){.cap,.cap::before,.cap::after{transition:none}}
+</style>
+<script>
+  interface Info { name: string; group: string; href?: string; used: string; cases: { title: string; href: string }[]; more?: string }
+  const root = document.querySelector<HTMLElement>('[data-keyboard]');
+  if (root) {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const info: Info[] = JSON.parse(root.dataset.info!);
+    const keys = [...root.querySelectorAll<HTMLButtonElement>('button.key')];
+    const [group, name, used, cases] = [$('[data-group]'), $('[data-name]'), $('[data-used]'), $('[data-cases]')];
+    const [more, site] = [$<HTMLAnchorElement>('[data-more]'), $<HTMLAnchorElement>('[data-site]')];
+
+    const press = (i: number) => {
+      const it = info[i];
+      keys.forEach((k, n) => k.setAttribute('aria-pressed', String(n === i)));
+      group.textContent = it.group;
+      name.textContent = it.name;
+      used.textContent = it.used;
+      cases.replaceChildren(...it.cases.map((c) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = c.href;
+        a.textContent = c.title;
+        li.append(a);
+        return li;
+      }));
+      more.hidden = !it.more;
+      more.textContent = it.more ?? '';
+      site.hidden = !it.href;
+      if (it.href) site.href = it.href;
+    };
+    keys.forEach((k, i) => k.addEventListener('click', () => press(i)));
+    // with a key focused, typing a letter jumps to the next technology that starts with it
+    root.addEventListener('keydown', (e) => {
+      const from = keys.indexOf(e.target as HTMLButtonElement);
+      if (from < 0 || e.ctrlKey || e.metaKey || e.altKey || !/^[a-z]$/i.test(e.key)) return;
+      const next = keys.map((_, n) => (from + 1 + n) % keys.length).find((n) => info[n].name.toLowerCase().startsWith(e.key.toLowerCase()));
+      if (next === undefined) return;
+      keys[next].focus({ preventScroll: true });
+      press(next);
+    });
+    root.hidden = false;
+  }
+</script>

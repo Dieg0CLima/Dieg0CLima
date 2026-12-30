@@ -151,6 +151,15 @@ const en = {
   stack: {
     title: 'Tech stack',
     rows: { languages: 'Languages', frameworks: 'Frameworks', data: 'Data & infra' },
+    lead: 'Each key is a technology I use. Press one to see where it shows up in my work.',
+    idle: 'Waiting for a key',
+    press: 'Press a key',
+    hint: 'Any key. None of them breaks the site, I tested.',
+    used: (n: number) => (n === 1 ? 'Used in 1 project here:' : `Used in ${n} projects here:`),
+    unused: 'Not in any project shown here. Ask me about it!',
+    more: (n: number) => `and ${n} more`,
+    site: 'Official site',
+    space: 'Space for your project',
   },
   contact: {
     title: "Shall we talk?",
@@ -343,6 +352,15 @@ const ptBr: Dict = {
   stack: {
     title: 'Stack técnica',
     rows: { languages: 'Linguagens', frameworks: 'Frameworks', data: 'Dados e infra' },
+    lead: 'Cada tecla é uma tecnologia que eu uso. Aperte uma para ver onde ela aparece nos meus trabalhos.',
+    idle: 'Esperando uma tecla',
+    press: 'Aperte uma tecla',
+    hint: 'Qualquer uma. Nenhuma derruba o site, eu testei.',
+    used: (n: number) => (n === 1 ? 'Usada em 1 trabalho daqui:' : `Usada em ${n} trabalhos daqui:`),
+    unused: 'Não aparece nos trabalhos daqui. Me pergunte sobre ela!',
+    more: (n: number) => `e mais ${n}`,
+    site: 'Site oficial',
+    space: 'Espaço para o seu projeto',
   },
   contact: {
     title: "Bora conversar?",
@@ -532,6 +550,15 @@ const es: Dict = {
   stack: {
     title: 'Stack técnico',
     rows: { languages: 'Lenguajes', frameworks: 'Frameworks', data: 'Datos e infra' },
+    lead: 'Cada tecla es una tecnología que uso. Pulsa una para ver dónde aparece en mis trabajos.',
+    idle: 'Esperando una tecla',
+    press: 'Pulsa una tecla',
+    hint: 'Cualquiera. Ninguna tumba el sitio, lo probé.',
+    used: (n: number) => (n === 1 ? 'Usada en 1 trabajo de aquí:' : `Usada en ${n} trabajos de aquí:`),
+    unused: 'No aparece en los trabajos de aquí. ¡Pregúntame por ella!',
+    more: (n: number) => `y ${n} más`,
+    site: 'Sitio oficial',
+    space: 'Espacio para tu proyecto',
   },
   contact: {
     title: "¿Hablamos?",
