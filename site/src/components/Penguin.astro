@@ -14,15 +14,16 @@ const p = ui.penguin;
   <div class="pg__art">
     <Image src={avatar} alt={ui.a11y.avatarAlt} widths={[320, 640]} sizes="320px" />
     <svg viewBox="0 0 736 736" aria-hidden="true">
-      <defs><filter id="paint"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="9" /></filter></defs>
-      <g filter="url(#paint)">
-        <path d="M164 122 436 98 448 292 168 343z" fill="#1d7f4e" />
+      <defs><filter id="paint"><feTurbulence baseFrequency=".035" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="9" /></filter>
+        <!-- the monitor's blue, traced from the painting: it stops where the penguin's eye begins -->
+        <clipPath id="screen"><path d="M385 96L337 103L275 106L219 112L204 116L173 120L169 123L168 127L170 135L165 143L167 154L166 160L156 169L158 174L159 192L159 229L155 237L155 255L156 281L160 297L160 305L158 310L159 325L168 333L169 343L200 339L250 334L280 327L375 316L378 312L385 308L415 307L421 302L420 295L422 293L432 290L431 284L422 281L423 272L420 248L426 227L440 201L445 184L448 180L448 153L445 144L437 138L439 128L435 109L426 101L415 100L412 96z" /></clipPath></defs>
+      <g clip-path="url(#screen)"><path d="M140 80H460V360H140z" fill="#1d7f4e" /><g filter="url(#paint)">
         <path d="M176 140 300 128 296 200 180 214zM330 210 436 200 440 280 340 296z" fill="#2f9c63" opacity=".55" />
         <g fill="none" stroke="#e9f3dc" stroke-width="11" stroke-linecap="round">
           <path d="M268 176v4M346 168v4M252 226q58 46 112-10" />
           <path d="M190 308q18-10 34 0t34-6M282 296l44-6" stroke-width="7" />
         </g>
-      </g>
+      </g></g>
     </svg>
   </div>
   <button type="button" class="btn btn--secondary" data-fix hidden>{p.fix}</button>
