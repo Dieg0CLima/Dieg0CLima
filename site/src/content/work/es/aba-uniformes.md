@@ -10,7 +10,7 @@ client: "ABA Uniformes"
 status: "En desarrollo"
 stack: ["Astro", "TypeScript", "Tailwind CSS 4", "React (islands)", "Playwright", "axe-core", "Vitest", "Vercel"]
 featured: false
-order: 12
+order: 7
 cover: "../../../assets/work/aba-uniformes/01-hero.webp"
 highlights:
   - "Todos los enlaces de presupuesto se arman en un solo lugar, así que el número y el mensaje nunca cambian entre páginas"

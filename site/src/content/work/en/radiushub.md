@@ -2,7 +2,7 @@
 title: "RadiusHub"
 slug: "radiushub"
 locale: "en"
-category: "Network & Telecom"
+category: "Management systems"
 summary: "Controls who gets onto an internet provider's network and who administers its equipment, and brings the logs that equipment produces into one place so the team can investigate an incident."
 role: "Sole developer"
 period: "2026-06 – present"
@@ -10,7 +10,7 @@ client: "A network consultancy"
 status: "In development"
 stack: ["Ruby on Rails", "Vue 3", "PrimeVue", "FreeRADIUS", "tac_plus-ng (TACACS+)", "PostgreSQL", "OpenSearch", "Vector", "Sidekiq", "Docker Compose"]
 featured: false
-order: 4
+order: 10
 highlights:
   - "An access change made in the dashboard takes effect at once, with no server reconfiguration"
   - "Search across device logs, including by IP address"

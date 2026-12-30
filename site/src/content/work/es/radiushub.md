@@ -2,7 +2,7 @@
 title: "RadiusHub"
 slug: "radiushub"
 locale: "es"
-category: "Network & Telecom"
+category: "Management systems"
 summary: "Controla quién entra a la red de un proveedor de internet y quién administra sus equipos, y reúne en un solo lugar los registros que esos equipos generan para que el equipo investigue un incidente."
 role: "Desarrollador único"
 period: "2026-06 – present"
@@ -10,7 +10,7 @@ client: "Una consultora de redes"
 status: "En desarrollo"
 stack: ["Ruby on Rails", "Vue 3", "PrimeVue", "FreeRADIUS", "tac_plus-ng (TACACS+)", "PostgreSQL", "OpenSearch", "Vector", "Sidekiq", "Docker Compose"]
 featured: false
-order: 4
+order: 10
 highlights:
   - "Un cambio de acceso hecho en el panel vale al instante, sin reconfigurar servidores"
   - "Búsqueda en los registros de los equipos, incluso por dirección IP"

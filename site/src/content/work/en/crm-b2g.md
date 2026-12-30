@@ -2,14 +2,14 @@
 title: "B2G Sales CRM"
 slug: "crm-b2g"
 locale: "en"
-category: "Business platforms"
+category: "Management systems"
 summary: "Sales system for a company that sells software to the Brazilian government, tracking every deal from first contact through the tender, the contract and after-sales, and replacing the pricing spreadsheets."
 role: "Sole developer"
 period: "2026-08 – present"
 status: "In development"
 stack: ["Ruby on Rails 8 (API-only)", "PostgreSQL", "Devise + JWT", "Pundit", "AASM", "GoodJob", "rswag / OpenAPI", "Active Storage (S3)", "Kamal"]
-featured: false
-order: 7
+featured: true
+order: 5
 highlights:
   - "A deal only moves forward when it meets that stage's rule, such as an approved price before the proposal"
   - "Each person's approval limits are editable data, not code"

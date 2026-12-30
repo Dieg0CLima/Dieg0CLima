@@ -82,7 +82,7 @@ async function caseImage(work: Work) {
 
   if (!d.cover) {
     const title = fit(d.title, 'sans700', [64, 58, 52, 46, 40], W - 120, 3);
-    const nodes = 2 + ((d.order - 1) % 3); // same as coverNodes() in lib/work
+    const nodes = 2 + ((d.order - 1) % 3);
     return sharp(Buffer.from(svg(label + block(title.lines, title.size, 60, 124) + fiber(nodes, d.stack[0], 446) + signature(60))));
   }
 

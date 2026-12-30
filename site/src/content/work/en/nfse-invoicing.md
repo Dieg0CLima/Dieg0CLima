@@ -2,7 +2,7 @@
 title: "NFS-e Invoicing Platform"
 slug: "nfse-invoicing"
 locale: "en"
-category: "Business platforms"
+category: "Management systems"
 summary: "Issues a company's Brazilian service invoices from the data it already has, such as its management system or spreadsheets, and checks each one before sending it to the tax system."
 role: "Sole developer"
 period: "2026-06 – present"
@@ -10,7 +10,7 @@ client: "MCD Telecom"
 status: "In development"
 stack: ["Ruby on Rails", "PostgreSQL", "Solid Queue", "Savon (SOAP)", "Nokogiri / XSD validation", "Vue 3", "TypeScript", "Pinia", "Docker", "Caddy"]
 featured: true
-order: 8
+order: 2
 highlights:
   - "Flags missing required fields before sending, not after the tax system rejects the invoice"
   - "Talks to city invoicing systems and to Brazil's national NFS-e system"

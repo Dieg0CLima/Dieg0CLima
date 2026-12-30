@@ -1,6 +1,5 @@
 // Contact channels: the single source for the home Contact section and the footer.
-// A channel set to null is not rendered anywhere, so LinkedIn and WhatsApp can be switched on
-// later by filling them in here, with no layout change. Never put a placeholder URL or number here.
+// A channel set to null is not rendered anywhere. Never put a placeholder URL or number here.
 import type { SimpleIcon } from 'simple-icons';
 import { siGithub, siWhatsapp } from 'simple-icons';
 
@@ -11,7 +10,7 @@ export const CONTACT = {
   /** full profile URL, e.g. https://www.linkedin.com/in/<handle>/ */
   linkedin: 'https://www.linkedin.com/in/dieg0clima/' as string | null,
   /** international number, digits only (country code first), e.g. 55 + area code + number */
-  whatsapp: null as string | null,
+  whatsapp: '5561991029424' as string | null,
 } as const;
 
 export type ChannelKind = 'email' | 'github' | 'linkedin' | 'whatsapp';
@@ -46,13 +45,17 @@ const phone = (digits: string) => {
   return m ? `+55 ${m[1]} ${m[2]}-${m[3]}` : `+${digits}`;
 };
 
-/** the channels that are filled in, e-mail first */
-export const channels = (): Channel[] => {
+/** opens the WhatsApp conversation with a greeting already typed; falls back to e-mail with no number */
+export const talkHref = (message: string) =>
+  CONTACT.whatsapp ? `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}` : `mailto:${CONTACT.email}`;
+
+/** the channels that are filled in, the most direct first */
+export const channels = (message: string): Channel[] => {
   const list: (Channel | null)[] = [
+    CONTACT.whatsapp ? { kind: 'whatsapp', brand: 'WhatsApp', href: talkHref(message), text: phone(CONTACT.whatsapp), icon: siWhatsapp } : null,
     { kind: 'email', href: `mailto:${CONTACT.email}`, text: CONTACT.email, icon: MAIL },
     { kind: 'github', brand: 'GitHub', href: CONTACT.github, text: bare(CONTACT.github), icon: siGithub },
     CONTACT.linkedin ? { kind: 'linkedin', brand: 'LinkedIn', href: CONTACT.linkedin, text: bare(CONTACT.linkedin), icon: PROFILE } : null,
-    CONTACT.whatsapp ? { kind: 'whatsapp', brand: 'WhatsApp', href: `https://wa.me/${CONTACT.whatsapp}`, text: phone(CONTACT.whatsapp), icon: siWhatsapp } : null,
   ];
   return list.filter((c): c is Channel => c !== null);
 };

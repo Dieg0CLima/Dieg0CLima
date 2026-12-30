@@ -10,7 +10,7 @@ client: "Mais Mais"
 status: "Prototipo"
 stack: ["Nuxt 3", "Vue 3", "TypeScript", "Tailwind CSS", "Pinia", "GSAP (ScrollTrigger)", "Lucide icons"]
 featured: false
-order: 15
+order: 13
 cover: "../../../assets/work/mais-mais/01-hero.webp"
 highlights:
   - "Carrusel en la apertura con botón de pausa y un anillo que muestra cuánto falta para la siguiente diapositiva"

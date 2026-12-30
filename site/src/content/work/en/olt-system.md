@@ -2,15 +2,15 @@
 title: "OLT System"
 slug: "olt-system"
 locale: "en"
-category: "Network & Telecom"
+category: "Dashboards & platforms"
 summary: "A product internet providers use to switch on and watch over each customer's fiber connection. It replaces, one piece at a time, the first version, which I also built."
 role: "Sole developer"
 period: "2026-08 – present"
 client: "MCD Telecom"
 status: "Partly in production"
 stack: ["Elixir/OTP", "Phoenix", "PostgreSQL", "Oban", "SNMP", "Vue 3", "TypeScript", "IBM Carbon", "Docker"]
-featured: true
-order: 1
+featured: false
+order: 8
 cover: "../../../assets/work/olt-system/06-ont-detail.webp"
 highlights:
   - "Every change to the stored commands runs through a simulation, which never touches a production OLT"

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { LOCALES, DEFAULT_LOCALE, HTML_LANG, OG_LOCALE, localePath, type Locale } from '../i18n/config';
 import { t } from '../i18n/ui';
+import { CONTACT } from '../lib/contact';
 
 interface Props {
   locale: Locale;
@@ -61,7 +62,7 @@ const graph = nodes.length
         name: 'Diego Costa Lima',
         url: site,
         jobTitle: ui.hero.tagline.split(' · ')[0],
-        sameAs: ['https://github.com/Dieg0CLima'],
+        sameAs: [CONTACT.github, CONTACT.linkedin].filter(Boolean),
       },
       ...nodes,
     ]

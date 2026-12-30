@@ -2,14 +2,14 @@
 title: "ISP Hub"
 slug: "isp-hub"
 locale: "es"
-category: "Network & Telecom"
+category: "Management systems"
 summary: "Prototipo de una central que lleva a cada cliente nuevo de un proveedor de internet por todas las etapas, desde la consulta de cobertura hasta la visita del técnico, y registra lo que pasó en cada una."
 role: "Desarrollador único"
 period: "2026-03 – 2026-04"
 status: "Prototipo"
 stack: ["Ruby on Rails 8", "PostgreSQL (JSONB)", "Solid Queue", "Vue 3", "TypeScript", "Vue Flow", "TanStack Table", "Tailwind CSS 4", "VitePress", "Docker"]
 featured: false
-order: 6
+order: 9
 highlights:
   - "Si el mismo pedido llega dos veces, el cliente no queda registrado dos veces"
   - "Cambiar de servicio externo, como el de análisis de crédito, es solo cambiar la configuración, sin versión nueva"

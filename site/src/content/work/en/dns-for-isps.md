@@ -2,14 +2,14 @@
 title: "Managed DNS for ISPs"
 slug: "dns-for-isps"
 locale: "en"
-category: "Network & Telecom"
+category: "Dashboards & platforms"
 summary: "DNS sold to internet providers as a ready-made product: each provider runs its own server, and a central system handles licenses and blocklists for all of them."
 role: "Sole developer"
 period: "2025-11 – 2026-10"
 client: "A network consultancy"
 stack: ["Ruby on Rails", "FastAPI", "Vue 3", "PrimeVue", "Go", "Knot Resolver", "Knot DNS", "PostgreSQL", "Sidekiq", "Docker"]
 featured: false
-order: 3
+order: 11
 highlights:
   - "Each installation proves to the central system that it holds a valid license, and every license decision is recorded"
   - "Each server's dashboard shows only what that server can do"

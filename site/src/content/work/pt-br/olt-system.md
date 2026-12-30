@@ -2,15 +2,15 @@
 title: "OLT System"
 slug: "olt-system"
 locale: "pt-br"
-category: "Network & Telecom"
+category: "Dashboards & platforms"
 summary: "Produto para provedores de internet ativarem e acompanharem a fibra de cada cliente. Substitui aos poucos a primeira versão, que também fiz."
 role: "Desenvolvedor único"
 period: "2026-08 – present"
 client: "MCD Telecom"
 status: "Em produção parcial"
 stack: ["Elixir/OTP", "Phoenix", "PostgreSQL", "Oban", "SNMP", "Vue 3", "TypeScript", "IBM Carbon", "Docker"]
-featured: true
-order: 1
+featured: false
+order: 8
 cover: "../../../assets/work/olt-system/06-ont-detail.webp"
 highlights:
   - "Toda alteração nos comandos cadastrados passa por uma simulação, que nunca toca uma OLT de produção"
