@@ -1,7 +1,7 @@
 {
   "login": "Dieg0CLima",
-  "commits": 387,
-  "pullRequests": 98,
+  "commits": 391,
+  "pullRequests": 100,
   "issues": 1,
   "stars": 0,
   "followers": 2,
@@ -21,11 +21,11 @@
     },
     {
       "name": "Astro",
-      "size": 93043
+      "size": 102271
     },
     {
       "name": "TypeScript",
-      "size": 63123
+      "size": 65011
     },
     {
       "name": "JavaScript",
